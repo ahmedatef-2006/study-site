@@ -342,6 +342,24 @@ const LESSONS = {
  terms:[["assembly","تجميع"],["grounding","تأريض"],["thermal paste","معجون حراري"],["case","صندوق الجهاز"]],
  check:{q:"أول خطوة في تجميع جهاز؟",o:["تثبيت اللوحة في الكيس","تجهيز اللوحة الأم بالمعالج والرام","توصيل الكهرباء","تشغيل النظام"],a:1,w:"تجهيز اللوحة قبل التثبيت."}
 },
+"it:05":{
+ reviewed:"2026-12-17",
+ source:{file:"files/it-essentials/06-configuration-and-power.pdf",pages:"1–40"},
+ summary_ar:"إعداد الجهاز والطاقة: برنامج الإعداد (BIOS/Setup)، تشغيل الجهاز، إعدادات اللوحة الأم، البطارية، وحل تعارضات الأجهزة — بالإضافة لموضوعات الطاقة.",
+ summary_en:"Configuration and power: the BIOS/Setup program, boot sequence, motherboard settings, the CMOS battery, device conflict troubleshooting and power.",
+ concepts:[
+  {en:"BIOS / Setup program",ar:"برنامج الإعداد (BIOS)",page:"ص. 5",
+   body_en:"Firmware on the motherboard that runs POST, starts the OS and stores hardware configuration.",
+   body_ar:"الـ BIOS برنامج مثبّت على اللوحة الأم: بيشتغل أول ما الجهاز يفتح، بيعمل POST (فحص المكونات)، وبيبدأ تحميل نظام التشغيل. منه بتظبط ترتيب الإقلاع وإعدادات الأجهزة.",
+   example:"لو الجهاز مش لاقي الهارد، أول حاجة تتأكد منها إن الهارد ظاهر في إعدادات الـ BIOS."},
+  {en:"POST",ar:"الفحص الذاتي عند التشغيل",page:"ص. 5",
+   body_en:"Power-On Self-Test checks core hardware before the OS loads.",
+   body_ar:"اختبار بيتم أول التشغيل بيتأكد إن المعالج والذاكرة والمكونات الأساسية شغالة. صفارة أو رسالة خطأ عند التشغيل غالبًا معناها إن الـ POST لقي مشكلة.",
+   example:"3 صفارات متكررة عند التشغيل = مؤشر على مشكلة في الذاكرة في أجهزة كتير."}
+ ],
+ terms:[["BIOS","نظام الإدخال والإخراج الأساسي"],["POST","فحص التشغيل"],["CMOS battery","بطارية الإعدادات"],["boot order","ترتيب الإقلاع"]],
+ check:{q:"إيه وظيفة الـ POST؟",o:["بيحمّل التطبيقات","بيفحص المكونات الأساسية قبل تحميل النظام","بيحفظ الملفات","بيظبط الشبكة"],a:1,w:"POST فحص ذاتي بيحصل أول التشغيل."}
+},
 "it:04":{
  reviewed:"2026-12-17",
  source:{file:"files/it-essentials/pc-components-tutorial.pdf",pages:"1–20"},

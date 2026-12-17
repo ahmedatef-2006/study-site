@@ -42,7 +42,9 @@ const SUBJECTS = [
     extra: [
       {title:"خطة المادة كاملة", file:"files/data-fundamentals/course-plan.pdf", meta:"مرجع · PDF"},
       {title:"سكشن 4 — العروض التقديمية", file:"files/data-fundamentals/section-04.pdf", meta:"سكشن · PDF"},
-      {title:"ملف تدريب: messy_HR_data.csv", file:"files/data-fundamentals/messy-hr-data.csv", meta:"داتا سيت · CSV"}
+      {title:"ملف تدريب: messy_HR_data.csv", file:"files/data-fundamentals/messy-hr-data.csv", meta:"داتا سيت · CSV"},
+      {title:"Pandas Cheat Sheet", file:"files/data-fundamentals/pandas-cheat-sheet.pdf", meta:"مرجع سريع · PDF"},
+      {title:"Scikit-Learn Cheat Sheet", file:"files/data-fundamentals/sklearn-cheat-sheet.pdf", meta:"مرجع سريع · PDF"}
     ]
   },
   {
@@ -53,10 +55,12 @@ const SUBJECTS = [
       {n:"01", title:"مقدمة في أنظمة الحوسبة", file:"files/it-essentials/01-it-essentials.pdf", meta:"محاضرة · PDF"},
       {n:"02", title:"مكونات الكمبيوتر", file:"files/it-essentials/02-it-essentials.pdf", meta:"محاضرة · PDF"},
       {n:"03", title:"توتوريال 1: أنظمة الحوسبة", file:"files/it-essentials/ict112-tutorial-1.pdf", meta:"توتوريال · PDF"},
-      {n:"04", title:"توتوريال مكونات الكمبيوتر", file:"files/it-essentials/pc-components-tutorial.pdf", meta:"توتوريال · PDF"}
+      {n:"04", title:"توتوريال مكونات الكمبيوتر", file:"files/it-essentials/pc-components-tutorial.pdf", meta:"توتوريال · PDF"},
+      {n:"05", title:"محاضرة 6 عند الدكتور: الإعداد والطاقة (Configuration & Power)", file:"files/it-essentials/06-configuration-and-power.pdf", meta:"محاضرة · PDF"}
     ],
     extra: [
-      {title:"IT وغير IT", file:"files/it-essentials/it-and-non-it.pdf", meta:"مرجع · PDF"}
+      {title:"IT وغير IT", file:"files/it-essentials/it-and-non-it.pdf", meta:"مرجع · PDF"},
+      {title:"بنك أسئلة اختيار من متعدد — شابتر 1 إلى 4", file:"files/it-essentials/mcq-exam-bank-ch1-4.pdf", meta:"تدريب · PDF"}
     ]
   },
   {

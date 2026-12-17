@@ -344,6 +344,90 @@ const LESSONS = {
 },
 "it:05":{
  reviewed:"2026-12-17",
+ source:{file:"files/it-essentials/05-on-the-motherboard.pdf",pages:"1–40"},
+ summary_ar:"على اللوحة الأم: أجزاء اللوحة، أساسيات المعالج (حجم السجل والسرعة)، النواقل الداخلية والخارجية، الكاش، الأنوية وتعدد المسارات، وكروت الرسوميات GPU.",
+ summary_en:"On the motherboard: board parts, processor basics (register size and speed), internal and external buses, cache, cores and threading, and the GPU.",
+ concepts:[
+  {en:"Register size (word size)",ar:"حجم السجل",page:"ص. 4",
+   body_en:"The number of bits a processor handles at one time; today's CPUs are 64 or 128 bits.",
+   body_ar:"حجم السجل هو عدد البتات اللي المعالج بيعالجها في المرة الواحدة. معالجات النهارده 64 أو 128 بت.",
+   example:"معالج 64-بت بيقدر يتعامل مع عناوين ذاكرة أكبر من معالج 32-بت."},
+  {en:"Processor speed (GHz)",ar:"سرعة المعالج",page:"ص. 5",
+   body_en:"Measured in gigahertz: 1 GHz = one billion cycles per second.",
+   body_ar:"السرعة بتتقاس بالجيجاهيرتز، والهيرتز هو دورة في الثانية. 1 جيجاهيرتز = مليار دورة في الثانية.",
+   example:"معالج 3.5 GHz بينفّذ 3.5 مليار دورة في الثانية تقريبًا."},
+  {en:"Buses",ar:"النواقل",page:"ص. 7",
+   body_en:"Internal buses carry data inside the CPU; the external bus connects the CPU to expansion slots and devices.",
+   body_ar:"الناقل الداخلي خطوط إلكترونية جوّه المعالج، والناقل الخارجي بيوصّل المعالج بالتوسعات والأجهزة. لو الناقل بطيء، سرعة المعالج لوحدها مش هتنفع.",
+   example:"كرت شاشة على منفذ قديم بيبطّأ الأداء حتى لو المعالج قوي."},
+  {en:"GPU",ar:"وحدة معالجة الرسوميات",page:"ص. 14",
+   body_en:"Hundreds of small cores for graphics; also used for general computation (GPGPU).",
+   body_ar:"الـ GPU فيه مئات الأنوية الصغيرة، فبيشتغل ممتاز في المهام المتوازية زي الرسوميات، وكمان في حسابات عامة (GPGPU).",
+   example:"تدريب موديل تعلّم آلة أسرع على GPU من المعالج العادي."}
+ ],
+ terms:[["CPU socket","مقبس المعالج"],["RAM slot","فتحة الذاكرة"],["cache L1/L2/L3","ذاكرة وسيطة"],["multithreading","تعدد المسارات"]],
+ check:{q:"1 جيجاهيرتز يساوي كام دورة في الثانية؟",o:["ألف","مليون","مليار","تريليون"],a:2,w:"1 GHz = مليار دورة/ثانية."}
+},
+"it:07":{
+ reviewed:"2026-12-17",
+ source:{file:"files/it-essentials/13-networking.pdf",pages:"1–40"},
+ summary_ar:"الشبكات: يعني إيه شبكة، أنواع الشبكات (PAN/LAN/MAN/WAN واللاسلكية)، طرق توصيل الأجهزة، الـ topologies، وسائط النقل (نحاس وألياف)، والسحابة — مع صفات الفني الشاطر.",
+ summary_en:"Networking: what a network is, network types (PAN/LAN/MAN/WAN and wireless), how computers attach, topologies, media (copper and fibre), and cloud technologies.",
+ concepts:[
+  {en:"Network types",ar:"أنواع الشبكات",page:"ص. 5",
+   body_en:"PAN (personal), LAN (local), MAN (metropolitan), WAN (wide area).",
+   body_ar:"الفرق بينهم في المساحة: PAN زي البلوتوث حواليك، LAN في غرفة أو مبنى، MAN في مدينة، WAN عبر مساحة كبيرة زي الإنترنت نفسه.",
+   example:"شبكة البيت = LAN، وشبكة الجامعة اللي بتوصل الفروع = MAN."},
+  {en:"Server-based vs workgroup",ar:"شبكة بسيرفر مقابل مجموعة عمل",page:"ص. 8",
+   body_en:"A server authenticates users in a domain; a workgroup is peer-to-peer.",
+   body_ar:"في شبكة السيرفر المستخدم بيسجّل دخول على سيرفر مركزي بيتحقق من صلاحياته. في الـ workgroup كل جهاز مسؤول عن نفسه (peer-to-peer) ومفيش تحكم مركزي.",
+   example:"معمل الجامعة بسيرفر = server-based؛ جهازين في البيت متوصلين = workgroup."},
+  {en:"Twisted pair cable",ar:"الكابل المجدول",page:"ص. 16",
+   body_en:"Copper cable in pairs; STP is shielded, UTP is the most common.",
+   body_ar:"الكابل المجدول أشهر وسيط نحاسي: UTP من غير تدريع وهو الأكثر استخدامًا، وSTP عليه طبقة حماية إضافية للأماكن اللي فيها تشويش كهربائي.",
+   example:"كابل الشبكة اللي في البيت UTP؛ في مصنع فيه تشويش يستخدمون STP."}
+ ],
+ terms:[["LAN","شبكة محلية"],["WAN","شبكة واسعة"],["topology","شكل توصيل الشبكة"],["UTP/STP","كابل مجدول غير مدرّع/مدرّع"]],
+ check:{q:"شبكة تربط فروع جامعة في مدينة واحدة تُصنّف إيه؟",o:["PAN","LAN","MAN","WAN"],a:2,w:"MAN = شبكة تغطي مدينة."}
+},
+"math:07":{
+ reviewed:"2026-12-17",
+ source:{file:"files/mathematics/08-matrices-part-4.pdf",pages:"1–20"},
+ summary_ar:"المصفوفات الجزء الرابع: حل أنظمة المعادلات الخطية بطريقة جاوس، ومتى يكون للنظام حل ومتى لا يكون — مع شيت تمارين رقم 5.",
+ summary_en:"Matrices part 4: solving systems of linear equations with Gaussian elimination, when a system has a solution, plus exercise sheet 5.",
+ concepts:[
+  {en:"Gaussian elimination",ar:"الحذف بطريقة جاوس",page:"ص. 2",
+   body_en:"Use row operations on the augmented matrix to reach echelon form, then back-substitute.",
+   body_ar:"بنكتب النظام في مصفوفة موسّعة، ونعمل عمليات على الصفوف (جمع/طرح/ضرب صف) لحد ما نوصل لشكل مثلثي، وبعدها نرجع بالتعويض من تحت لفوق. طريقة منظمة وبتمشي مع أي عدد معادلات.",
+   example:"3x + 3y − 7z = 3 مع المعادلتين التانيتين: نطرح مضاعفات الصف الأول لحد ما نحذف x من باقي الصفوف."},
+  {en:"Consistency",ar:"اتساق النظام",page:"ص. 2",
+   body_en:"A system is consistent when a solution exists; an inconsistent row like 0 = 5 means none.",
+   body_ar:"قبل ما تحل، شوف إذا كان فيه حل أصلًا. لو ظهر صف معناه 0 = رقم مش صفر، النظام مش متسق ومفيش حل — مش معنى إنك غلطت في الحساب.",
+   example:"معادلة 0x + 0y + 0z = 7 مستحيلة، فالنظام مفيش له حل."}
+ ],
+ terms:[["augmented matrix","المصفوفة الموسّعة"],["row operation","عملية على صف"],["echelon form","الشكل المثلثي"],["consistent","متسق (له حل)"]],
+ check:{q:"لو ظهر صف معناه 0 = 5 أثناء الحل، ده معناه؟",o:["حل وحيد","عدد لا نهائي من الحلول","مفيش حل للنظام","x = 5"],a:2,w:"0 = رقم غير صفر يعني نظام غير متسق."}
+},
+"math:08":{
+ reviewed:"2026-12-17",
+ source:{file:"files/mathematics/09-lecture-9.pdf",pages:"1–37"},
+ summary_ar:"مجموعات الأعداد: الطبيعية، الصحيحة، النسبية، الحقيقية وغير النسبية، ثم الأعداد التخيلية والمركبة.",
+ summary_en:"Number sets: natural, integer, rational, real and irrational, then imaginary and complex numbers.",
+ concepts:[
+  {en:"Number sets",ar:"مجموعات الأعداد",page:"ص. 1",
+   body_en:"N ⊂ I ⊂ Q ⊂ R: naturals, integers, rationals, reals.",
+   body_ar:"كل مجموعة بتشمل اللي قبلها: الطبيعية 0,1,2…، الصحيحة بتضيف السالب، النسبية بتضيف الكسور، والحقيقية بتضيف غير النسبية زي √5 وπ.",
+   example:"−3 عدد صحيح، 2/3 نسبي، √2 غير نسبي، وكلهم أعداد حقيقية."},
+  {en:"Complex numbers",ar:"الأعداد المركبة",page:"ص. 5",
+   body_en:"i = √−1, and a complex number is a + bi with real and imaginary parts.",
+   body_ar:"جذر العدد السالب مش موجود في الأعداد الحقيقية، فبنعرّف الوحدة التخيلية i = √−1. العدد المركب = a + bi، وa الجزء الحقيقي وb الجزء التخيلي.",
+   example:"√−9 = 3i، والعدد 2 + 3i عدد مركب."}
+ ],
+ terms:[["rational","نسبي"],["irrational","غير نسبي"],["imaginary unit","الوحدة التخيلية"],["complex number","عدد مركب"]],
+ check:{q:"√−9 بيساوي؟",o:["3","−3","3i","مش موجود"],a:2,w:"√−9 = 3i بالوحدة التخيلية."}
+},
+"it:06":{
+ reviewed:"2026-12-17",
  source:{file:"files/it-essentials/06-configuration-and-power.pdf",pages:"1–40"},
  summary_ar:"إعداد الجهاز والطاقة: برنامج الإعداد (BIOS/Setup)، تشغيل الجهاز، إعدادات اللوحة الأم، البطارية، وحل تعارضات الأجهزة — بالإضافة لموضوعات الطاقة.",
  summary_en:"Configuration and power: the BIOS/Setup program, boot sequence, motherboard settings, the CMOS battery, device conflict troubleshooting and power.",

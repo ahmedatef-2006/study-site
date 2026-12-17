@@ -56,7 +56,9 @@ const SUBJECTS = [
       {n:"02", title:"مكونات الكمبيوتر", file:"files/it-essentials/02-it-essentials.pdf", meta:"محاضرة · PDF"},
       {n:"03", title:"توتوريال 1: أنظمة الحوسبة", file:"files/it-essentials/ict112-tutorial-1.pdf", meta:"توتوريال · PDF"},
       {n:"04", title:"توتوريال مكونات الكمبيوتر", file:"files/it-essentials/pc-components-tutorial.pdf", meta:"توتوريال · PDF"},
-      {n:"05", title:"محاضرة 6 عند الدكتور: الإعداد والطاقة (Configuration & Power)", file:"files/it-essentials/06-configuration-and-power.pdf", meta:"محاضرة · PDF"}
+      {n:"05", title:"على اللوحة الأم (On the Motherboard)", file:"files/it-essentials/05-on-the-motherboard.pdf", meta:"محاضرة · PDF"},
+      {n:"06", title:"محاضرة 6 عند الدكتور: الإعداد والطاقة (Configuration & Power)", file:"files/it-essentials/06-configuration-and-power.pdf", meta:"محاضرة · PDF"},
+      {n:"07", title:"محاضرة 13 عند الدكتور: الشبكات (Networking)", file:"files/it-essentials/13-networking.pdf", meta:"محاضرة · PDF"}
     ],
     extra: [
       {title:"IT وغير IT", file:"files/it-essentials/it-and-non-it.pdf", meta:"مرجع · PDF"},
@@ -74,6 +76,8 @@ const SUBJECTS = [
       {n:"04", title:"المتجهات وتطبيقاتها", file:"files/mathematics/04-vectors.pdf", meta:"محاضرة · PDF"},
       {n:"05", title:"أسبوع 2 — أوراق عمل", file:"files/mathematics/week-2.pdf", meta:"تمارين · PDF"},
       {n:"06", title:"تمارين إضافية", file:"files/mathematics/exercises.pdf", meta:"تمارين · PDF"},
+      {n:"07", title:"محاضرة 8 عند الدكتور: المصفوفات (الجزء 4) — حل الأنظمة", file:"files/mathematics/08-matrices-part-4.pdf", meta:"محاضرة · PDF"},
+      {n:"08", title:"محاضرة 9 عند الدكتور: الأعداد الحقيقية والمركبة", file:"files/mathematics/09-lecture-9.pdf", meta:"محاضرة · PDF"},
 
     ],
     extra: []

@@ -79,7 +79,9 @@ const SUBJECTS = [
     lectures: [
       {n:"01", title:"الأزمنة الحاضرة (Present Tenses)", file:"files/english-chinese/present-tenses.pdf", meta:"محاضرة · PDF"},
       {n:"02", title:"القراءة والاستماع والأزمنة الماضية", file:"files/english-chinese/reading-listening-past-tenses.pdf", meta:"محاضرة · PDF"},
-      {n:"03", title:"الملكية (Possessive)", file:"files/english-chinese/possessive.pdf", meta:"محاضرة · PDF"}
+      {n:"03", title:"الملكية (Possessive)", file:"files/english-chinese/possessive.pdf", meta:"محاضرة · PDF"},
+      {n:"04", title:"نطق الكلمات (Word Stress)", file:"files/english-chinese/word-stress.docx", meta:"سكشن · DOCX"},
+      {n:"05", title:"تكوين السؤال (Question Formation)", file:"files/english-chinese/question-formation.docx", meta:"سكشن · DOCX"}
     ],
     extra: []
   },

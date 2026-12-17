@@ -497,6 +497,44 @@ const LESSONS = {
  terms:[["possessive","ملكية"],["adjective","صفة"],["pronoun","ضمير"],["apostrophe","علامة '"]],
  check:{q:"اختيار صح: the book of Ahmed",o:["Ahmed's book","Ahmed book's","Ahmeds book","book Ahmed's"],a:0,w:"'s للشخص."}
 },
+"english:04":{
+ reviewed:"2026-12-17",
+ note:"ملف السكشن Word.docx — الشرح تحت مبسط من إعدادنا.",
+ source:{file:"files/english-chinese/word-stress.docx",pages:"—"},
+ summary_ar:"نطق الكلمات: المقطع المشدد (stress) وإزاي تغيير التشديد بيغيّر معنى الكلمة أو نوعها.",
+ summary_en:"Word stress: which syllable is stressed and how stress changes meaning or word class.",
+ concepts:[
+  {en:"Syllable stress",ar:"تشديد المقطع",page:"—",
+   body_en:"One syllable in a word is said louder and longer than the rest.",
+   body_ar:"في كل كلمة مقطع بيتنطق أقوى وأطول من الباقي. التشديد الغلط بيخلي الكلام صعب الفهم حتى لو النطق صح.",
+   example:"PRE-sent (اسم) مقابل pre-SENT (فعل)."},
+  {en:"Stress shift",ar:"تغيّر التشديد",page:"—",
+   body_en:"Stress can move between noun and verb forms of the same word.",
+   body_ar:"نفس الكلمة ممكن يتغيّر تشديدها حسب نوعها: اسم ولا فعل، وده بيغيّر النطق والمعنى.",
+   example:"RE-cord (تسجيل) / re-CORD (يسجّل)."}
+ ],
+ terms:[["stress","تشديد"],["syllable","مقطع"],["noun / verb","اسم / فعل"],["pronunciation","نطق"]],
+ check:{q:"أي مقطع بيتشدد في كلمة TAble؟",o:["المقطع الأول","المقطع التاني","الاتنين","مفيش"],a:0,w:"TA-ble: التشديد على الأول."}
+},
+"english:05":{
+ reviewed:"2026-12-17",
+ note:"ملف السكشن Word.docx — الشرح تحت مبسط من إعدادنا.",
+ source:{file:"files/english-chinese/question-formation.docx",pages:"—"},
+ summary_ar:"تكوين السؤال: أسئلة Yes/No وأسئلة WH، وترتيب الفعل المساعد والفاعل.",
+ summary_en:"Question formation: yes/no questions, WH-questions, and auxiliary–subject order.",
+ concepts:[
+  {en:"Yes/No questions",ar:"أسئلة نعم/لا",page:"—",
+   body_en:"Auxiliary before the subject: Do you study? Is she coming?",
+   body_ar:"بنقدّم الفعل المساعد على الفاعل: do/does/did أو am/is/are. لو مفيش مساعد بنستخدم do/does/did.",
+   example:"She likes coffee → Does she like coffee?"},
+  {en:"WH-questions",ar:"أسئلة الاستفهام",page:"—",
+   body_en:"Question word first, then auxiliary, then subject: Where do you live?",
+   body_ar:"أداة الاستفهام الأول (what/where/when/why/how)، بعدها الفعل المساعد، بعدها الفاعل.",
+   example:"They went to Cairo → Where did they go?"}
+ ],
+ terms:[["auxiliary","فعل مساعد"],["WH-word","أداة استفهام"],["subject","فاعل"],["word order","ترتيب الكلمات"]],
+ check:{q:"الشكل الصح للسؤال: She likes coffee.",o:["Does she like coffee?","She does like coffee?","Do she likes coffee?","Likes she coffee?"],a:0,w:"does + الفاعل + المصدر."}
+},
 "ppcs:01":{
  reviewed:"2026-12-17",
  needs_input:true,

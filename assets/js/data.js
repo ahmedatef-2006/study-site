@@ -116,10 +116,10 @@ const SUBJECTS = [
 const UPDATED = "2026-12-17";
 
 const DEADLINES = [
-  {date:"2026-12-19", time:"09:00", type:"quiz", subject:"data", title:"كويز أساسيات البيانات (AID125)", note:"شامل المنهج كله مع م. إبراهيم — اختيار من متعدد + حسابات + كود + Case Study", updated:"2026-12-17", source:"إعلان الكلاس روم (13 ديسمبر) + جروب الدفعة"},
+  {date:"2026-12-19", time:"09:00", type:"quiz", subject:"data", title:"كويز أساسيات البيانات (AID125)", lectures:["01","02","03","04","05","06","07","08"], note:"شامل المنهج كله مع م. إبراهيم — اختيار من متعدد + حسابات + كود + Case Study", updated:"2026-12-17", source:"إعلان الكلاس روم (13 ديسمبر) + جروب الدفعة"},
   {date:"2026-12-19", time:"", type:"due", subject:"ppcs", title:"تسليم ومناقشة أسايمنت Communication", note:"آخر محاضرة: Creative Thinking & Problem Solving — والمناقشة يوم السبت", updated:"2026-12-17", source:"جروب الدفعة — Weekly tasks"},
-  {date:"2026-12-20", time:"", type:"exam", subject:"math", title:"امتحان الرياضيات", note:"من المحاضرة الخامسة (Matrices) لحد آخر محاضرة", updated:"2026-12-17", source:"جروب الدفعة — Weekly tasks"},
-  {date:"2026-12-21", time:"", type:"exam", subject:"it", title:"امتحان IT Essentials", note:"المحاضرة 5 + 13 + آخر محاضرة اتأخذت", updated:"2026-12-17", source:"جروب الدفعة — Weekly tasks"},
+  {date:"2026-12-20", time:"", type:"exam", subject:"math", title:"امتحان الرياضيات", lectures:["07","08","09"], note:"من المحاضرة الخامسة (Matrices) لحد آخر محاضرة", updated:"2026-12-17", source:"جروب الدفعة — Weekly tasks"},
+  {date:"2026-12-21", time:"", type:"exam", subject:"it", title:"امتحان IT Essentials", lectures:["05","07"], note:"المحاضرة 5 + 13 + آخر محاضرة اتأخذت", updated:"2026-12-17", source:"جروب الدفعة — Weekly tasks"},
   {date:"2026-12-21", time:"", type:"exam", subject:"english", title:"امتحان الإنجليزي", note:"كل اللي بعد الميدتيرم + الجرامر", updated:"2026-12-17", source:"جروب الدفعة — Weekly tasks"},
   {date:"2026-12-22", time:"", type:"disc", subject:"programming", title:"مناقشة مشروع البرمجة", note:"ورق مطبوع: الأسايمنت + شيت الملاحظات + الإجابات، واللابتوب شغال والكود جاهز", updated:"2026-12-17", source:"إعلان الكلاس روم (6 ديسمبر) + جروب الدفعة"}
 ];

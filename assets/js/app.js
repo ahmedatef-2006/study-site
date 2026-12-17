@@ -113,7 +113,7 @@ function renderExams(){
     const items=groups[date].map(d=>{
       const s=subjById(d.subject);
       return `<div class="item" style="--accent:${s?s.accent:'#888'}"><span class="dot"></span>
-        <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${d.time?' · '+d.time:''} — ${d.note}${d.source?' · <span style="color:var(--muted-2)">المصدر: '+d.source+(d.updated?' ('+d.updated+')':'')+'</span>':''}</span></div>
+        <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${d.time?' · '+d.time:''} — ${d.note}${(d.lectures&&s)?' · <span style="color:var(--muted-2)">راجع: '+d.lectures.map(n=>'م'+n).join(' · ')+'</span>':''}${d.source?' · <span style="color:var(--muted-2)">المصدر: '+d.source+(d.updated?' ('+d.updated+')':'')+'</span>':''}</span></div>
         <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
         <span class="tag ${d.type}">${{exam:'امتحان',quiz:'كويز',due:'تسليم',disc:'مناقشة'}[d.type]||d.type}</span>
         ${s?`<a class="chip" style="font-size:11.5px;padding:5px 10px" href="${s.id}.html">ملفات المراجعة</a>`:''}</div></div>`}).join('');
@@ -133,7 +133,7 @@ function downloadICS(){
     const st=`${y}${pad(m)}${pad(dd)}T${pad(hh)}${pad(mm)}00`;
     const en=`${y}${pad(m)}${pad(dd)}T${pad(hh+1)}${pad(mm)}00`;
     lines.push('BEGIN:VEVENT',`UID:batch-${i}-${d.date}@hub`,`DTSTART:${st}`,`DTEND:${en}`,
-      `SUMMARY:${d.title}`, `DESCRIPTION:${((d.note||'')+(d.source?' — المصدر: '+d.source:'')).replace(/\n/g,' ')}`,
+      `SUMMARY:${d.title}`, `DESCRIPTION:${((d.note||'')+(d.lectures?' — محاضرات: '+d.lectures.join(', '):'')+(d.source?' — المصدر: '+d.source:'')).replace(/\n/g,' ')}`,
       'BEGIN:VALARM','TRIGGER:-PT12H','ACTION:DISPLAY','DESCRIPTION:تذكير','END:VALARM','END:VEVENT');
   });
   lines.push('END:VCALENDAR');

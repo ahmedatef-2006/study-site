@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     return `<a class="subject-card" style="--accent:${s.accent}" href="${s.id}.html">
       <div class="top"><div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]||''}</svg></div>
       <span class="code">${s.code}</span></div>
-      <div><h3>${s.name}</h3><p>${d.title} — ${fmtDate(d.date)}</p></div>
+      <div><h3>${s.name}</h3><p>${d.title} — ${fmtDate(d.date)}${d.lectures?' · راجع المحاضرات: '+d.lectures.map(n=>n).join(' · '):''}</p></div>
       <div class="foot"><span>${s.lectures.length} ملف للمراجعة</span><span class="go">ذاكر ←</span></div></a>`}).join('');
 });
 </script>

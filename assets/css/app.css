@@ -112,7 +112,7 @@ section{padding:44px 0}
   .lecture{flex-wrap:wrap}.lecture .acts{width:100%;padding-inline-start:56px}
 }
 /* ===== Subject hero ===== */
-.subject-hero{border-radius:var(--r-lg);border:1px solid var(--line);padding:30px;margin-top:34px;
+.subject-hero{border-radius:var(--r-lg);border:1px solid var(--line);padding:26px 28px;margin-top:26px;
   background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card-2));position:relative;overflow:hidden}
 .subject-hero::after{content:"";position:absolute;inset:auto -10% -60% auto;width:340px;height:340px;border-radius:50%;
   background:radial-gradient(circle,var(--accent),transparent 70%);opacity:.22;filter:blur(30px)}

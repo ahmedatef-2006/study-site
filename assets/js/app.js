@@ -59,6 +59,7 @@ function renderSubject(){
   const root=$('#subject'); if(!root)return;
   const s=subjById(root.dataset.subject); if(!s)return;
   document.title=`${s.name} — ${SITE.name}`;
+  document.documentElement.style.setProperty('--accent',s.accent);
   const done=progress()[s.id]||{};
   const items=s.lectures.map(l=>{
     const hasQ=(QUIZZES[s.id]||{})[l.n];
@@ -74,6 +75,7 @@ function renderSubject(){
       <div class="acts"><a class="chip" href="../${e.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
   root.innerHTML=`
     <div class="subject-hero" style="--accent:${s.accent}">
+      <div class="icon" style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px;background:color-mix(in srgb,${s.accent} 20%,transparent);border:1px solid color-mix(in srgb,${s.accent} 40%,transparent)"><svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:${s.accent};fill:none;stroke-width:1.7">${ICONS[s.icon]||''}</svg></div>
       <div class="code">${s.code}</div><h1>${s.name}</h1><p>${s.blurb}</p>
       <div class="pills"><span class="pill">${s.en}</span><span class="pill">${s.lectures.length} ملف</span>
       <span class="pill">${Object.keys(QUIZZES[s.id]||{}).length} اختبار</span></div>

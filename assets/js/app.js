@@ -13,7 +13,7 @@ const store={
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 function themeInit(){
-  const t=store.get('theme',null)|| (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+  const t=store.get('theme',null)||'dark';
   document.documentElement.dataset.theme=t;
   const b=$('#themeBtn'); if(b) b.onclick=()=>{
     const n=document.documentElement.dataset.theme==='dark'?'light':'dark';

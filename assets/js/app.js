@@ -155,7 +155,7 @@ function renderSearch(){
   SUBJECTS.forEach(s=>s.lectures.forEach(l=>{
     const L=(typeof LESSONS!=='undefined')?LESSONS[s.id+':'+l.n]:null;
     const terms=(L&&L.terms?L.terms.map(t=>t[0]+' '+t[1]).join(' '):'');
-    items.push({t:l.title,s:s.name,href:`pages/lesson.html?s=${s.id}&l=${l.n}`,hay:(l.title+' '+s.name+' '+s.en+' '+l.n+' '+terms).toLowerCase()});
+    items.push({t:l.title,s:s.name,href:`pages/lesson.html?s=${s.id}&l=${l.n}`,hay:(l.title+' '+s.name+' '+s.en+' '+(s.keywords||'')+' '+l.n+' '+terms).toLowerCase()});
   }));
   inp.oninput=()=>{
     const v=inp.value.trim().toLowerCase();

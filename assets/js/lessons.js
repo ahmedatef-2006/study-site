@@ -537,10 +537,75 @@ const LESSONS = {
 },
 "ppcs:01":{
  reviewed:"2026-12-17",
- needs_input:true,
- source:{file:"files/ppcs/ppcs-midterm-summary.pdf",pages:"—"},
- summary_ar:"ملخص ميدتيرم المهارات المهنية والتواصل موجود كملف، والشرح هنا محتاج إدخال يدوي عشان يبقى مبني على الملف نفسه.",
- summary_en:"The PPCS midterm summary file is there; the explanation needs manual entry so it stays grounded in the file.",
- concepts:[],terms:[],check:null
+ source:{file:"files/ppcs/01-employability-skills.pdf",pages:"1–32"},
+ summary_ar:"مهارات التوظيف: إيه اللي بيخلي الشركة توظفك وتكمّل معاك — مهارات شخصية (Soft) ومهارات تقنية (Hard)، وليه الاتنين مطلوبين.",
+ summary_en:"Employability skills: the soft and hard skills that get you hired and keep you employed, and why both matter.",
+ concepts:[
+  {en:"Employability skills",ar:"مهارات التوظيف",page:"ص. 2",
+   body_en:"Skills that improve a person's ability to get and keep a job.",
+   body_ar:"مش الشهادة لوحدها: المهارات اللي بتخليك تلاقي شغل وتفضل فيه. الشركات بتدوّر على الاتنين مع بعض.",
+   example:"طالب عنده أعلى درجات بس مش عارف يشرح فكرته في مقابلة — ده نقص في مهارة تواصل، مش في المعرفة."},
+  {en:"Soft vs hard skills",ar:"مهارات شخصية وتقنية",page:"ص. 2",
+   body_en:"Soft skills are interpersonal (communication, teamwork, adaptability); hard skills are technical and teachable.",
+   body_ar:"الـ Soft زي التواصل والعمل الجماعي والمرونة — بتتبني بالممارسة. الـ Hard زي البرمجة وقواعد البيانات — بتتعلم وتتقاس بشهادة أو اختبار.",
+   example:"مهارة كتابة كود = Hard. إنك تشرح الكود لفريقك ويقتنع = Soft."}
+ ],
+ terms:[["Employability","قابلية التوظيف"],["Soft skills","مهارات شخصية"],["Hard skills","مهارات تقنية"],["Adaptability","المرونة"]],
+ check:{q:"أي واحدة دي مهارة شخصية (Soft)؟",o:["كتابة SQL","العمل الجماعي","تحليل البيانات","إعداد الشبكات"],a:1,w:"العمل الجماعي مهارة تعامل، والباقي مهارات تقنية."}
+},
+"ppcs:02":{
+ reviewed:"2026-12-17",
+ source:{file:"files/ppcs/02-communication-cycle.pdf",pages:"1–15"},
+ summary_ar:"دورة التواصل: المرسل، الترميز، القناة، المستقبل، فك الترميز، التشويش، والتغذية الراجعة — وكمان الفرق بين التواصل الرسمي وغير الرسمي في المؤسسة.",
+ summary_en:"The communication cycle: sender, encoding, channel, receiver, decoding, noise and feedback, plus formal vs informal organizational communication.",
+ concepts:[
+  {en:"Communication cycle",ar:"دورة التواصل",page:"ص. 2",
+   body_en:"Sender encodes a message, sends it through a channel, the receiver decodes it, then gives feedback.",
+   body_ar:"الفكرة بتتحول رسالة (Encoding)، بتمشي في قناة (كلام/إيميل/اجتماع)، الطرف التاني بيفهمها (Decoding)، وبيرد (Feedback). أي حلقة ناقصة والرسالة بتضيع.",
+   example:"مدير بيبلّغ الفريق بموعد جديد في اجتماع فيديو؛ النت بيقطع (Noise) فالفريق بيسأل يستوضح (Feedback)."},
+  {en:"Noise",ar:"التشويش",page:"ص. 2",
+   body_en:"Anything that distorts the message: bad connection, jargon, distraction, emotion.",
+   body_ar:"التشويش مش صوت بس: مصطلحات صعبة، إيميل طويل، أو انفعال الطرف التاني كلها تشويش بيخرّب المعنى.",
+   example:"شرح بالعامية لفريق أجنبي = تشويش لغوي."}
+ ],
+ terms:[["Sender / Receiver","مرسل / مستقبل"],["Encoding","ترميز الرسالة"],["Channel","قناة التواصل"],["Feedback","تغذية راجعة"]],
+ check:{q:"إيه دور التغذية الراجعة (Feedback) في الدورة؟",o:["بتقفل الدورة وبتأكد إن الرسالة وصلت صح","بتحذف الرسالة","بتغيّر المرسل","بتزود التشويش"],a:0,w:"الرد هو اللي بيأكد الفهم ويكمّل الدورة."}
+},
+"ppcs:03":{
+ reviewed:"2026-12-17",
+ source:{file:"files/ppcs/03-communication-flow.pdf",pages:"1–10"},
+ summary_ar:"اتجاهات تدفّق المعلومات في المؤسسة: من فوق لتحت، من تحت لفوق، أفقي، وقطري — وحجم المؤسسة بيحدد الاتجاه الغالب.",
+ summary_en:"Directions of information flow in an organization: downward, upward, horizontal and diagonal — and how structure shapes the dominant flow.",
+ concepts:[
+  {en:"Downward communication",ar:"من فوق لتحت",page:"ص. 2",
+   body_en:"From managers to subordinates: instructions, policies, evaluation.",
+   body_ar:"من المدير للموظفين: أوامر، سياسات، تقييم أداء. أكتر اتجاه شائع في الإدارات الهرمية.",
+   example:"إعلان المدير العام عن مواعيد العمل الجديدة."},
+  {en:"Upward communication",ar:"من تحت لفوق",page:"ص. 2",
+   body_en:"From employees to managers: reports, feedback, complaints.",
+   body_ar:"من الموظفين للإدارة: تقارير، شكاوى، اقتراحات. ضعفه بيخلّي الإدارة بعيدة عن الواقع.",
+   example:"فريق بيرفع تقرير أسبوعي فيه مشكلة في السيرفر."}
+ ],
+ terms:[["Downward","من فوق لتحت"],["Upward","من تحت لفوق"],["Horizontal","أفقي بين الزملاء"],["Diagonal","قطري بين إدارات مختلفة"]],
+ check:{q:"التواصل بين موظفين في نفس المستوى اسمه؟",o:["Downward","Upward","Horizontal","Diagonal"],a:2,w:"الأفقي بين زملاء نفس المستوى."}
+},
+"ppcs:04":{
+ reviewed:"2026-12-17",
+ source:{file:"files/ppcs/04-teamwork.pdf",pages:"1–17"},
+ summary_ar:"العمل الجماعي: يعني إيه فريق، إزاي تساهم بمسؤولية، الاستماع والتغذية الراجعة، وإدارة الخلاف وحل المشكلات.",
+ summary_en:"Teamwork: what a team is, contributing responsibly, listening and feedback, and handling disagreement and problems.",
+ concepts:[
+  {en:"Teamwork",ar:"العمل الجماعي",page:"ص. 3",
+   body_en:"People working together toward a shared goal, with clear roles and mutual accountability.",
+   body_ar:"فريق مش مجموعة أفراد: هدف مشترك، أدوار واضحة، وكل واحد مسؤول عن جزء. من غير أدوار واضحة الشغل بيتكرر وبيتضيع.",
+   example:"مشروع تخرج: مين بيكتب، مين بيختبر، ومين بيعرض — من غير تقسيم بيحصل تعارض."},
+  {en:"Constructive disagreement",ar:"الخلاف البنّاء",page:"ص. 4",
+   body_en:"Disagreeing about the idea while respecting the person, and resolving it with evidence.",
+   body_ar:"الخلاف على الفكرة مش على الشخص. الحل: تسمع، تسأل، وتقرر بالدليل مش بالصوت العالي.",
+   example:"«مش مقتنع بالحل ده، تعال نجرب الاتنين على نفس البيانات» — خلاف بنّاء."}
+ ],
+ terms:[["Collaboration","تعاون"],["Feedback","تغذية راجعة"],["Conflict","خلاف"],["Accountability","مسؤولية"]],
+ check:{q:"أهم حاجة في الفريق عشان يشتغل؟",o:["أدوار واضحة وهدف مشترك","كل واحد يشتغل لوحده","أكبر عدد من الأعضاء","القائد يتكلم بس"],a:0,w:"أدوار واضحة وهدف مشترك."}
 }
+
 };

@@ -41,7 +41,8 @@ const SUBJECTS = [
     ],
     extra: [
       {title:"خطة المادة كاملة", file:"files/data-fundamentals/course-plan.pdf", meta:"مرجع · PDF"},
-      {title:"سكشن 4 — العروض التقديمية", file:"files/data-fundamentals/section-04.pdf", meta:"سكشن · PDF"}
+      {title:"سكشن 4 — العروض التقديمية", file:"files/data-fundamentals/section-04.pdf", meta:"سكشن · PDF"},
+      {title:"ملف تدريب: messy_HR_data.csv", file:"files/data-fundamentals/messy-hr-data.csv", meta:"داتا سيت · CSV"}
     ]
   },
   {
@@ -68,7 +69,8 @@ const SUBJECTS = [
       {n:"03", title:"المعادلات التربيعية", file:"files/mathematics/03-quadratic-equations.pdf", meta:"محاضرة · PDF"},
       {n:"04", title:"المتجهات وتطبيقاتها", file:"files/mathematics/04-vectors.pdf", meta:"محاضرة · PDF"},
       {n:"05", title:"أسبوع 2 — أوراق عمل", file:"files/mathematics/week-2.pdf", meta:"تمارين · PDF"},
-      {n:"06", title:"تمارين إضافية", file:"files/mathematics/exercises.pdf", meta:"تمارين · PDF"}
+      {n:"06", title:"تمارين إضافية", file:"files/mathematics/exercises.pdf", meta:"تمارين · PDF"},
+
     ],
     extra: []
   },
@@ -81,16 +83,21 @@ const SUBJECTS = [
       {n:"02", title:"القراءة والاستماع والأزمنة الماضية", file:"files/english-chinese/reading-listening-past-tenses.pdf", meta:"محاضرة · PDF"},
       {n:"03", title:"الملكية (Possessive)", file:"files/english-chinese/possessive.pdf", meta:"محاضرة · PDF"},
       {n:"04", title:"نطق الكلمات (Word Stress)", file:"files/english-chinese/word-stress.docx", meta:"سكشن · DOCX"},
-      {n:"05", title:"تكوين السؤال (Question Formation)", file:"files/english-chinese/question-formation.docx", meta:"سكشن · DOCX"}
+      {n:"05", title:"تكوين السؤال (Question Formation)", file:"files/english-chinese/question-formation.docx", meta:"سكشن · DOCX"},
+
     ],
     extra: []
   },
   {
     id: "ppcs", name: "المهارات المهنية والتواصل", en: "Professional Practice & Communication", code: "PPCS",
     accent: "#4FD1E0", icon: "chat",
-    blurb: "التواصل، التفكير الإبداعي، وحل المشكلات — مادة السكشن والمناقشات.",
+    blurb: "مهارات التوظيف، دورة التواصل، اتجاهات التواصل في المؤسسة، والعمل الجماعي.",
     lectures: [
-      {n:"01", title:"ملخص الميدتيرم", file:"files/ppcs/ppcs-midterm-summary.pdf", meta:"مراجعة · PDF"}
+      {n:"01", title:"مهارات التوظيف (Employability Skills)", file:"files/ppcs/01-employability-skills.pdf", meta:"محاضرة · PDF"},
+      {n:"02", title:"دورة التواصل (Communication Cycle)", file:"files/ppcs/02-communication-cycle.pdf", meta:"محاضرة · PDF"},
+      {n:"03", title:"اتجاهات التواصل في المؤسسة", file:"files/ppcs/03-communication-flow.pdf", meta:"محاضرة · PDF"},
+      {n:"04", title:"العمل الجماعي والتعاون", file:"files/ppcs/04-teamwork.pdf", meta:"محاضرة · PDF"},
+      {n:"05", title:"ملخص الميدتيرم", file:"files/ppcs/ppcs-midterm-summary.pdf", meta:"مراجعة · PDF"}
     ],
     extra: []
   }

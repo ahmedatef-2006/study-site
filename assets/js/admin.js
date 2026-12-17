@@ -213,7 +213,8 @@
     const clear=document.getElementById('clearProgressBtn');
     if(clear) clear.addEventListener('click',()=>{
       if(!confirm('تمسح كل سجل التقدم على المتصفح ده (المقروء + الأسئلة الغلط)؟ مش هينفع نرجّعه.')) return;
-      ['progress','read','check','weak','best'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+      if(typeof PROG!=='undefined') PROG.clear();
+      else ['progressV2','progress','read','check','weak','best'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
       toast('سجل التقدم اتمسح');
     });
   });

@@ -26,12 +26,7 @@
     ex.innerHTML=`<b>${ok?'صح ✓':'الإجابة الصح: '+right}</b><br>${q.w||''}<br>${part}${extra||''}`;
   }
   function pushWeak(q,correct){
-    const w=store.get('weak',[]);
-    if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){
-      w.push({s:sid,l:lid,q:q.q,correct:correct,page:q.c||'',ts:Date.now()});
-      if(w.length>120) w.shift();
-      store.set('weak',w);
-    }
+    PROG.addWeak({s:sid,l:lid,q:q.q,correct:correct,page:q.c||''});
   }
 
   function draw(){
@@ -100,17 +95,16 @@
     document.getElementById('next').classList.remove('hidden');
   }
   function done(){
-    markDone(sid,lid);
     const pct=Math.round(score/bank.length*100);
-    const best=store.get('best',{});
-    const prevBest=best[key]==null?null:best[key];
-    if(prevBest==null||pct>prevBest) best[key]=pct;
-    store.set('best',best);
-    let mastered=store.get('check',{});
-    if(pct>=80){ (mastered[sid]=mastered[sid]||{})[lid]=1; store.set('check',mastered); }
+    const before=PROG.get(key);
+    PROG.recordQuiz(key,pct);
+    const e=PROG.get(key), mastered=PROG.isMastered(key);
+    const hasCheck=e.check===true;
     shell.innerHTML=`<div class="q-card score"><div class="big">${pct}%</div>
       <p style="color:var(--muted);margin:4px 0 6px">${score} صح من ${bank.length} — ${pct>=80?'جاهز للمحاضرة دي':pct>=50?'محتاج مراجعة سريعة':'راجع المحاضرة تاني'}</p>
-      <p style="color:var(--muted);margin:0 0 20px;font-size:13px">${pct>=80?'اتسجلت كمحاضرة متقنة ✓':'الإتقان بيتسجل لما تجيب 80% أو أكتر'}${prevBest!=null?` · أحسن نتيجة قبل كده: ${prevBest}%`:''}</p>
+      <p style="color:var(--muted);margin:0 0 20px;font-size:13px">
+        أفضل نتيجة: ${e.best}%${before.best!=null&&before.best!==e.best?' (كانت '+before.best+'%)':''} · المحاولات: ${e.attempts||1}
+        ${mastered?' · <b style="color:var(--ok)">المحاضرة متقنة ✓</b>':hasCheck?' · سؤال الفهم ناجح — ناقص 80% في الاختبار':' · الإتقان = سؤال الفهم + 80% أو أكتر'}</p>
       <div class="hero-actions" style="justify-content:center">
         <button class="btn btn-primary" type="button" onclick="location.reload()">أعد المحاولة</button>
         <a class="btn btn-ghost" href="lesson.html?s=${sid}&l=${lid}">الشرح</a>

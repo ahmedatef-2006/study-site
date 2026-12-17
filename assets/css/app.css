@@ -47,7 +47,7 @@ img,svg{max-width:100%;display:block}
 .icon-btn:hover{border-color:var(--line-2)}
 @media (max-width:860px){.head-nav{display:none}.site-head .wrap{height:62px}}
 /* ===== Hero ===== */
-.hero{padding:64px 0 30px;position:relative}
+.hero{padding:56px 0 6px;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand);
   background:rgba(110,139,255,.12);border:1px solid rgba(110,139,255,.28);padding:7px 14px;border-radius:999px}
 .hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.15;margin:20px 0 14px;font-weight:800;letter-spacing:-1.2px}
@@ -69,6 +69,8 @@ img,svg{max-width:100%;display:block}
 @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 /* ===== Sections ===== */
 section{padding:44px 0}
+.hero + section{padding-top:16px}
+#next{margin-top:14px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
 .sec-head h2{font-size:clamp(22px,3vw,30px);margin:0;font-weight:800;letter-spacing:-.6px}
 .sec-head p{margin:6px 0 0;color:var(--muted);font-size:14.5px}

@@ -30,6 +30,7 @@
         <button class="btn btn-ghost" id="clearBtn" type="button">امسح السجل</button>
       </div>
       <div id="ioMsg" class="hint" role="status" aria-live="polite" style="margin-top:8px"></div>
+      <div id="ioDetails" class="hint" style="margin-top:6px"></div>
     </div>
   </section>
 
@@ -57,8 +58,8 @@
 <script src="../assets/js/data.js?v=8"></script>
 <script src="../assets/js/quizzes.js?v=8"></script>
 <script src="../assets/js/lessons.js?v=8"></script>
-<script src="../assets/js/progress.js?v=8"></script>
 <script src="../assets/js/app.js?v=8"></script>
+<script src="../assets/js/progress.js?v=8"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -136,8 +137,28 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   /* ---- تصدير / استيراد / مسح ---- */
   const msg=document.getElementById('ioMsg');
+  const details=document.getElementById('ioDetails');
   const say=(txt,bad)=>{msg.textContent=txt;msg.style.color=bad?'var(--bad)':'';};
+  /* كل ما يخص الملف المستورد بيتعرض كنص آمن: عناصر DOM + textContent، مفيش innerHTML */
+  const clearDetails=()=>{while(details.firstChild) details.removeChild(details.firstChild)};
+  const showReasons=(list)=>{
+    clearDetails();
+    if(!list||!list.length) return;
+    const ul=el('ul'); ul.style.margin='6px 0 0'; ul.style.paddingInlineStart='20px';
+    list.forEach(x=>ul.append(el('li',null,x)));
+    details.append(el('b',null,'أسباب الرفض:'),ul);
+  };
+  const showSummary=(sum,converted)=>{
+    clearDetails();
+    const ul=el('ul'); ul.style.margin='6px 0 0'; ul.style.paddingInlineStart='20px';
+    ul.append(el('li',null,sum.lectures+' سجل محاضرة'));
+    ul.append(el('li',null,sum.bookmarks+' محاضرة محفوظة'));
+    ul.append(el('li',null,sum.weak+' سؤال غلط'));
+    if(converted) ul.append(el('li',null,'صيغة قديمة — هتتحوّل للبنية الجديدة'));
+    details.append(el('b',null,'محتوى الملف الصالح:'),ul);
+  };
   document.getElementById('expBtn').onclick=()=>{
+    clearDetails();
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(PROG.exportData(),null,1)],{type:'application/json'}));
     a.download='taqadom.json'; a.click();
@@ -145,18 +166,29 @@ document.addEventListener('DOMContentLoaded',()=>{
   };
   document.getElementById('impFile').onchange=e=>{
     const f=e.target.files[0]; if(!f) return;
-    if(f.size>2*1024*1024){say('الملف كبير جدًا — لازم يكون ملف تقدم صغير.',true);return}
+    clearDetails();
+    if(f.size>2*1024*1024){say('الملف كبير جدًا — لازم يكون ملف تقدم صغير. سجلك الحالي مااتغيرش.',true);return}
     const r=new FileReader();
     r.onload=()=>{
+      // التحقق بيحصل بالكامل في الذاكرة: مفيش أي كتابة على السجل قبل الموافقة
       const res=PROG.importData(String(r.result));
-      if(!res.ok){say('الملف اترفض بالكامل: '+res.error+' — مفيش أي حاجة اتغيرت.',true);return}
-      if(!confirm('الملف صالح. هيستبدل سجل التقدم الحالي على المتصفح ده. نكمل؟')){say('اتلغى — مفيش أي تغيير.');return}
+      if(!res.ok){
+        say('الملف اترفض بالكامل: '+res.error+' — سجلك الحالي مااتغيرش.',true);
+        showReasons(res.details);
+        return;
+      }
+      showSummary(res.summary,res.converted);
+      const q='الملف صالح: '+res.summary.lectures+' سجل محاضرة، '+res.summary.bookmarks+' محفوظة، '+res.summary.weak+' سؤال غلط'
+        +(res.converted?' (صيغة قديمة هتتحوّل)':'')
+        +'\nهيستبدل سجل التقدم الحالي على المتصفح ده. نكمل؟';
+      if(!confirm(q)){say('اتلغى — سجلك الحالي مااتغيرش.');clearDetails();return}
       PROG.applyImport(res.data);
       say('اتستورد التقدم'+(res.converted?' (كان بصيغة قديمة واتحوّل)':'')+' — الصفحة هتتحدث.');
       setTimeout(()=>location.reload(),700);
     };
-    r.onerror=()=>say('مقدرتش أقرا الملف.',true);
+    r.onerror=()=>say('مقدرتش أقرا الملف. سجلك الحالي مااتغيرش.',true);
     r.readAsText(f);
+    e.target.value='';
   };
   document.getElementById('clearBtn').onclick=()=>{
     if(!confirm('تمسح كل سجل التقدم على المتصفح ده (المقروء + الأسئلة الغلط + نتايج الاختبارات)؟ مش هينفع نرجّعه.')) return;

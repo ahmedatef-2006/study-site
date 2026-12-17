@@ -392,6 +392,28 @@ const LESSONS = {
 },
 "math:07":{
  reviewed:"2026-12-17",
+ source:{file:"files/mathematics/07-matrices-part-3.pdf",pages:"1–14"},
+ summary_ar:"المصفوفات الجزء الثالث: حل أنظمة المعادلات الخطية بصيغة المصفوفات AX = B، وبطريقة مقلوب المصفوفة X = A⁻¹B.",
+ summary_en:"Matrices part 3: writing a linear system as AX = B and solving it with the inverse matrix, X = A⁻¹B.",
+ concepts:[
+  {en:"Matrix form AX = B",ar:"صيغة المصفوفة",page:"ص. 2",
+   body_en:"A system of n equations in n unknowns is written as one matrix equation AX = B.",
+   body_ar:"بدل ما نكتب كل معادلة لوحدها، بنجمع المعاملات في مصفوفة A والمجهولات في X والثوابت في B، فيبقى النظام كله معادلة واحدة: A·X = B.",
+   example:"2x + y = 5 و x − y = 1 تبقى A = [[2,1],[1,−1]] و B = [5,1]."},
+  {en:"Inverse method",ar:"طريقة المقلوب",page:"ص. 2",
+   body_en:"Multiply both sides by A⁻¹ to get X = A⁻¹B; it works only when A is invertible.",
+   body_ar:"بنضرب الطرفين في مقلوب A من الشمال فيطلع X = A⁻¹B. شرطها إن A تكون مربعة ومقلوبها موجود، يعني محددها مش صفر. لو المحدد صفر، الطريقة دي مش هتشتغل.",
+   example:"لو det(A) = 0 يبقى مفيش A⁻¹، ولازم نستخدم طريقة تانية زي جاوس."},
+  {en:"Order of multiplication",ar:"ترتيب الضرب",page:"ص. 3",
+   body_en:"Matrix multiplication is not commutative: AB ≠ BA in general.",
+   body_ar:"ضرب المصفوفات مش تبديلي، فترتيب الضرب بيفرق. في المثال بنحسب D = B·C الأول وبعدها A·D — لو عكست الترتيب النتيجة تتغير أو الضرب ميبقاش ممكن أصلًا.",
+   example:"A (3×3) في B (3×1) ينفع، لكن B في A مش ينفع أبعادها."}
+ ],
+ terms:[["AX = B","صيغة المصفوفة للنظام"],["inverse matrix","المصفوفة المقلوبة"],["determinant","المحدد"],["identity matrix","مصفوفة الوحدة"]],
+ check:{q:"طريقة المقلوب X = A⁻¹B بتشتغل بس لما؟",o:["A مربعة ومقلوبها موجود","A صفرية","عدد المعادلات أكبر من المجاهيل","B مصفوفة وحدة"],a:0,w:"لازم A تكون قابلة للعكس (محددها ≠ 0)."}
+},
+"math:08":{
+ reviewed:"2026-12-17",
  source:{file:"files/mathematics/08-matrices-part-4.pdf",pages:"1–20"},
  summary_ar:"المصفوفات الجزء الرابع: حل أنظمة المعادلات الخطية بطريقة جاوس، ومتى يكون للنظام حل ومتى لا يكون — مع شيت تمارين رقم 5.",
  summary_en:"Matrices part 4: solving systems of linear equations with Gaussian elimination, when a system has a solution, plus exercise sheet 5.",
@@ -408,7 +430,7 @@ const LESSONS = {
  terms:[["augmented matrix","المصفوفة الموسّعة"],["row operation","عملية على صف"],["echelon form","الشكل المثلثي"],["consistent","متسق (له حل)"]],
  check:{q:"لو ظهر صف معناه 0 = 5 أثناء الحل، ده معناه؟",o:["حل وحيد","عدد لا نهائي من الحلول","مفيش حل للنظام","x = 5"],a:2,w:"0 = رقم غير صفر يعني نظام غير متسق."}
 },
-"math:08":{
+"math:09":{
  reviewed:"2026-12-17",
  source:{file:"files/mathematics/09-lecture-9.pdf",pages:"1–37"},
  summary_ar:"مجموعات الأعداد: الطبيعية، الصحيحة، النسبية، الحقيقية وغير النسبية، ثم الأعداد التخيلية والمركبة.",

@@ -76,8 +76,9 @@ const SUBJECTS = [
       {n:"04", title:"المتجهات وتطبيقاتها", file:"files/mathematics/04-vectors.pdf", meta:"محاضرة · PDF"},
       {n:"05", title:"أسبوع 2 — أوراق عمل", file:"files/mathematics/week-2.pdf", meta:"تمارين · PDF"},
       {n:"06", title:"تمارين إضافية", file:"files/mathematics/exercises.pdf", meta:"تمارين · PDF"},
-      {n:"07", title:"محاضرة 8 عند الدكتور: المصفوفات (الجزء 4) — حل الأنظمة", file:"files/mathematics/08-matrices-part-4.pdf", meta:"محاضرة · PDF"},
-      {n:"08", title:"محاضرة 9 عند الدكتور: الأعداد الحقيقية والمركبة", file:"files/mathematics/09-lecture-9.pdf", meta:"محاضرة · PDF"},
+      {n:"07", title:"محاضرة 7 عند الدكتور: المصفوفات (الجزء 3) — حل الأنظمة بالمقلوب", file:"files/mathematics/07-matrices-part-3.pdf", meta:"محاضرة · PDF"},
+      {n:"08", title:"محاضرة 8 عند الدكتور: المصفوفات (الجزء 4) — حل الأنظمة", file:"files/mathematics/08-matrices-part-4.pdf", meta:"محاضرة · PDF"},
+      {n:"09", title:"محاضرة 9 عند الدكتور: الأعداد الحقيقية والمركبة", file:"files/mathematics/09-lecture-9.pdf", meta:"محاضرة · PDF"},
 
     ],
     extra: []

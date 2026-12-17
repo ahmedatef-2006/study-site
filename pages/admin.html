@@ -5,53 +5,83 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الإدارة — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=6">
+<link rel="stylesheet" href="../assets/css/app.css?v=7">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
-  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="admin.html" class="active">الإدارة</a></nav>
-  <button class="icon-btn" id="themeBtn">◐</button>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="review.html">نقاط ضعفي</a><a href="admin.html" class="active">الإدارة</a></nav>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">◐</button>
 </div></header>
 <main class="wrap">
   <section class="hero" style="padding-bottom:8px">
-    <span class="eyebrow">● لوحة الإدارة</span>
-    <h1>إنت <span class="grad">الأدمن</span> هنا</h1>
-    <p class="lead">عدّل المحاضرات والمواعيد من هنا، وبضغطة واحدة الصفحة بتتحدّث لكل الدفعة.</p>
+    <span class="eyebrow">● أداة تعديل محلية</span>
+    <h1>عدّل <span class="grad">على جهازك</span>، وارفع بنفسك</h1>
+    <p class="lead">الصفحة دي بتعدّل البيانات في المتصفح بتاعك بس. مفيش أي نشر مباشر، ومفيش أي توكن، ومفيش أي بيانات سرية هنا.</p>
+  </section>
+
+  <section>
+    <div class="note" style="border-color:var(--warn)">
+      <b>اقرأ ده الأول:</b> الموقع كله (بما فيه الصفحة دي) ملفات ثابتة على GitHub Pages، وكل اللي فيه <b>متاح للعامة</b>.
+      الصفحة دي <b>مش تسجيل دخول ومش حماية</b> — أي حد يعرف الرابط يقدر يفتحها. عشان كده:
+      <ul style="margin:8px 0 0;padding-inline-start:20px">
+        <li>متحطش هنا أي رمز سري (Token) ولا كلمة سر — مفيش مكان ليها في الموقع أصلًا.</li>
+        <li>متحطش أسماء طلاب أو درجاتهم أو إيميلاتهم. أي حاجة تتكتب هنا بتتحفظ في ملف عام.</li>
+        <li>لو حطيت توكن قبل كده في النسخة القديمة من الصفحة، امسحه من GitHub فورًا: Settings ← Developer settings ← Personal access tokens ← احذف التوكن.</li>
+      </ul>
+    </div>
   </section>
 
   <div class="admin-grid">
     <div class="panel">
-      <h3>1. النشر على GitHub</h3>
-      <p class="hint">محتاج Token شخصي مرة واحدة بس، بيتحفظ على المتصفح ده لوحده ومش بيتنشر مع الموقع.</p>
-      <div class="field"><label>GitHub Token (fine-grained · Contents: Read and write · repo: study-site)</label>
-        <input id="token" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+      <h3>1. احفظ وانزّل</h3>
+      <p class="hint">التعديلات بتفضل على المتصفح ده كمسودة. لما تخلص، نزّل <code>data.js</code> وارفعه بنفسك.</p>
+      <div id="draftState" class="hint" role="status" aria-live="polite" style="margin-bottom:10px"></div>
       <div class="hero-actions">
-        <button class="btn btn-primary" id="pubBtn">انشر التعديلات</button>
-        <button class="btn btn-ghost" id="saveBtn">احفظ محليًا</button>
-        <button class="btn btn-ghost" id="dlBtn">نزّل data.js</button>
-        <button class="btn btn-ghost" id="resetBtn">رجّع الأصل</button>
+        <button class="btn btn-primary" id="dlBtn" type="button">نزّل data.js</button>
+        <button class="btn btn-ghost" id="saveBtn" type="button">احفظ مسودة محليًا</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">رجّع المنشور وامسح المسودة</button>
       </div>
-      <div class="note">إزاي تجيب الـ Token: GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token ← اختار الريبو <b>study-site</b> بس ← Repository permissions ← Contents = Read and write ← Generate ← انسخه والصقه هنا. لو ضاع، اعمل واحد جديد.</div>
+      <div class="note" id="errors" hidden role="alert" style="border-color:var(--bad);margin-top:12px"></div>
+      <div class="note" style="margin-top:12px">
+        <b>خطوات النشر اليدوي:</b>
+        <ol style="margin:8px 0 0;padding-inline-start:20px">
+          <li>اضغط <b>نزّل data.js</b> — الملف بينزل على جهازك.</li>
+          <li>افتح <a href="https://github.com/ahmedatef-2006/study-site/blob/main/assets/js/data.js" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">الملف على GitHub</a> واضغط أيقونة القلم (Edit).</li>
+          <li>امسح المحتوى القديم، والصق محتوى الملف اللي نزّلته، واضغط <b>Commit changes</b> (اختار «Commit directly to the main branch»).</li>
+          <li>أو من غير ما تفتح الملف: من صفحة <a href="https://github.com/ahmedatef-2006/study-site/upload/main/assets/js" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Upload files</a> ارفع <code>data.js</code> فوق القديم واعمل Commit.</li>
+          <li>GitHub Pages بينشر خلال دقيقة تقريبًا. لو الشكل مااتغيرش، اعمل تحديث للصفحة مع مسح الكاش (Ctrl+Shift+R).</li>
+        </ol>
+        <p style="margin:10px 0 0">ملفات المحاضرات الجديدة تترفع الأول في فولدر المادة جوه <code>files/</code>، وبعدها تضيف مسارها هنا.</p>
+      </div>
     </div>
 
     <div class="panel">
       <h3>2. المحاضرات والملفات</h3>
-      <p class="hint">عدّل العنوان أو مسار الملف، أو ضيف محاضرة جديدة (ارفع الملف الأول في فولدر المادة جوّه <code>files/</code>).</p>
+      <p class="hint">عدّل العنوان أو مسار الملف. المسار لازم يبدأ بـ <code>files/</code> ويكون الملف مرفوع فعلاً في المستودع.</p>
       <div id="lectures"></div>
     </div>
 
     <div class="panel">
       <h3>3. المواعيد</h3>
-      <p class="hint">أي امتحان أو كويز أو تسليم — بيتظهر في صفحة المواعيد وفي التقويم.</p>
+      <p class="hint">كل موعد له مصدر وتاريخ تحديث. من غير مصدر واضح، سيب الخانة فاضية بدل ما تخترع معلومة.</p>
       <div id="deadlines"></div>
+    </div>
+
+    <div class="panel">
+      <h3>4. سجل التقدم على المتصفح ده</h3>
+      <p class="hint">التقدم محفوظ على المتصفح ده بس. مسحه أو مسح بيانات الموقع من المتصفح بيضيّعه.</p>
+      <div class="hero-actions">
+        <button class="btn btn-ghost" id="clearProgressBtn" type="button">امسح سجل التقدم</button>
+        <a class="btn btn-ghost" href="review.html">افتح نقاط ضعفي</a>
+      </div>
     </div>
   </div>
 </main>
-<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>لوحة الإدارة — للمشرفين فقط.</span></div></footer>
-<script src="../assets/js/data.js?v=6"></script>
-<script src="../assets/js/quizzes.js?v=6"></script>
-<script src="../assets/js/lessons.js?v=6"></script>
-<script src="../assets/js/app.js?v=6"></script>
-<script src="../assets/js/admin.js?v=6"></script>
+<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>لوحة الإدارة — أداة محلية، والموقع عام.</span></div></footer>
+<script src="../assets/js/data.js?v=7"></script>
+<script src="../assets/js/quizzes.js?v=7"></script>
+<script src="../assets/js/lessons.js?v=7"></script>
+<script src="../assets/js/app.js?v=7"></script>
+<script src="../assets/js/admin.js?v=7"></script>
 </body></html>

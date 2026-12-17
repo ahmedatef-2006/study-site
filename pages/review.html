@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نقاط ضعفي — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=6">
+<link rel="stylesheet" href="../assets/css/app.css?v=7">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -19,47 +19,93 @@
     <h1>راجع <span class="grad">نقاط ضعفك</span></h1>
     <p class="lead">كل سؤال غلطت فيه بيتسجل هنا مع المحاضرة بتاعته. مفيش أرقام وهمية — لو مفيش بيانات، الصفحة هتقولك كده.</p>
   </section>
+
   <section>
-    <div class="sec-head"><div><h2>الأسئلة اللي غلطت فيها</h2><p id="cnt"></p></div>
-      <button class="chip" id="clearBtn">امسح السجل</button></div>
+    <div class="note" style="border-color:var(--brand)">
+      <b>سجل التقدم محفوظ على المتصفح ده فقط.</b> لو مسحت بيانات الموقع من المتصفح أو استخدمت جهاز تاني، السجل مش هيكون موجود.
+      تقدر تنزّله كملف على جهازك وترجّعه بعدين — الملف بيتحفظ عندك، ومش بيتبعت لأي مكان.
+      <div class="hero-actions" style="margin-top:12px">
+        <button class="btn btn-ghost" id="expBtn" type="button">نزّل سجل التقدم</button>
+        <label class="btn btn-ghost" style="cursor:pointer">استورد سجل تقدم<input id="impFile" type="file" accept="application/json,.json" hidden></label>
+        <button class="btn btn-ghost" id="clearBtn" type="button">امسح السجل</button>
+      </div>
+      <div id="ioMsg" class="hint" role="status" aria-live="polite" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>الأسئلة اللي غلطت فيها</h2><p id="cnt"></p></div></div>
     <div id="weak" class="lectures"></div>
   </section>
+
   <section>
-    <div class="sec-head"><div><h2>اقتراح مراجعة</h2><p>محاضرات قريبة من موعد ومحتاجة مراجعة</p></div></div>
+    <div class="sec-head"><div><h2>حالة الإتقان</h2><p id="mastCnt"></p></div></div>
+    <div id="mastery" class="lectures"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>اقتراح مذاكرة</h2><p>مرتّب حسب أقرب موعد — ده اقتراح مرتبط بموعد، مش تشخيص لنقاط ضعفك</p></div></div>
     <div id="suggest" class="lectures"></div>
   </section>
 </main>
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>التقدم محفوظ على المتصفح ده فقط.</span></div></footer>
-<script src="../assets/js/data.js?v=6"></script>
-<script src="../assets/js/quizzes.js?v=6"></script>
-<script src="../assets/js/lessons.js?v=6"></script>
-<script src="../assets/js/app.js?v=6"></script>
+<script src="../assets/js/data.js?v=7"></script>
+<script src="../assets/js/quizzes.js?v=7"></script>
+<script src="../assets/js/lessons.js?v=7"></script>
+<script src="../assets/js/app.js?v=7"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   const weak=store.get('weak',[]);
-  document.getElementById('cnt').textContent=weak.length?`${weak.length} سؤال محفوظ`:'لسه مفيش أسئلة غلط مسجلة';
   const box=document.getElementById('weak');
+  document.getElementById('cnt').textContent=weak.length?`${weak.length} سؤال محفوظ`:'لسه مفيش أسئلة غلط مسجلة';
   box.innerHTML=weak.length?weak.slice().reverse().map(w=>{
     const s=SUBJECTS.find(x=>x.id===w.s); if(!s) return '';
     return `<div class="lecture" style="--accent:${s.accent}"><div class="num">!</div>
-      <div class="body"><b>${w.q}</b><span>${s.name} · المحاضرة ${w.l} · الإجابة الصح: ${w.correct}</span></div>
+      <div class="body"><b>${w.q}</b><span>${s.name} · المحاضرة ${w.l}${w.page?' · '+w.page:''} · الإجابة الصح: ${w.correct}</span></div>
       <div class="acts"><a class="chip" href="lesson.html?s=${w.s}&l=${w.l}">راجع الشرح</a>
       <a class="chip quiz" href="quiz.html?s=${w.s}&l=${w.l}">أعد الاختبار</a></div></div>`}).join('')
     :'<div class="note">لسه مااخدتش اختبارات كفاية. ابدأ باختبار أي محاضرة وبعدها هتلاقي أسئلتك الغلط هنا.</div>';
-  document.getElementById('clearBtn').onclick=()=>{store.set('weak',[]);location.reload()};
 
-  const read=store.get('read',{}), check=store.get('check',{});
-  const sug=[];
+  // إتقان
+  const mast=store.get('check',{}), best=store.get('best',{}), read=store.get('read',{});
+  const rows=[];
   SUBJECTS.forEach(s=>s.lectures.forEach(l=>{
-    const seen=(read[s.id]||{})[l.n], ok=(check[s.id]||{})[l.n];
-    if(!ok) sug.push({s,l,score:(seen?1:0)});
+    const key=s.id+':'+l.n, m=!!(mast[s.id]||{})[l.n];
+    rows.push({s,l,m,b:best[key],seen:!!(read[s.id]||{})[l.n]});
   }));
-  const up=DEADLINES.filter(d=>daysTo(d.date)>=0).map(d=>d.subject);
-  sug.sort((a,b)=>(up.includes(b.s.id)-up.includes(a.s.id))||a.score-b.score);
-  document.getElementById('suggest').innerHTML=sug.slice(0,6).map(x=>`<div class="lecture" style="--accent:${x.s.accent}">
-    <div class="num">${x.l.n}</div><div class="body"><b>${x.l.title}</b><span>${x.s.name}${up.includes(x.s.id)?' · عليه موعد قريب':''}</span></div>
-    <div class="acts"><a class="chip" href="lesson.html?s=${x.s.id}&l=${x.l.n}">اشرحها</a></div></div>`).join('')
-    || '<div class="note">كل المحاضرات اتخطت في الاختبارات. 👌</div>';
+  const done=rows.filter(r=>r.m).length;
+  document.getElementById('mastCnt').textContent=`${done} من ${rows.length} محاضرة متقنة (الإتقان = إجابة سؤال الشرح صح + 80% أو أكتر في الاختبار)`;
+  document.getElementById('mastery').innerHTML=rows.filter(r=>r.seen||r.b!=null).slice(0,40).map(r=>`
+    <div class="lecture" style="--accent:${r.s.accent}"><div class="num">${r.m?'✓':r.l.n}</div>
+      <div class="body"><b>${r.l.title}</b><span>${r.s.name} · ${r.m?'متقنة':(r.seen?'اتفتحت ومش متقنة':'لسه')}${r.b!=null?' · أحسن نتيجة '+r.b+'%':''}</span></div>
+      <div class="acts"><a class="chip" href="lesson.html?s=${r.s.id}&l=${r.l.n}">الشرح</a>
+      ${quizHas(r.s.id,r.l.n)?`<a class="chip quiz" href="quiz.html?s=${r.s.id}&l=${r.l.n}">اختبر</a>`:''}</div></div>`).join('')
+    ||'<div class="note">لسه مفتحتش محاضرات. ابدأ من صفحة المواد.</div>';
+
+  // اقتراح مذاكرة مرتبط بمواعيد
+  const up=DEADLINES.filter(d=>daysTo(d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
+  const sug=[];
+  up.forEach(d=>{
+    const s=SUBJECTS.find(x=>x.id===d.subject); if(!s) return;
+    s.lectures.filter(l=>!(mast[s.id]||{})[l.n]).slice(0,3).forEach(l=>sug.push({s,l,d}));
+  });
+  document.getElementById('suggest').innerHTML=sug.slice(0,8).map(x=>`
+    <div class="lecture" style="--accent:${x.s.accent}"><div class="num">${x.l.n}</div>
+      <div class="body"><b>${x.l.title}</b><span>${x.s.name} · مقترحة قبل ${x.d.title} (${fmtDate(x.d.date)})</span></div>
+      <div class="acts"><a class="chip" href="lesson.html?s=${x.s.id}&l=${x.l.n}">اشرحها</a></div></div>`).join('')
+    ||'<div class="note">مفيش مواعيد قادمة مسجلة، أو كل محاضرات المواد اللي عليها مواعيد متقنة.</div>';
+
+  const msg=document.getElementById('ioMsg');
+  document.getElementById('expBtn').onclick=()=>{exportProgress();msg.textContent='نزل ملف taqadom.json على جهازك.'};
+  document.getElementById('impFile').onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    importProgress(f,(ok,m)=>{msg.textContent=m; if(ok) setTimeout(()=>location.reload(),700)});
+  };
+  document.getElementById('clearBtn').onclick=()=>{
+    if(!confirm('تمسح كل سجل التقدم على المتصفح ده (المقروء + الأسئلة الغلط + نتايج الاختبارات)؟ مش هينفع نرجّعه.')) return;
+    ['progress','read','check','weak','best'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    location.reload();
+  };
 });
 </script>
 </body></html>

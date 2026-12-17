@@ -26,23 +26,37 @@ function subjById(id){return SUBJECTS.find(s=>s.id===id)}
 function fmtDate(iso){const d=new Date(iso+'T00:00:00');return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}
 function daysTo(iso){const d=new Date(iso+'T00:00:00');const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
 
+function masteredMap(){return store.get('check',{})}
+function lessonHas(sid,n){return !!(typeof LESSONS!=='undefined'&&LESSONS[sid+':'+n]&&LESSONS[sid+':'+n].concepts&&LESSONS[sid+':'+n].concepts.length&&!LESSONS[sid+':'+n].needs_input)}
+function quizHas(sid,n){return !!((QUIZZES[sid]||{})[n])}
+function statusOf(sid,n){const L=lessonHas(sid,n),Q=quizHas(sid,n);return Q?'شرح + أسئلة':L?'فيه شرح':'ملف فقط'}
+function counts(){
+  let files=0,expl=0,q=0;
+  SUBJECTS.forEach(s=>{s.lectures.forEach(l=>{files++;if(lessonHas(s.id,l.n))expl++;});});
+  for(const k in QUIZZES) for(const l in QUIZZES[k]) q+=QUIZZES[k][l].length;
+  const read=store.get('read',{}),mastered=masteredMap();
+  let readN=0,mastN=0;
+  SUBJECTS.forEach(s=>{readN+=Object.keys(read[s.id]||{}).length;mastN+=Object.keys(mastered[s.id]||{}).length;});
+  return {files,expl,q,readN,mastN};
+}
 function subjectCard(s){
   const n=s.lectures.length, qs=Object.values(QUIZZES[s.id]||{}).length;
-  const p=progress()[s.id]||{}, done=Object.keys(p).length;
+  const done=Object.keys(store.get('read',{})[s.id]||{}).length;
+  const mast=Object.keys(masteredMap()[s.id]||{}).length;
   return `<a class="subject-card" href="pages/${s.id}.html" style="--accent:${s.accent}">
     <div class="top"><div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]||ICONS.code}</svg></div>
     <span class="code">${s.code}</span></div>
     <div><h3>${s.name}</h3><p>${s.blurb}</p></div>
-    <div class="foot"><span>${n} ملف · ${qs} اختبار</span><span class="go">${done?`✓ ${done}/${n}`:'افتح ←'}</span></div>
+    <div class="foot"><span>${n} ملف · ${qs} اختبار</span><span class="go">${mast?`✓ ${mast} متقنة`:(done?`${done}/${n} اتفتحت`:'افتح ←')}</span></div>
   </a>`;
 }
 function renderHome(){
   const box=$('#subjectCards'); if(!box)return;
   box.innerHTML=SUBJECTS.map(subjectCard).join('');
-  const lec=SUBJECTS.reduce((a,s)=>a+s.lectures.length,0);
-  let q=0; for(const k in QUIZZES) for(const l in QUIZZES[k]) q+=QUIZZES[k][l].length;
+  const c=counts();
   const st=$('#stats');
-  if(st) st.innerHTML=[['#',SUBJECTS.length,'مواد'],['#',lec,'ملف ومحاضرة'],['#',q,'سؤال اختبار'],['#',DEADLINES.length,'موعد هذا الأسبوع']]
+  if(st) st.innerHTML=[['#',c.files,'ملف ومحاضرة'],['#',c.expl,'محاضرة فيها شرح'],['#',c.q,'سؤال اختبار'],
+      ['#',c.mastN+'/'+c.files,'محاضرة متقنة']]
     .map(([_,v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   renderNext($('#next'));
 }
@@ -60,13 +74,13 @@ function renderSubject(){
   const s=subjById(root.dataset.subject); if(!s)return;
   document.title=`${s.name} — ${SITE.name}`;
   document.documentElement.style.setProperty('--accent',s.accent);
-  const done=progress()[s.id]||{};
+  const done=store.get('read',{})[s.id]||{}, mast=masteredMap()[s.id]||{};
   const items=s.lectures.map(l=>{
-    const hasQ=(QUIZZES[s.id]||{})[l.n];
-    const hasL=!!(typeof LESSONS!=='undefined'&&LESSONS[s.id+':'+l.n]);
+    const hasQ=quizHas(s.id,l.n), hasL=lessonHas(s.id,l.n);
     return `<div class="lecture" data-search="${(l.title+' '+s.name+' '+l.n).toLowerCase()}">
       <div class="num">${l.n}</div>
-      <div class="body"><b><a href="lesson.html?s=${s.id}&l=${l.n}">${l.title}</a></b><span>${l.meta}${done[l.n]?' · <span class="done">تم الاختبار ✓</span>':''}</span></div>
+      <div class="body"><b><a href="lesson.html?s=${s.id}&l=${l.n}">${l.title}</a></b>
+        <span>${l.meta} · <span class="st st-${hasQ?'q':hasL?'l':'f'}">${statusOf(s.id,l.n)}</span>${mast[l.n]?' · <span class="done">متقنة ✓</span>':done[l.n]?' · <span class="seen">اتفتحت</span>':''}</span></div>
       <div class="acts">
         ${hasL?`<a class="chip" href="lesson.html?s=${s.id}&l=${l.n}">الشرح</a>`:''}
         <a class="chip" href="../${l.file}" target="_blank" rel="noopener">الملف</a>
@@ -80,6 +94,7 @@ function renderSubject(){
       <div class="icon" style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px;background:color-mix(in srgb,${s.accent} 20%,transparent);border:1px solid color-mix(in srgb,${s.accent} 40%,transparent)"><svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:${s.accent};fill:none;stroke-width:1.7">${ICONS[s.icon]||''}</svg></div>
       <div class="code">${s.code}</div><h1>${s.name}</h1><p>${s.blurb}</p>
       <div class="pills"><span class="pill">${s.en}</span><span class="pill">${s.lectures.length} ملف</span>
+      <span class="pill">${s.lectures.filter(l=>lessonHas(s.id,l.n)).length} فيها شرح</span>
       <span class="pill">${Object.keys(QUIZZES[s.id]||{}).length} اختبار</span></div>
     </div>
     <section><div class="sec-head"><h2>المحاضرات والملفات</h2>
@@ -98,7 +113,7 @@ function renderExams(){
     const items=groups[date].map(d=>{
       const s=subjById(d.subject);
       return `<div class="item" style="--accent:${s?s.accent:'#888'}"><span class="dot"></span>
-        <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${d.time?' · '+d.time:''} — ${d.note}${d.source?' · <span style="color:var(--muted-2)">المصدر: '+d.source+'</span>':''}</span></div>
+        <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${d.time?' · '+d.time:''} — ${d.note}${d.source?' · <span style="color:var(--muted-2)">المصدر: '+d.source+(d.updated?' ('+d.updated+')':'')+'</span>':''}</span></div>
         <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
         <span class="tag ${d.type}">${{exam:'امتحان',quiz:'كويز',due:'تسليم',disc:'مناقشة'}[d.type]||d.type}</span>
         ${s?`<a class="chip" style="font-size:11.5px;padding:5px 10px" href="${s.id}.html">ملفات المراجعة</a>`:''}</div></div>`}).join('');
@@ -118,7 +133,7 @@ function downloadICS(){
     const st=`${y}${pad(m)}${pad(dd)}T${pad(hh)}${pad(mm)}00`;
     const en=`${y}${pad(m)}${pad(dd)}T${pad(hh+1)}${pad(mm)}00`;
     lines.push('BEGIN:VEVENT',`UID:batch-${i}-${d.date}@hub`,`DTSTART:${st}`,`DTEND:${en}`,
-      `SUMMARY:${d.title}`, `DESCRIPTION:${(d.note||'').replace(/\n/g,' ')}`,
+      `SUMMARY:${d.title}`, `DESCRIPTION:${((d.note||'')+(d.source?' — المصدر: '+d.source:'')).replace(/\n/g,' ')}`,
       'BEGIN:VALARM','TRIGGER:-PT12H','ACTION:DISPLAY','DESCRIPTION:تذكير','END:VALARM','END:VEVENT');
   });
   lines.push('END:VCALENDAR');
@@ -138,7 +153,7 @@ function renderNow(){
       const todo=s.lectures.filter(l=>!((check[s.id]||{})[l.n])).slice(0,3);
       html+=`<div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-bottom:14px">
         <b style="font-size:15px">أقرب موعد: ${near.title} — ${fmtDate(near.date)}</b>
-        <p style="color:var(--muted);font-size:13.5px;margin:6px 0 12px">${todo.length?'ابدأ من المحاضرات اللي لسه مااختبرتش فيها:':'كل محاضرات المادة دي اتخطت في الاختبارات — راجع الملخصات قبل الموعد.'}</p>
+        <p style="color:var(--muted);font-size:13.5px;margin:6px 0 12px">${todo.length?'اقتراح مذاكرة مرتبط بالموعد ده — محاضرات لسه مااتقنتش:':'كل محاضرات المادة دي متقنة — راجع الملخصات قبل الموعد.'}</p>
         <div class="lectures">${todo.map(l=>`<div class="lecture" style="--accent:${s.accent}">
           <div class="num">${l.n}</div><div class="body"><b><a href="pages/lesson.html?s=${s.id}&l=${l.n}">${l.title}</a></b><span>${s.name}</span></div>
           <div class="acts"><a class="chip" href="pages/lesson.html?s=${s.id}&l=${l.n}">اشرحها</a></div></div>`).join('')}</div></div>`;
@@ -172,5 +187,27 @@ function renderReview(){
   el.innerHTML=REVIEW.map(r=>`<div class="lecture"><div class="num">★</div>
     <div class="body"><b>${r.title}</b><span>${r.sub} · ${r.meta}</span></div>
     <div class="acts"><a class="chip" href="${r.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
+}
+function exportProgress(){
+  const data={exported_at:new Date().toISOString(),note:'سجل التقدم من منصة الدفعة — محفوظ محليًا فقط',
+    read:store.get('read',{}),check:store.get('check',{}),best:store.get('best',{}),weak:store.get('weak',[])};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+  a.download='taqadom.json'; a.click();
+}
+function importProgress(file,cb){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d||typeof d!=='object'||(!d.read&&!d.check&&!d.weak)) throw new Error('الملف مش ملف تقدم صالح');
+      if(d.read) store.set('read',d.read);
+      if(d.check) store.set('check',d.check);
+      if(d.best) store.set('best',d.best);
+      if(d.weak) store.set('weak',d.weak);
+      cb(true,'اتستورد التقدم');
+    }catch(e){cb(false,e.message||'الملف مش صالح')}
+  };
+  r.readAsText(file);
 }
 document.addEventListener('DOMContentLoaded',()=>{themeInit();renderHome();renderSubject();renderExams();renderReview();renderNow();renderSearch()});

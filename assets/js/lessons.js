@@ -1,0 +1,508 @@
+/* ===== شرح المحاضرات — مبني على ملفات الدكاترة، والشرح المبسط من إعدادنا ===== */
+const LESSONS = {
+"programming:01":{
+ reviewed:"2026-12-17",
+ source:{file:"files/programming/01-problem-solving-algorithms.pdf",pages:"1–40"},
+ summary_ar:"المحاضرة بتعرّف يعني إيه مشكلة برمجية وإزاي بنحلها بخطوات: تحليل المشكلة، الخوارزمية، المخطط الانسيابي، والكود الوهمي قبل ما نكتب أي بايثون.",
+ summary_en:"This lecture defines a programming problem and the steps to solve it: analysis, algorithm, flowchart and pseudocode before writing any Python.",
+ concepts:[
+  {en:"Algorithm",ar:"خوارزمية",page:"ص. 5",
+   body_en:"A finite, ordered set of unambiguous steps that solves a problem.",
+   body_ar:"الخوارزمية خطوات محددة ومرتبة وواضحة، وبتخلص في وقت معين. لو الخطوات غامضة أو مالهاش نهاية تبقى مش خوارزمية.",
+   example:"خوارزمية عمل كوباية شاي: غلّي الماية ← حطّ الشاي ← استنى ٣ دقايق ← صفّي ← ضيف سكر."},
+  {en:"Flowchart",ar:"مخطط انسيابي",page:"ص. 8",
+   body_en:"A diagram of the solution using standard shapes for steps and decisions.",
+   body_ar:"بترسم الحل بأشكال: مستطيل للخطوة، معيّن للقرار (نعم/لا)، متوازي للمدخل والمخرج. مفيدة جدًا قبل الكود لأنها بتوريك مسار كل حالة.",
+   example:"سؤال «الرقم موجب؟» يتحوّل لمعيّن، ومنه فرعين: نعم → اطبع موجب، لا → اطبع سالب."}
+ ],
+ terms:[["Algorithm","خوارزمية"],["Flowchart","مخطط انسيابي"],["Pseudocode","كود وهمي"],["Input / Output","مدخلات / مخرجات"]],
+ check:{q:"قبل كتابة الكود، أول خطوة عملية إيه؟",o:["نكتب الدالة على طول","نحلل المشكلة ونحدد المدخلات والمخرجات","نسمّي المتغيرات","نشغّل البرنامج"],a:1,w:"التحليل قبل الكود: المدخلات، المخرجات، والخطوات."}
+},
+"programming:02":{
+ reviewed:"2026-12-17",
+ source:{file:"files/programming/02-intro-to-python.pdf",pages:"1–35"},
+ summary_ar:"مقدمة عن البرمجة وبايثون: شكل البرنامج، المتغيرات، الثوابت، التعليقات، وprint/input.",
+ summary_en:"Introduction to programming and Python: program structure, variables, constants, comments and input/output.",
+ concepts:[
+  {en:"Variable",ar:"متغير",page:"ص. 12",
+   body_en:"A name bound to a value in memory; the value can change while the program runs.",
+   body_ar:"المتغير اسم بنحط فيه قيمة. الاسم لازم يبدأ بحرف أو _ ومايكونش كلمة محجوزة زي class.",
+   example:"age = 20 بعدها age = 21 — نفس الاسم بقى له قيمة جديدة."},
+  {en:"Comment",ar:"تعليق",page:"ص. 18",
+   body_en:"Text ignored by the interpreter, written with # to explain the code.",
+   body_ar:"التعليق مش بيتنفّذ، بيكتب بـ # وبيشرح للناس (وليك بعد شهر) الكود بيعمل إيه.",
+   example:"# حساب متوسط الدرجات — السطر ده مش هيأثر على البرنامج."}
+ ],
+ terms:[["Interpreter","مفسّر"],["Syntax","صيغة الكتابة"],["print()","طباعة"],["input()","قراءة من المستخدم"]],
+ check:{q:"أي اسم متغير صحيح في بايثون؟",o:["2name","my-name","my_name","class"],a:2,w:"مايبدأش برقم، ممنوع الشرطة، ومش كلمة محجوزة."}
+},
+"programming:03":{
+ reviewed:"2026-12-17",
+ source:{file:"files/programming/03-data-types-expressions-operators.pdf",pages:"1–45"},
+ summary_ar:"أنواع البيانات في بايثون والمعاملات: حسابية، مقارنة، منطقية، إسناد، وأولوية التنفيذ وf-strings.",
+ summary_en:"Python data types and operators: arithmetic, comparison, logical, assignment, precedence and f-strings.",
+ concepts:[
+  {en:"Data type",ar:"نوع البيانات",page:"ص. 6",
+   body_en:"The kind of value stored: int, float, str, bool.",
+   body_ar:"النوع بيحدد القيمة إيه والعمليات المسموحة عليها. 5 عدد صحيح، 5.0 عشري، \"5\" نص، True منطقي.",
+   example:"\"5\" + \"3\" = \"53\" لكن 5 + 3 = 8 — النوع هو اللي غيّر النتيجة."},
+  {en:"Operator precedence",ar:"أولوية المعاملات",page:"ص. 20",
+   body_en:"Order in which operations run: parentheses, then **, then * / // %, then + -.",
+   body_ar:"الأقواس الأول، بعدها الأس، بعدها الضرب والقسمة، وأخيرًا الجمع والطرح. لو شاكك حطّ أقواس.",
+   example:"2 + 3 * 4 = 14 مش 20، و(2 + 3) * 4 = 20."}
+ ],
+ terms:[["int / float","عدد صحيح / عشري"],["str","نص"],["bool","منطقي True/False"],["f-string","نص منسّق"]],
+ check:{q:"ناتج 7 // 2 إيه؟",o:["3.5","3","4","1"],a:1,w:"// قسمة صحيحة بدون كسر."}
+},
+"programming:04":{
+ reviewed:"2026-12-17",
+ source:{file:"files/programming/04-condition-statements.pdf",pages:"1–40"},
+ summary_ar:"الجمل الشرطية: if وelif وelse، معاملات المقارنة والمنطق، وأهمية الإزاحة.",
+ summary_en:"Conditional statements: if, elif, else, comparison and logical operators, and indentation.",
+ concepts:[
+  {en:"if / elif / else",ar:"الجمل الشرطية",page:"ص. 10",
+   body_en:"Branches executed depending on whether a condition is True or False.",
+   body_ar:"if بتتنفّذ لو الشرط صح، elif بتجرّب شرط تاني، وelse بتشتغل لو كل اللي قبلها فشل. الترتيب مهم لأن أول شرط يتحقق بس هو اللي بيتنفّذ.",
+   example:"تقدير الدرجة: 90+ امتياز، 80+ جيد جدًا، غير كده جيد — ترتيب الشروط من الأعلى للأقل."},
+  {en:"Indentation",ar:"الإزاحة",page:"ص. 14",
+   body_en:"Python uses indentation (4 spaces) to define blocks instead of braces.",
+   body_ar:"الإزاحة مش تنسيق شكلي، هي اللي بتحدد الكود اللي جوّه الشرط. سطر واحد بإزاحة غلط بيغيّر منطق البرنامج.",
+   example:"print جوّه if بيطبع لما الشرط يتحقق؛ لو شلت الإزاحة بيطبع دايمًا."}
+ ],
+ terms:[["condition","شرط"],["comparison operator","معامل مقارنة"],["logical operator","معامل منطقي"],["branch","فرع"]],
+ check:{q:"إيه ناتج not (5 > 3)؟",o:["True","False","خطأ","None"],a:1,w:"5>3 صح، وnot بتعكسها لـ False."}
+},
+"programming:05":{
+ reviewed:"2026-12-17",
+ source:{file:"files/programming/05-loops-and-control-structures.pdf",pages:"1–50"},
+ summary_ar:"التكرار: for وwhile، دالة range، العدادات والمراكم، break وcontinue، والحلقات المتداخلة.",
+ summary_en:"Iteration: for and while loops, range, counters and accumulators, break/continue, nested loops.",
+ concepts:[
+  {en:"for loop",ar:"حلقة for",page:"ص. 9",
+   body_en:"Repeats a block for each item in a sequence or a range of numbers.",
+   body_ar:"for بتلف عدد مرات معروف مقدمًا. range(5) بتدّي 0..4، وrange(1,6) بتدّي 1..5.",
+   example:"for i in range(3): print(i) هتطبع 0 1 2."},
+  {en:"Accumulator",ar:"مراكم",page:"ص. 22",
+   body_en:"A variable that collects a running result across iterations.",
+   body_ar:"متغير بيتجمع فيه الناتج مع كل لفة، زي المجموع. لازم يبدأ بقيمة ابتدائية (صفر) قبل الحلقة.",
+   example:"total = 0 ثم total += score جوّه الحلقة — في الآخر total هو مجموع الدرجات."}
+ ],
+ terms:[["iteration","تكرار"],["range()","مدى أرقام"],["break / continue","خروج / تخطي"],["nested loop","حلقة متداخلة"]],
+ check:{q:"إيه وظيفة continue؟",o:["تخرج من الحلقة","تتخطى باقي اللفة الحالية وتكمل","توقف البرنامج","تعيد الحلقة من الأول"],a:1,w:"continue بتتخطى اللفة الحالية بس، وbreak بتخرج من الحلقة."}
+},
+"programming:06":{
+ reviewed:"2026-12-17",
+ source:{file:"files/programming/06-functions-and-modular-programming.pdf",pages:"1–40"},
+ summary_ar:"الدوال: تعريفها بـ def، الباراميتر والأرجيومنت، return، ونطاق المتغيرات وفوايد التقسيم المعياري.",
+ summary_en:"Functions: defining with def, parameters and arguments, return, scope and modular design.",
+ concepts:[
+  {en:"Function",ar:"دالة",page:"ص. 6",
+   body_en:"A named block of code that runs when called and can return a value.",
+   body_ar:"الدالة بتجمع خطوات ليها اسم، وبتتنفّذ لما ننادي عليها. أهم فايدة: تكتب المنطق مرة وتستخدمه كتير.",
+   example:"def area(w, h): return w * h — وبعدها area(3, 4) بترجّع 12."},
+  {en:"Scope",ar:"نطاق المتغير",page:"ص. 24",
+   body_en:"Where a variable is visible; variables inside a function are local.",
+   body_ar:"المتغير اللي جوّه الدالة محلي: موجود جواها بس ومبيتشافش برّاها. ده بيمنع تعارض الأسماء.",
+   example:"لو عرّفت x جوّه الدالة، print(x) برّاها هيدّي خطأ NameError."}
+ ],
+ terms:[["parameter","باراميتر"],["argument","أرجيومنت"],["return","إرجاع قيمة"],["local variable","متغير محلي"]],
+ check:{q:"الفرق بين parameter وargument؟",o:["مفيش فرق","parameter في التعريف، وargument القيمة وقت النداء","parameter قيمة وargument اسم","الاتنين للطباعة"],a:1,w:"التعريف فيه parameters، والنداء بيبعت arguments."}
+},
+"programming:07":{
+ reviewed:"2026-12-17",
+ source:{file:"files/programming/07-file-handling.pdf",pages:"1–45"},
+ summary_ar:"التعامل مع الملفات: الأنماط r/w/a، القراءة والكتابة، with open، والمسارات.",
+ summary_en:"File handling: modes r/w/a, reading and writing, with open, and paths.",
+ concepts:[
+  {en:"File mode",ar:"نمط فتح الملف",page:"ص. 12",
+   body_en:"r reads, w writes and overwrites, a appends.",
+   body_ar:"\"r\" للقراءة بس، \"w\" بيمسح الملف ويكتب من الأول، \"a\" بيضيف في الآخر من غير مسح.",
+   example:"لو عندك ملف درجات، \"w\" هيمسح الدرجات القديمة — استخدم \"a\" لو عايز تضيف."},
+  {en:"with open",ar:"الفتح الآمن",page:"ص. 20",
+   body_en:"A context manager that closes the file automatically.",
+   body_ar:"with بتقفل الملف تلقائيًا حتى لو حصل خطأ، وده اللي يضمن إن البيانات اتكتبت فعلًا.",
+   example:"with open(\"data.txt\", \"r\") as f: print(f.read())"}
+ ],
+ terms:[["read / write","قراءة / كتابة"],["append","إضافة"],["path","مسار"],["readlines()","قراءة الأسطر"]],
+ check:{q:"إيه اللي بيحصل لو فتحت ملف موجود بنمط \"w\"؟",o:["بيضيف في الآخر","بيمسح المحتوى القديم","بيقرأ بس","بيمنع الكتابة"],a:1,w:"w بيمسح ويكتب من الأول."}
+},
+"programming:08":{
+ reviewed:"2026-12-17",
+ source:{file:"files/programming/08-lists-manipulations.pdf",pages:"1–30"},
+ summary_ar:"القوائم: الفهرسة من صفر، التقطيع، الإضافة والحذف، والدوال الجاهزة زي len وsort.",
+ summary_en:"Lists: zero-based indexing, slicing, adding and removing items, and built-in methods.",
+ concepts:[
+  {en:"List",ar:"قائمة",page:"ص. 5",
+   body_en:"An ordered, mutable collection of items accessed by index.",
+   body_ar:"القائمة بتحفظ أكتر من قيمة بالترتيب، وتقدر تعدّلها بعد الإنشاء. أول عنصر فهرسه 0.",
+   example:"scores = [85, 92, 78] — scores[1] هو 92."},
+  {en:"Slicing",ar:"تقطيع",page:"ص. 14",
+   body_en:"lst[start:stop] returns items from start up to but not including stop.",
+   body_ar:"التقطيع بياخد جزء من القائمة: البداية داخلة والنهاية مش داخلة.",
+   example:"lst[1:3] بيرجّع العنصرين رقم 1 و2."}
+ ],
+ terms:[["index","فهرس"],["append / insert","إضافة"],["slice","تقطيع"],["mutable","قابل للتعديل"]],
+ check:{q:"إزاي تحذف عنصر بالفهرس؟",o:["remove()","pop()","delete()","clear()"],a:1,w:"pop(index) بتحذف بالفهرس، remove(value) بالقيمة."}
+},
+"data:01":{
+ reviewed:"2026-12-17",
+ source:{file:"files/data-fundamentals/01-introduction-to-data-lifecycle.pdf",pages:"1–45"},
+ summary_ar:"إيه البيانات، الفرق بينها وبين المعلومة، وأنواع البيانات، ودورة حياة البيانات بسبع مراحل من الجمع لحد الحذف.",
+ summary_en:"What data is, data vs information, data types, and the seven-stage data lifecycle from collection to disposal.",
+ concepts:[
+  {en:"Data vs Information",ar:"بيانات ومعلومات",page:"ص. 4",
+   body_en:"Data are raw facts without context; information is data processed into meaning.",
+   body_ar:"البيانات أرقام وحقايق لوحدها مالهاش معنى كبير. لما نضيف سياق ونعالجها تبقى معلومة تفيد في قرار.",
+   example:"درجات 85 و92 و78 دي بيانات. «متوسط الفصل 85 وأعلى درجة 92» دي معلومة."},
+  {en:"Data lifecycle",ar:"دورة حياة البيانات",page:"ص. 12",
+   body_en:"Seven stages: collection, storage, processing, analysis, sharing, archiving, deletion.",
+   body_ar:"البيانات بتمر بسبع مراحل: جمع، تخزين، معالجة، تحليل، مشاركة، أرشفة، وحذف آمن. كل مرحلة ليها هدف، وأي مرحلة ضعيفة بتأثر على اللي بعدها.",
+   example:"بيانات عملاء متجر: تتجمع من الفواتير، تتخزن، تتنضف، تتحلل مبيعات، تتشارك مع الإدارة، وتتأرشف بعد فترة."}
+ ],
+ terms:[["Data","بيانات"],["Information","معلومات"],["Data lifecycle","دورة حياة البيانات"],["Raw data","بيانات خام"]],
+ check:{q:"أول مرحلة في دورة حياة البيانات؟",o:["التحليل","الجمع","الأرشفة","المشاركة"],a:1,w:"الرحلة بتبدأ بجمع البيانات."}
+},
+"data:02":{
+ reviewed:"2026-12-17",
+ source:{file:"files/data-fundamentals/02-data-types-and-formats.pdf",pages:"1–40"},
+ summary_ar:"أنواع البيانات (مهيكلة/شبه مهيكلة/غير مهيكلة، رقمية/فئوية) وصيغ التخزين CSV وExcel وJSON وXML وتأثيرها على المعالجة.",
+ summary_en:"Data types (structured, semi-structured, unstructured; numerical, categorical) and formats CSV, Excel, JSON, XML.",
+ concepts:[
+  {en:"Structured data",ar:"بيانات مهيكلة",page:"ص. 8",
+   body_en:"Data organised in rows and columns with a fixed schema.",
+   body_ar:"منظمة في جدول بصفوف وأعمدة وشكل ثابت، زي Excel أو جداول SQL. أسهل نوع في التحليل والبحث.",
+   example:"جدول فيه أعمدة: رقم العميل، الاسم، الموبايل، المبلغ."},
+  {en:"Semi-structured",ar:"شبه مهيكلة",page:"ص. 14",
+   body_en:"Has tags or keys but no rigid table schema — JSON and XML.",
+   body_ar:"فيها مفاتيح ووسوم بتنظمها، لكن مش جدول صارم. شائعة في الـ APIs والويب.",
+   example:"{\"name\": \"Lina\", \"age\": 20} — بيانات ليها مفاتيح لكن مش صفوف وأعمدة."}
+ ],
+ terms:[["CSV","قيم مفصولة بفواصل"],["JSON","صيغة مفاتيح وقيم"],["categorical","فئوية"],["numerical","رقمية"]],
+ check:{q:"JSON بتصنّف كبيانات إيه؟",o:["مهيكلة تمامًا","شبه مهيكلة","غير مهيكلة","نص عادي"],a:1,w:"فيها مفاتيح لكن مش جدول صارم."}
+},
+"data:03":{
+ reviewed:"2026-12-17",
+ source:{file:"files/data-fundamentals/02-tutorial-data-types-and-formats.pdf",pages:"1–20"},
+ summary_ar:"توتوريال بيطبّق مفاهيم المحاضرة الأولى والتانية: بيانات مقابل معلومات، دورة الحياة، وأنواع وصيغ البيانات بأمثلة.",
+ summary_en:"Tutorial applying lecture 1 and 2 ideas: data vs information, lifecycle, types and formats with examples.",
+ concepts:[
+  {en:"Context",ar:"السياق",page:"ص. 2",
+   body_en:"The surrounding information that turns a raw value into meaning.",
+   body_ar:"السياق هو اللي بيحوّل الرقم لمعلومة: 85 لوحدها رقم، 85 درجة طالب في مادة معينة دي معلومة.",
+   example:"92 لوحدها مش بتقول حاجة؛ «92 في الرياضيات، أعلى درجة في الفصل» دي معلومة كاملة."},
+  {en:"Format choice",ar:"اختيار الصيغة",page:"ص. 8",
+   body_en:"The format affects how fast data can be read, stored and processed.",
+   body_ar:"الصيغة بتأثر على السرعة والحجم وسهولة المعالجة: CSV خفيف ومناسب للجداول، JSON مرن للبيانات المتداخلة.",
+   example:"ملف درجات بسيط → CSV. بيانات API فيها تفاصيل متداخلة → JSON."}
+ ],
+ terms:[["format","صيغة"],["context","سياق"],["schema","هيكل"],["dataset","مجموعة بيانات"]],
+ check:{q:"الدرجة 92 لوحدها تُعتبر إيه؟",o:["معلومة","بيان خام","تحليل","قرار"],a:1,w:"من غير سياق تفضل بيان خام."}
+},
+"data:04":{
+ reviewed:"2026-12-17",
+ source:{file:"files/data-fundamentals/03-data-collection-methods.pdf",pages:"1–45"},
+ summary_ar:"جمع البيانات: أولية وثانوية، الطرق والمصادر (استبيانات، مقابلات، ملاحظة، حساسات، APIs، قواعد بيانات)، وأخذ العينات.",
+ summary_en:"Data collection: primary vs secondary, methods and sources (surveys, interviews, observation, sensors, APIs, databases) and sampling.",
+ concepts:[
+  {en:"Primary vs secondary data",ar:"بيانات أولية وثانوية",page:"ص. 6",
+   body_en:"Primary data is collected by you for your purpose; secondary data already exists.",
+   body_ar:"الأولية بتجمعها بنفسك عشان هدفك. الثانوية موجودة بالفعل (تقارير، قواعد بيانات عامة) وبتوفر وقت لكن ممكن تكون مش مخصصة لسؤالك.",
+   example:"استبيان عملته بنفسك = أولي. تقرير الجهاز المركزي = ثانوي."},
+  {en:"Sampling",ar:"أخذ العينات",page:"ص. 24",
+   body_en:"Selecting a representative subset to study instead of the whole population.",
+   body_ar:"بنختار جزء ممثل من المجتمع عشان نستنتج عنه. العينة المتحيزة بتدّي نتايج مضللة حتى لو البيانات كتير.",
+   example:"استبيان لـ 100 طالب من أصل 5000 لو اختيروا عشوائيًا يمثّل الدفعة."}
+ ],
+ terms:[["survey","استبيان"],["sensor","حساس"],["API","واجهة برمجية"],["population / sample","مجتمع / عينة"]],
+ check:{q:"العينة الممثلة معناها؟",o:["كل المجتمع","جزء يعكس خصائص المجتمع","أكبر عدد ممكن","أول 10 أشخاص"],a:1,w:"التمثيل مش الحجم."}
+},
+"data:05":{
+ reviewed:"2026-12-17",
+ source:{file:"files/data-fundamentals/04-data-quality-problems.pdf",pages:"1–40"},
+ summary_ar:"جودة البيانات: ستة أبعاد للحكم على الجودة، وخمس مشاكل شائعة (قيم ناقصة، تكرار، شواذ، عدم اتساق، أخطاء إدخال).",
+ summary_en:"Data quality: six dimensions and five common problems (missing values, duplicates, outliers, inconsistency, entry errors).",
+ concepts:[
+  {en:"Quality dimensions",ar:"أبعاد الجودة",page:"ص. 8",
+   body_en:"Accuracy, completeness, consistency, timeliness, validity and uniqueness.",
+   body_ar:"ست أبعاد بنحكم بيها: الدقة، الاكتمال، الاتساق، الحداثة، الصلاحية، والتفرد. البيانات ممكن تكون كتير وبس سيئة في بُعد واحد.",
+   example:"إيميل فيه @@ دقة، حقل موبايل فاضي اكتمال، نفس العميل متكرر تفرد."},
+  {en:"Outlier",ar:"قيمة شاذة",page:"ص. 22",
+   body_en:"A value far from the rest of the data; it may be an error or a real case.",
+   body_ar:"القيمة الشاذة بعيدة عن باقي القيم. مش دايمًا غلط — أحيانًا حقيقية ومهمة، فبنتحقق قبل الحذف.",
+   example:"رواتب أغلبها 5000 وفيه 200000: ممكن يكون خطأ إدخال أو مدير فعليًا."}
+ ],
+ terms:[["accuracy","دقة"],["completeness","اكتمال"],["consistency","اتساق"],["duplicate","تكرار"]],
+ check:{q:"أي بُعد بيخص تكرار نفس العميل أكتر من مرة؟",o:["الدقة","الاكتمال","التفرد","الحداثة"],a:2,w:"التفرد (uniqueness) بيمنع التكرار."}
+},
+"data:06":{
+ reviewed:"2026-12-17",
+ source:{file:"files/data-fundamentals/05-data-cleaning.pdf",pages:"1–45"},
+ summary_ar:"تنظيف البيانات بـ pandas: الفحص، القيم الناقصة، التكرار، توحيد النصوص والأنواع، القيم غير المنطقية، والشواذ بقاعدة IQR.",
+ summary_en:"Cleaning data with pandas: inspection, missing values, duplicates, standardising text/types, invalid values and IQR outliers.",
+ concepts:[
+  {en:"Inspect first",ar:"الفحص قبل التعديل",page:"ص. 6",
+   body_en:"head, info, describe and shape show the data before any change.",
+   body_ar:"قبل أي تعديل بنشوف البيانات: عدد الصفوف والأعمدة، الأنواع، وعدد القيم الناقصة. القرار من غير فحص بيبقى تخمين.",
+   example:"df.info() بتبيّن إن عمود Phone فيه قيم ناقصة كتير — فبتفكر قبل ما تحذف العمود."},
+  {en:"Missing values",ar:"القيم الناقصة",page:"ص. 12",
+   body_en:"Drop, or fill with mean, median or mode depending on the column and context.",
+   body_ar:"في حلّين: حذف الصفوف/الأعمدة، أو التعويض بمتوسط أو وسيط أو قيمة شائعة. الوسيط أأمن لو فيه شواذ، والنص بيتعوّض بالقيمة الأكثر تكرارًا.",
+   example:"عمود Age فيه 5% ناقص ومفيش شواذ → التعويض بالمتوسط معقول."}
+ ],
+ terms:[["missing value","قيمة ناقصة"],["duplicate","تكرار"],["IQR","المدى الربيعي"],["dtype","نوع العمود"]],
+ check:{q:"عمود رقمي فيه شواذ وقيم ناقصة — التعويض الأنسب؟",o:["المتوسط","الوسيط","الصفر","أقصى قيمة"],a:1,w:"الوسيط بيتأثر أقل بالشواذ."}
+},
+"data:07":{
+ reviewed:"2026-12-17",
+ source:{file:"files/data-fundamentals/07-data-preprocessing.pdf",pages:"1–40"},
+ summary_ar:"تجهيز البيانات قبل تعلّم الآلة: تحديد X وy، اختيار الميزات، التحجيم (Min-Max, Z-score, Robust)، الترميز، وتقسيم البيانات.",
+ summary_en:"Preprocessing for machine learning: features X and target y, feature selection, scaling, encoding and train/test split.",
+ concepts:[
+  {en:"Features and target",ar:"الميزات والهدف",page:"ص. 6",
+   body_en:"X holds the inputs; y is what the model predicts.",
+   body_ar:"X هي الأعمدة اللي الموديل بيتعلم منها، وy هي الحاجة اللي عايز يتوقعها. اختيارهم الغلط بيخلي الموديل يدّي نتايج حلوة على الورق وغلط في الواقع.",
+   example:"توقع سعر شقة: X = المساحة وعدد الغرف، y = السعر."},
+  {en:"Scaling",ar:"التحجيم",page:"ص. 14",
+   body_en:"Min-Max maps values to 0–1; Z-score centres on mean with unit variance.",
+   body_ar:"لو عمود بالآلاف وعمود بالعشرات، الموديل هيتأثر بالأرقام الكبيرة. التحجيم بيخلي المقاييس متقاربة: Min-Max لـ 0–1، وZ-score حوالين المتوسط.",
+   example:"المساحة 50–200 م² والدخل 5000–50000: من غير تحجيم الدخل بيسيطر على النتيجة."}
+ ],
+ terms:[["feature","ميزة"],["target","الهدف"],["normalization","تطبيع"],["encoding","ترميز"]],
+ check:{q:"ليه بنقسم البيانات لتدريب واختبار؟",o:["لتكبير البيانات","لاختبار الموديل على بيانات جديدة","لتسريع التدريب","لحذف النص"],a:1,w:"الاختبار على بيانات منفصلة بيقيس التعميم."}
+},
+"data:08":{
+ reviewed:"2026-12-17",
+ source:{file:"files/data-fundamentals/lab-01-data-lifecycle.pdf",pages:"1–20"},
+ summary_ar:"لاب عملي على بيانات خام: استكشاف، تحديد المشاكل، قرارات تنظيف موثقة، وربط كل خطوة بمرحلة من دورة الحياة.",
+ summary_en:"Hands-on lab on raw data: explore, identify problems, document cleaning decisions, and map steps to lifecycle stages.",
+ concepts:[
+  {en:"Documented decision",ar:"قرار موثّق",page:"ص. 10",
+   body_en:"Every cleaning decision should record what changed and why.",
+   body_ar:"كل قرار تنظيف لازم يتكتب: عملت إيه وليه. التوثيق بيخلي التحليل قابل للتكرار والمراجعة، وبيوريك أنت نفسك بعد فترة.",
+   example:"«حذفت 12 صف مكرر لأن نفس رقم الطلب اتكرر» — قرار موثّق."},
+  {en:"Exploration",ar:"الاستكشاف",page:"ص. 5",
+   body_en:"Before cleaning, describe the dataset: size, types, missing, ranges.",
+   body_ar:"قبل التنظيف بنوصف البيانات: كام صف وعمود، أنواعها، نسبة النقص، ومدى القيم. الوصف هو اللي بيحدد المشاكل.",
+   example:"df.shape و df.describe() أول حاجة في أي لاب."}
+ ],
+ terms:[["raw data","بيانات خام"],["exploration","استكشاف"],["validation","تحقق"],["documentation","توثيق"]],
+ check:{q:"أول خطوة على بيانات خام في اللاب؟",o:["حذف الصفوف","استكشاف الأنواع والمشاكل","رسم النتيجة النهائية","إعادة التسمية"],a:1,w:"الاستكشاف قبل التنظيف."}
+},
+"it:01":{
+ reviewed:"2026-12-17",
+ source:{file:"files/it-essentials/01-it-essentials.pdf",pages:"1–40"},
+ summary_ar:"مقدمة في أنظمة الحوسبة: يعني إيه IT، مكونات النظام، السلامة من الكهرباء الساكنة، الصيانة الوقائية، وبيئة العمل.",
+ summary_en:"Introduction to computing systems: what IT is, system components, ESD safety, preventive maintenance and ergonomics.",
+ concepts:[
+  {en:"Information Technology",ar:"تكنولوجيا المعلومات",page:"ص. 3",
+   body_en:"Using computers, networks and software to store, process and move data.",
+   body_ar:"الـ IT مش جهاز واحد، هي منظومة: أجهزة وشبكات وبرامج بتشتغل مع بعض لتخزين البيانات ومعالجتها ونقلها.",
+   example:"نظام حضور الجامعة: جهاز على البوابة + شبكة + قاعدة بيانات = نظام IT."},
+  {en:"Preventive maintenance",ar:"الصيانة الوقائية",page:"ص. 18",
+   body_en:"Regular cleaning, updates and checks that prevent failures.",
+   body_ar:"الصيانة الوقائية شغل دوري بسيط بيمنع الأعطال: تنظيف التراب، تحديث البرامج، فحص الكابلات. أرخص بكتير من الإصلاح بعد ما الجهاز يبوظ.",
+   example:"تنظيف مراوح اللابتوب كل فترة بيمنع السخونة اللي بتقتل الأداء."}
+ ],
+ terms:[["IT","تكنولوجيا المعلومات"],["ESD","كهرباء ساكنة"],["preventive maintenance","صيانة وقائية"],["ergonomics","بيئة العمل"]],
+ check:{q:"إيه الـ ESD؟",o:["كهرباء ساكنة ممكن تتلف المكونات","نوع كابل","برنامج حماية","مقاس شاشة"],a:0,w:"لازم حماية ESD قبل لمس المكونات."}
+},
+"it:02":{
+ reviewed:"2026-12-17",
+ source:{file:"files/it-essentials/02-it-essentials.pdf",pages:"1–45"},
+ summary_ar:"مكونات الكمبيوتر: اللوحة الأم، المعالج، الذاكرة، التخزين، مزود الطاقة، وقواعد السلامة الكهربائية.",
+ summary_en:"PC components: motherboard, CPU, RAM, storage, power supply and electrical safety.",
+ concepts:[
+  {en:"RAM",ar:"الذاكرة العشوائية",page:"ص. 10",
+   body_en:"Volatile working memory: fast, cleared when power is off.",
+   body_ar:"الرام ذاكرة شغل سريعة، بتتمسح لما الجهاز يقفل. عشان كده الملف مش المفتوح بيتحفظ في الهارد قبل ما تقفل.",
+   example:"جهاز بـ 8 جيجا رام بيفتح تابات أقل من جهاز 16 جيجا."},
+  {en:"Storage (HDD/SSD)",ar:"التخزين",page:"ص. 14",
+   body_en:"Non-volatile storage that keeps data after shutdown; SSD is faster than HDD.",
+   body_ar:"التخزين بيحفظ البيانات بعد القفل. الـ SSD أسرع وأهدى من الـ HDD لكن أغلى للنفس المساحة.",
+   example:"فتح الويندوز من SSD بياخد ثواني، ومن HDD ممكن ياخد دقيقة."}
+ ],
+ terms:[["motherboard","اللوحة الأم"],["CPU","المعالج"],["PSU","مزود الطاقة"],["AC adapter","محول التيار"]],
+ check:{q:"الفرق الأساسي بين RAM والهارد؟",o:["الرام أبطأ","الرام مؤقتة والهارد دائم","الهارد أسرع","مفيش فرق"],a:1,w:"الرام بتتمسح بالقفل، الهارد بيحفظ."}
+},
+"it:03":{
+ reviewed:"2026-12-17",
+ source:{file:"files/it-essentials/ict112-tutorial-1.pdf",pages:"1–25"},
+ summary_ar:"توتوريال 1: مراجعة منظمة لمقدمة أنظمة الحوسبة، خطوات تجميع جهاز، وقواعد السلامة.",
+ summary_en:"Tutorial 1: structured review of computing systems, desktop assembly steps and safety rules.",
+ concepts:[
+  {en:"Assembly order",ar:"ترتيب التجميع",page:"ص. 8",
+   body_en:"Prepare the motherboard (CPU, cooler, RAM) before mounting it in the case.",
+   body_ar:"بنجهّز اللوحة الأم الأول: المعالج والمشتت والرام، وبعدها نثبتها في الكيس. الترتيب ده بيوفر وقت ويمنع كسر المكونات.",
+   example:"تركيب المشتت بعد تثبيت اللوحة في الكيس بيبقى أصعب بكتير."},
+  {en:"Safety first",ar:"السلامة أولًا",page:"ص. 4",
+   body_en:"Power off, unplug, and use ESD protection before touching components.",
+   body_ar:"افصل الكهرباء واستخدم حماية ESD قبل أي لمس. المكونات حساسة لدرجة إن شرارة صغيرة بتلغي الضمان.",
+   example:"أسورة ESD على المعصم موصولة بالأرضي = حماية بسيطة وفعالة."}
+ ],
+ terms:[["assembly","تجميع"],["grounding","تأريض"],["thermal paste","معجون حراري"],["case","صندوق الجهاز"]],
+ check:{q:"أول خطوة في تجميع جهاز؟",o:["تثبيت اللوحة في الكيس","تجهيز اللوحة الأم بالمعالج والرام","توصيل الكهرباء","تشغيل النظام"],a:1,w:"تجهيز اللوحة قبل التثبيت."}
+},
+"it:04":{
+ reviewed:"2026-12-17",
+ source:{file:"files/it-essentials/pc-components-tutorial.pdf",pages:"1–20"},
+ summary_ar:"توتوريال مكونات الكمبيوتر: السلامة الكهربائية، المحولات، الأجزاء عالية الفولت، والصيانة.",
+ summary_en:"PC components tutorial: electrical safety, adapters, high-voltage parts and maintenance.",
+ concepts:[
+  {en:"AC adapter compatibility",ar:"توافق المحول",page:"ص. 4",
+   body_en:"Each laptop needs its own adapter voltage and current; swapping damages hardware.",
+   body_ar:"المحول مش أي محول: الفولت والتيار لازم يطابقوا الجهاز. محول مختلف ممكن يحرق البطارية أو اللوحة.",
+   example:"محول 19V على لابتوب 12V = تلف محتمل للجهاز."},
+  {en:"High-voltage parts",ar:"أجزاء عالية الفولت",page:"ص. 6",
+   body_en:"Printer power supplies and CRTs keep dangerous voltage even when off.",
+   body_ar:"بعض الأجزاء زي مزود طاقة الطابعة بيفضل فيه فولت عالي حتى بعد فصل الكهرباء، فماينفعش نفتحه من غير تدريب.",
+   example:"فك مزود طاقة طابعة بسرعة = خطر صدمة كهربائية."}
+ ],
+ terms:[["voltage","فولت"],["current","تيار"],["high voltage","فولت عالي"],["maintenance","صيانة"]],
+ check:{q:"لو استخدمت محول تيار مختلف عن الأصلي؟",o:["مفيش مشكلة","ممكن يتلف الجهاز أو المحول","بيشحن أسرع","بيوفر طاقة"],a:1,w:"المحول لازم يطابق الجهاز."}
+},
+"math:01":{
+ reviewed:"2026-12-17",
+ source:{file:"files/mathematics/01-lecture-1.pdf",pages:"1–20"},
+ summary_ar:"التعبيرات والحدود والمعاملات والرموز التجميعية، والفرق بين التعبير والمعادلة، وتجميع الحدود المتشابهة.",
+ summary_en:"Expressions, terms, coefficients and grouping symbols; expression vs equation; collecting like terms.",
+ concepts:[
+  {en:"Expression vs Equation",ar:"تعبير ومعادلة",page:"ص. 2",
+   body_en:"An expression has no equals sign; an equation states two things are equal.",
+   body_ar:"التعبير زي 2x + 7 — مفيش يساوي، فمش بنحله لكن بنبسّطه. المعادلة زي 2x + 7 = 15 — فيها يساوي، فبنحل ونطلع قيمة x.",
+   example:"3a² + 4a − 1 تعبير. 3a² + 4a − 1 = 0 معادلة."},
+  {en:"Like terms",ar:"الحدود المتشابهة",page:"ص. 8",
+   body_en:"Terms with the same variable and the same exponent can be combined.",
+   body_ar:"بنجمع الحدود اللي ليها نفس المتغير ونفس الأس بس: 3x + 5x = 8x، لكن 3x² و3x مايتجمعوش.",
+   example:"4x² − 3x + 7 + 2x² = 6x² − 3x + 7."}
+ ],
+ terms:[["term","حد"],["coefficient","معامل"],["like terms","حدود متشابهة"],["distributive property","خاصية التوزيع"]],
+ check:{q:"المعامل في الحد −3x؟",o:["3","−3","x","1"],a:1,w:"المعامل بيشمل الإشارة."}
+},
+"math:02":{
+ reviewed:"2026-12-17",
+ needs_input:true,
+ source:{file:"files/mathematics/02-lecture-2.pdf",pages:"—"},
+ summary_ar:"ملف المحاضرة التانية سكانر (صور) والنص مش قابل للاستخراج، فالشرح هنا محتاج إدخال يدوي.",
+ summary_en:"The lecture 2 file is scanned images; text is not extractable, so the explanation needs manual entry.",
+ concepts:[],
+ terms:[],
+ check:null
+},
+"math:03":{
+ reviewed:"2026-12-17",
+ source:{file:"files/mathematics/03-quadratic-equations.pdf",pages:"1–15"},
+ summary_ar:"المعادلات التربيعية وأربع طرق للحل: التحليل، إكمال المربع، القانون العام، والرسم.",
+ summary_en:"Quadratic equations and four solving methods: factorisation, completing the square, the formula, and graphing.",
+ concepts:[
+  {en:"Quadratic equation",ar:"معادلة تربيعية",page:"ص. 2",
+   body_en:"An equation of the form ax² + bx + c = 0 with a ≠ 0.",
+   body_ar:"أعلى أس فيها 2، والـ a مش صفر (لو صفر تبقى خطية). ليها غالبًا جذرين.",
+   example:"2x² − 5x + 3 = 0 معادلة تربيعية."},
+  {en:"Discriminant",ar:"المميز",page:"ص. 6",
+   body_en:"b² − 4ac decides the number and type of roots.",
+   body_ar:"المميز بيقولك نوع الجذور قبل ما تحل: موجب = جذرين حقيقيين، صفر = جذر مكرر، سالب = مفيش جذور حقيقية.",
+   example:"x² + 4 = 0 → b²−4ac = −16 سالب → مفيش حل حقيقي."}
+ ],
+ terms:[["roots","جذور"],["factorisation","تحليل"],["discriminant","مميز"],["vertex","رأس المنحنى"]],
+ check:{q:"لو المميز سالب، الجذور؟",o:["حقيقية ومختلفة","حقيقية ومتساوية","غير حقيقية","مفيش معادلة"],a:2,w:"b²−4ac < 0 يعني مفيش جذور حقيقية."}
+},
+"math:04":{
+ reviewed:"2026-12-17",
+ source:{file:"files/mathematics/04-vectors.pdf",pages:"1–30"},
+ summary_ar:"المتجهات: المقدار والاتجاه، المركبات، الجمع والطرح، والضرب القياسي وتطبيقاته.",
+ summary_en:"Vectors: magnitude and direction, components, addition and subtraction, dot product and applications.",
+ concepts:[
+  {en:"Vector",ar:"متجه",page:"ص. 2",
+   body_en:"A quantity with both magnitude and direction, unlike a scalar.",
+   body_ar:"المتجه له مقدار واتجاه مع بعض. الإزاحة 5 كم شمال متجه، لكن درجة الحرارة 30 متجهش.",
+   example:"قوة 10 نيوتن لليمين = متجه؛ كتلة 10 كجم = قياسي."},
+  {en:"Magnitude",ar:"المقدار",page:"ص. 5",
+   body_en:"Length of the vector: √(x² + y²) from its components.",
+   body_ar:"مقدار المتجه طوله، وبنحسبه من المركبات بنظرية فيثاغورس.",
+   example:"المتجه (3, 4) مقداره √(9+16) = 5."}
+ ],
+ terms:[["scalar","قياسي"],["component","مركبة"],["dot product","ضرب قياسي"],["resultant","محصلة"]],
+ check:{q:"مقدار المتجه (6, 8)؟",o:["10","14","48","2"],a:0,w:"√(36+64) = 10."}
+},
+"math:05":{
+ reviewed:"2026-12-17",
+ needs_input:true,
+ source:{file:"files/mathematics/week-2.pdf",pages:"—"},
+ summary_ar:"ورقة تمارين أسبوع 2 — محتاجة إدخال يدوي للأسئلة والحلول، الملف مش نصي.",
+ summary_en:"Week 2 exercise sheet — questions and solutions need manual entry; the file is not text.",
+ concepts:[],terms:[],check:null
+},
+"math:06":{
+ reviewed:"2026-12-17",
+ needs_input:true,
+ source:{file:"files/mathematics/exercises.pdf",pages:"—"},
+ summary_ar:"ورقة تمارين إضافية — محتاجة إدخال يدوي، الملف صور.",
+ summary_en:"Extra exercises sheet — needs manual entry; the file is images.",
+ concepts:[],terms:[],check:null
+},
+"english:01":{
+ reviewed:"2026-12-17",
+ note:"ملف المحاضرة سكانر (صور) — الشرح تحت مبسط من إعدادنا ومرتبط بالملف الأصلي.",
+ source:{file:"files/english-chinese/present-tenses.pdf",pages:"—"},
+ summary_ar:"الأزمنة الحاضرة: المضارع البسيط والمضارع المستمر، ومتى نستخدم كل واحد.",
+ summary_en:"Present tenses: present simple vs present continuous, and when to use each.",
+ concepts:[
+  {en:"Present Simple",ar:"المضارع البسيط",page:"—",
+   body_en:"Facts, habits and routines: I study every day. He studies every day.",
+   body_ar:"بنستخدمه للحقايق والعادات: بحصل بانتظام. مع he/she/it بنضيف s للفعل.",
+   example:"She drinks coffee every morning — عادة متكررة."},
+  {en:"Present Continuous",ar:"المضارع المستمر",page:"—",
+   body_en:"Actions happening now: am/is/are + verb-ing.",
+   body_ar:"لحدث شغّال دلوقتي أو مؤقت: am/is/are + الفعل + ing.",
+   example:"She is drinking coffee now — بتحصل في اللحظة دي."}
+ ],
+ terms:[["tense","زمن"],["routine","روتين"],["signal word","كلمة دالة"],["auxiliary","فعل مساعد"]],
+ check:{q:"He ___ to school every day.",o:["go","goes","going","is go"],a:1,w:"مع he/she/it بنضيف s في المضارع البسيط."}
+},
+"english:02":{
+ reviewed:"2026-12-17",
+ note:"ملف المحاضرة سكانر (صور) — الشرح تحت مبسط من إعدادنا.",
+ source:{file:"files/english-chinese/reading-listening-past-tenses.pdf",pages:"—"},
+ summary_ar:"الأزمنة الماضية ومهارات القراءة والاستماع: Past Simple وPast Continuous وكلمات الدلالة.",
+ summary_en:"Past tenses with reading and listening: past simple, past continuous and signal words.",
+ concepts:[
+  {en:"Past Simple",ar:"الماضي البسيط",page:"—",
+   body_en:"Finished actions: verb + ed, or an irregular form (go → went).",
+   body_ar:"لحدث انتهى في وقت معروف. الأفعال المنتظمة بتاخد ed، والشاذة ليها شكل خاص لازم تتحفظ.",
+   example:"They went to the cinema yesterday."},
+  {en:"Past Continuous",ar:"الماضي المستمر",page:"—",
+   body_en:"An action in progress in the past: was/were + verb-ing.",
+   body_ar:"لحدث كان مستمر في وقت ماضي، وغالبًا بيتقاطع مع حدث تاني.",
+   example:"I was studying when he called."}
+ ],
+ terms:[["irregular verb","فعل شاذ"],["signal word","كلمة دالة"],["pronunciation","نطق"],["listening","استماع"]],
+ check:{q:"They ___ to the cinema yesterday.",o:["go","goes","went","going"],a:2,w:"yesterday علامة ماضي، وgo شاذة → went."}
+},
+"english:03":{
+ reviewed:"2026-12-17",
+ note:"ملف المحاضرة سكانر (صور) — الشرح تحت مبسط من إعدادنا.",
+ source:{file:"files/english-chinese/possessive.pdf",pages:"—"},
+ summary_ar:"الملكية: 's، وصفات الملكية (my, your, his)، وضمائر الملكية (mine, yours).",
+ summary_en:"Possession: 's, possessive adjectives (my, your, his) and possessive pronouns (mine, yours).",
+ concepts:[
+  {en:"Possessive 's",ar:"إضافة 's",page:"—",
+   body_en:"Add 's to a person to show possession: Ahmed's book.",
+   body_ar:"بنضيف 's للشخص عشان نبيّن الملكية. للجمع المنتهي بـ s بنضيف ' بس.",
+   example:"the students' books = كتب الطلاب (جمع)."},
+  {en:"Possessive adjectives",ar:"صفات الملكية",page:"—",
+   body_en:"my, your, his, her, its, our, their come before a noun.",
+   body_ar:"بتيجي قبل الاسم مباشرة: her name، their books.",
+   example:"Her name is Sara — مش Hers name."}
+ ],
+ terms:[["possessive","ملكية"],["adjective","صفة"],["pronoun","ضمير"],["apostrophe","علامة '"]],
+ check:{q:"اختيار صح: the book of Ahmed",o:["Ahmed's book","Ahmed book's","Ahmeds book","book Ahmed's"],a:0,w:"'s للشخص."}
+},
+"ppcs:01":{
+ reviewed:"2026-12-17",
+ needs_input:true,
+ source:{file:"files/ppcs/ppcs-midterm-summary.pdf",pages:"—"},
+ summary_ar:"ملخص ميدتيرم المهارات المهنية والتواصل موجود كملف، والشرح هنا محتاج إدخال يدوي عشان يبقى مبني على الملف نفسه.",
+ summary_en:"The PPCS midterm summary file is there; the explanation needs manual entry so it stays grounded in the file.",
+ concepts:[],terms:[],check:null
+}
+};

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نقاط ضعفي — منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
+<link rel="stylesheet" href="../assets/css/app.css?v=4">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="review.html" class="active">نقاط ضعفي</a><a href="admin.html">الإدارة</a></nav>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">◐</button>
+</div></header>
+<main class="wrap">
+  <section class="hero" style="padding-bottom:8px">
+    <span class="eyebrow">● مبنية على إجاباتك الفعلية</span>
+    <h1>راجع <span class="grad">نقاط ضعفك</span></h1>
+    <p class="lead">كل سؤال غلطت فيه بيتسجل هنا مع المحاضرة بتاعته. مفيش أرقام وهمية — لو مفيش بيانات، الصفحة هتقولك كده.</p>
+  </section>
+  <section>
+    <div class="sec-head"><div><h2>الأسئلة اللي غلطت فيها</h2><p id="cnt"></p></div>
+      <button class="chip" id="clearBtn">امسح السجل</button></div>
+    <div id="weak" class="lectures"></div>
+  </section>
+  <section>
+    <div class="sec-head"><div><h2>اقتراح مراجعة</h2><p>محاضرات قريبة من موعد ومحتاجة مراجعة</p></div></div>
+    <div id="suggest" class="lectures"></div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>التقدم محفوظ على المتصفح ده فقط.</span></div></footer>
+<script src="../assets/js/data.js?v=4"></script>
+<script src="../assets/js/quizzes.js?v=4"></script>
+<script src="../assets/js/lessons.js?v=4"></script>
+<script src="../assets/js/app.js?v=4"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const weak=store.get('weak',[]);
+  document.getElementById('cnt').textContent=weak.length?`${weak.length} سؤال محفوظ`:'لسه مفيش أسئلة غلط مسجلة';
+  const box=document.getElementById('weak');
+  box.innerHTML=weak.length?weak.slice().reverse().map(w=>{
+    const s=SUBJECTS.find(x=>x.id===w.s); if(!s) return '';
+    return `<div class="lecture" style="--accent:${s.accent}"><div class="num">!</div>
+      <div class="body"><b>${w.q}</b><span>${s.name} · المحاضرة ${w.l} · الإجابة الصح: ${w.correct}</span></div>
+      <div class="acts"><a class="chip" href="lesson.html?s=${w.s}&l=${w.l}">راجع الشرح</a>
+      <a class="chip quiz" href="quiz.html?s=${w.s}&l=${w.l}">أعد الاختبار</a></div></div>`}).join('')
+    :'<div class="note">لسه مااخدتش اختبارات كفاية. ابدأ باختبار أي محاضرة وبعدها هتلاقي أسئلتك الغلط هنا.</div>';
+  document.getElementById('clearBtn').onclick=()=>{store.set('weak',[]);location.reload()};
+
+  const read=store.get('read',{}), check=store.get('check',{});
+  const sug=[];
+  SUBJECTS.forEach(s=>s.lectures.forEach(l=>{
+    const seen=(read[s.id]||{})[l.n], ok=(check[s.id]||{})[l.n];
+    if(!ok) sug.push({s,l,score:(seen?1:0)});
+  }));
+  const up=DEADLINES.filter(d=>daysTo(d.date)>=0).map(d=>d.subject);
+  sug.sort((a,b)=>(up.includes(b.s.id)-up.includes(a.s.id))||a.score-b.score);
+  document.getElementById('suggest').innerHTML=sug.slice(0,6).map(x=>`<div class="lecture" style="--accent:${x.s.accent}">
+    <div class="num">${x.l.n}</div><div class="body"><b>${x.l.title}</b><span>${x.s.name}${up.includes(x.s.id)?' · عليه موعد قريب':''}</span></div>
+    <div class="acts"><a class="chip" href="lesson.html?s=${x.s.id}&l=${x.l.n}">اشرحها</a></div></div>`).join('')
+    || '<div class="note">كل المحاضرات اتخطت في الاختبارات. 👌</div>';
+});
+</script>
+</body></html>

@@ -1,0 +1,47 @@
+/* ===== صفحة الدرس ===== */
+.crumb{font-size:13px;color:var(--muted);padding:18px 0 6px}
+.crumb a{color:var(--accent,var(--brand));font-weight:700}
+.lesson-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;justify-content:space-between;margin:6px 0 18px}
+.lesson-head h1{margin:0;font-size:clamp(24px,3.6vw,34px);letter-spacing:-.6px;line-height:1.35}
+.lesson-head .sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{background:none;border:0;color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;padding:9px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent,var(--brand)) 18%,transparent);color:var(--text)}
+.src-card{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:16px 18px;margin:18px 0}
+.src-card .t{font-size:13.5px;color:var(--muted);margin:0}
+.src-card b{font-size:14.5px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0;font-size:11.5px}
+.legend span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.legend .orig{background:rgba(47,208,138,.12);border-color:rgba(47,208,138,.35);color:#8CE7BD}
+.legend .simp{background:rgba(110,139,255,.12);border-color:rgba(110,139,255,.35);color:#A9BBFF}
+.progress-line{height:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:4px 0 22px}
+.progress-line i{display:block;height:100%;background:linear-gradient(90deg,var(--accent,var(--brand)),var(--brand-2))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px}
+.card p{margin:0 0 10px;color:var(--text);font-size:15px;line-height:1.85}
+.card p.muted{color:var(--muted);font-size:14px}
+.concept{border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-bottom:12px;background:var(--card-2)}
+.concept .term{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.concept .term b{font-size:16px}
+.concept .term .ar{color:var(--accent,var(--brand));font-weight:800;font-size:14px}
+.concept .page{font-size:11.5px;color:var(--muted-2);border:1px solid var(--line);border-radius:7px;padding:2px 8px}
+.example{border-inline-start:3px solid var(--warn);background:rgba(255,194,75,.07);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--muted);margin-top:10px}
+.en{direction:ltr;text-align:left;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);font-size:14px;line-height:1.7}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.term-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;background:var(--bg-soft)}
+.term-row b{direction:ltr;font-family:ui-sans-serif,system-ui,sans-serif}
+.check{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin:14px 0}
+.check h2{font-size:16px;margin:0 0 12px}
+.check .opt{font-size:14px}
+.tpl{border:1px dashed var(--line-2);border-radius:var(--r-md);padding:20px;background:var(--card-2);color:var(--muted);font-size:14px}
+.tpl b{color:var(--text)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin:22px 0 40px;flex-wrap:wrap}
+.focus .site-head,.focus .site-foot,.focus .crumb,.focus .toolbar{display:none}
+.focus #lessonMain{max-width:760px}
+.focus .card,.focus .concept{background:transparent;border-color:transparent;padding-inline:0}
+.focus .concept{border-bottom:1px solid var(--line);border-radius:0;padding-bottom:22px}
+body{font-size:16.5px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+@media (max-width:620px){.src-card{grid-template-columns:1fr}}

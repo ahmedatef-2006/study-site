@@ -1,0 +1,116 @@
+/* ===== صفحة الدرس ===== */
+(function(){
+  const p=new URLSearchParams(location.search);
+  const sid=p.get('s'), lid=p.get('l');
+  const s=SUBJECTS.find(x=>x.id===sid);
+  const lec=s&&s.lectures.find(l=>l.n===lid);
+  const key=sid+':'+lid, L=LESSONS[key];
+  const root=document.getElementById('lesson');
+  if(!s||!lec){root.innerHTML='<div class="tpl">الدرس مش موجود. <a href="../index.html">رجوع للمواد</a></div>';return}
+  document.documentElement.style.setProperty('--accent',s.accent);
+  document.title=`${lec.title} — ${s.name}`;
+  const idx=s.lectures.findIndex(l=>l.n===lid);
+  const prev=s.lectures[idx-1], next=s.lectures[idx+1];
+  let lang=store.get('lang','ar'), focus=store.get('focus',false);
+  if(focus) document.body.classList.add('focus');
+
+  document.getElementById('crumb').innerHTML=
+    `<a href="../index.html">المواد</a> ← <a href="${s.id}.html">${s.name}</a> ← المحاضرة ${lec.n}`;
+
+  const done=store.get('read',{});
+  const passed=store.get('check',{});
+  const readCount=Object.keys(done[sid]||{}).length;
+  const pct=Math.round(readCount/s.lectures.length*100);
+
+  function src(){
+    const l=L||{};
+    const f=l.source?l.source.file:lec.file;
+    const pages=l.source?l.source.pages:'—';
+    const name=decodeURIComponent(f.split('/').pop());
+    return `<div class="src-card">
+      <div><b>المصدر الأصلي: ${name}</b>
+        <p class="t">${s.name} · المحاضرة ${lec.n} · الصفحات: ${pages} · آخر مراجعة للشرح: ${l.reviewed||'—'}</p>
+        <div class="legend"><span class="orig">محتوى المنهج الأصلي = الملف</span><span class="simp">الشرح المبسط = من إعدادنا</span></div>
+      </div>
+      <a class="chip" href="../${lec.file}" target="_blank" rel="noopener">افتح ملف الدكتور</a>
+    </div>`;
+  }
+  function body(){
+    if(!L||L.needs_input||!L.concepts.length){
+      return `<div class="tpl"><b>الشرح هنا محتاج إدخال يدوي.</b><br>
+        الملف الأصلي موجود ومفتوح من فوق، لكن النص فيه مش قابل للاستخراج آليًا (سكانر/صور) أو المحتوى لسه مااتراجعش.
+        استخدم <a href="admin.html" style="color:var(--brand);font-weight:700">لوحة الإدارة</a> لإضافة الشرح، أو أبلغنا ونجهزه من الملف.
+        <div class="example">الملف: ${decodeURIComponent(lec.file.split('/').pop())}</div></div>`;
+    }
+    const b=(o)=>lang==='ar'?o.body_ar:(lang==='en'?`<span class="en">${o.body_en}</span>`:`${o.body_ar}<div class="en" style="margin-top:6px">${o.body_en}</div>`);
+    const sum=lang==='ar'?L.summary_ar:(lang==='en'?`<span class="en">${L.summary_en}</span>`:`${L.summary_ar}<div class="en" style="margin-top:8px">${L.summary_en}</div>`);
+    const concepts=L.concepts.map(c=>`<div class="concept">
+      <div class="term"><b>${c.en}</b><span class="ar">${c.ar}</span><span class="page">${c.page||''}</span></div>
+      <p>${b(c)}</p>
+      ${c.example?`<div class="example"><b>مثال:</b> ${c.example}</div>`:''}
+    </div>`).join('');
+    const terms=(L.terms&&L.terms.length)?`<div class="card"><h2>مصطلحات المحاضرة</h2><div class="terms">
+      ${L.terms.map(t=>`<div class="term-row"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div></div>`:'';
+    return `<div class="card"><h2>خلاصة المحاضرة</h2><p>${sum}</p>${L.note?`<p class="muted">${L.note}</p>`:''}</div>
+      <div class="card"><h2>الشرح — مفهوم مفهوم</h2>${concepts}</div>${terms}`;
+  }
+  function check(){
+    if(!L||!L.check) return '';
+    const c=L.check, ok=passed[key];
+    return `<div class="check" id="chk"><h2>اختبر فهمك ${ok?'· <span style="color:var(--ok);font-size:13px">تم ✓</span>':''}</h2>
+      <p style="margin:0 0 12px">${c.q}</p>
+      <div class="opts">${c.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="explain" id="cex"></div></div>`;
+  }
+  function render(){
+    root.innerHTML=`<div class="lesson-head">
+      <div><h1>${lec.title}</h1><div class="sub">${s.name} · المحاضرة ${lec.n} · ${lec.meta}</div></div>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="لغة الشرح">
+          <button data-l="ar" aria-pressed="${lang==='ar'}">الشرح بالمصري</button>
+          <button data-l="en" aria-pressed="${lang==='en'}">English</button>
+          <button data-l="both" aria-pressed="${lang==='both'}">الاتنين</button>
+        </div>
+        <button class="chip" id="focusBtn">${focus?'خروج من وضع التركيز':'وضع تركيز'}</button>
+      </div></div>
+      <div class="progress-line"><i style="width:${pct}%"></i></div>
+      <div class="sub" style="font-size:12.5px;color:var(--muted);margin:-16px 0 14px">${readCount} من ${s.lectures.length} محاضرة مقروءة في المادة (${pct}%)</div>
+      ${src()}${body()}${check()}
+      <div class="nav2">
+        ${prev?`<a class="chip" href="lesson.html?s=${sid}&l=${prev.n}">→ ${prev.title}</a>`:'<span></span>'}
+        ${next?`<a class="chip" href="lesson.html?s=${sid}&l=${next.n}">${next.title} ←</a>`:'<span></span>'}
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div><b style="font-size:14px">فيه غلطة في الشرح؟</b><div class="sub" style="font-size:12.5px;color:var(--muted)">بلّغ عنها وهتتراجع</div></div>
+        <div class="toolbar">
+          <a class="chip" target="_blank" rel="noopener" href="https://github.com/ahmedatef-2006/study-site/issues/new?title=${encodeURIComponent('خطأ في '+s.name+' - المحاضرة '+lec.n)}&body=${encodeURIComponent('الدرس: '+lec.title+'\nالرابط: '+location.href+'\n\nالخطأ: ')}">أبلغ عن خطأ</a>
+          <a class="chip quiz" href="quiz.html?s=${sid}&l=${lid}">اختبار المحاضرة</a>
+        </div>
+      </div>`;
+    root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);render();bind()});
+    const fb=document.getElementById('focusBtn');
+    if(fb) fb.onclick=()=>{focus=!focus;store.set('focus',focus);document.body.classList.toggle('focus',focus);render();bind()};
+    bind();
+  }
+  function bind(){
+    root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);render()});
+    const fb=document.getElementById('focusBtn');
+    if(fb) fb.onclick=()=>{focus=!focus;store.set('focus',focus);document.body.classList.toggle('focus',focus);render()};
+    const c=L&&L.check; if(!c) return;
+    root.querySelectorAll('#chk .opt').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k, opts=root.querySelectorAll('#chk .opt');
+      if(root.dataset.answered) return; root.dataset.answered='1';
+      opts[c.a].classList.add('correct');
+      if(k!==c.a) opts[k].classList.add('wrong');
+      const ex=document.getElementById('cex'); ex.style.display='block';
+      ex.innerHTML=`<b>${k===c.a?'صح ✓':'الإجابة الصح: '+c.o[c.a]}</b><br>${c.w||''}`;
+      if(k===c.a){const p=store.get('check',{});p[key]=1;store.set('check',p);}
+      markRead();
+    });
+    markRead();
+  }
+  function markRead(){
+    const r=store.get('read',{});(r[sid]=r[sid]||{})[lid]=Date.now();store.set('read',r);
+  }
+  render();
+})();

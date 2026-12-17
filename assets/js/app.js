@@ -63,11 +63,13 @@ function renderSubject(){
   const done=progress()[s.id]||{};
   const items=s.lectures.map(l=>{
     const hasQ=(QUIZZES[s.id]||{})[l.n];
-    return `<div class="lecture" data-search="${(l.title+' '+s.name).toLowerCase()}">
+    const hasL=!!(typeof LESSONS!=='undefined'&&LESSONS[s.id+':'+l.n]);
+    return `<div class="lecture" data-search="${(l.title+' '+s.name+' '+l.n).toLowerCase()}">
       <div class="num">${l.n}</div>
-      <div class="body"><b>${l.title}</b><span>${l.meta}${done[l.n]?' · <span class="done">تم الاختبار ✓</span>':''}</span></div>
+      <div class="body"><b><a href="lesson.html?s=${s.id}&l=${l.n}">${l.title}</a></b><span>${l.meta}${done[l.n]?' · <span class="done">تم الاختبار ✓</span>':''}</span></div>
       <div class="acts">
-        <a class="chip" href="../${l.file}" target="_blank" rel="noopener">افتح الملف</a>
+        ${hasL?`<a class="chip" href="lesson.html?s=${s.id}&l=${l.n}">الشرح</a>`:''}
+        <a class="chip" href="../${l.file}" target="_blank" rel="noopener">الملف</a>
         ${hasQ?`<a class="chip quiz" href="quiz.html?s=${s.id}&l=${l.n}">اختبر نفسك</a>`:''}
       </div></div>`}).join('');
   const extra=(s.extra||[]).map(e=>`<div class="lecture"><div class="num">·</div>
@@ -96,12 +98,16 @@ function renderExams(){
     const items=groups[date].map(d=>{
       const s=subjById(d.subject);
       return `<div class="item" style="--accent:${s?s.accent:'#888'}"><span class="dot"></span>
-        <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${d.time?' · '+d.time:''} — ${d.note}</span></div>
-        <span class="tag ${d.type}">${{exam:'امتحان',quiz:'كويز',due:'تسليم',disc:'مناقشة'}[d.type]||d.type}</span></div>`}).join('');
+        <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${d.time?' · '+d.time:''} — ${d.note}${d.source?' · <span style="color:var(--muted-2)">المصدر: '+d.source+'</span>':''}</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <span class="tag ${d.type}">${{exam:'امتحان',quiz:'كويز',due:'تسليم',disc:'مناقشة'}[d.type]||d.type}</span>
+        ${s?`<a class="chip" style="font-size:11.5px;padding:5px 10px" href="${s.id}.html">ملفات المراجعة</a>`:''}</div></div>`}).join('');
     const dd=daysTo(date);
     return `<div class="day-group"><div class="day-head"><b>${fmtDate(date)}</b>
       <span class="cd">${dd===0?'النهارده':dd===1?'بكرة':dd>0?'بعد '+dd+' يوم':'عدّى'}</span></div>${items}</div>`}).join('');
   const btn=$('#icsBtn'); if(btn) btn.onclick=downloadICS;
+  const st=$('#stamp');
+  if(st) st.innerHTML=`آخر تحديث للمواعيد: <b>${typeof UPDATED!=='undefined'?UPDATED:'—'}</b> · المصدر مكتوب تحت كل موعد.`;
 }
 function downloadICS(){
   const pad=n=>String(n).padStart(2,'0');
@@ -119,10 +125,52 @@ function downloadICS(){
   const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mawaid-elde3a.ics'; a.click();
 }
+
+function renderNow(){
+  const el=$('#now'); if(!el) return;
+  const read=store.get('read',{}), check=store.get('check',{});
+  const up=DEADLINES.filter(d=>daysTo(d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
+  const near=up[0];
+  let html='';
+  if(near){
+    const s=subjById(near.subject);
+    if(s){
+      const todo=s.lectures.filter(l=>!((check[s.id]||{})[l.n])).slice(0,3);
+      html+=`<div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-bottom:14px">
+        <b style="font-size:15px">أقرب موعد: ${near.title} — ${fmtDate(near.date)}</b>
+        <p style="color:var(--muted);font-size:13.5px;margin:6px 0 12px">${todo.length?'ابدأ من المحاضرات اللي لسه مااختبرتش فيها:':'كل محاضرات المادة دي اتخطت في الاختبارات — راجع الملخصات قبل الموعد.'}</p>
+        <div class="lectures">${todo.map(l=>`<div class="lecture" style="--accent:${s.accent}">
+          <div class="num">${l.n}</div><div class="body"><b><a href="pages/lesson.html?s=${s.id}&l=${l.n}">${l.title}</a></b><span>${s.name}</span></div>
+          <div class="acts"><a class="chip" href="pages/lesson.html?s=${s.id}&l=${l.n}">اشرحها</a></div></div>`).join('')}</div></div>`;
+    }
+  }
+  const weak=store.get('weak',[]);
+  if(weak.length) html+=`<div class="note">عندك ${weak.length} سؤال غلط محفوظ — <a href="pages/review.html" style="color:var(--brand);font-weight:800">راجع نقاط ضعفك ←</a></div>`;
+  el.innerHTML=html;
+}
+function renderSearch(){
+  const inp=$('#searchInput'); if(!inp) return;
+  const box=$('#searchResults');
+  const items=[];
+  SUBJECTS.forEach(s=>s.lectures.forEach(l=>{
+    const L=(typeof LESSONS!=='undefined')?LESSONS[s.id+':'+l.n]:null;
+    const terms=(L&&L.terms?L.terms.map(t=>t[0]+' '+t[1]).join(' '):'');
+    items.push({t:l.title,s:s.name,href:`pages/lesson.html?s=${s.id}&l=${l.n}`,hay:(l.title+' '+s.name+' '+s.en+' '+l.n+' '+terms).toLowerCase()});
+  }));
+  inp.oninput=()=>{
+    const v=inp.value.trim().toLowerCase();
+    if(!v){box.innerHTML='';return}
+    const hits=items.filter(i=>i.hay.includes(v)).slice(0,8);
+    box.innerHTML=hits.length?hits.map(h=>`<a class="lecture" href="${h.href}"><div class="num">↗</div>
+      <div class="body"><b>${h.t}</b><span>${h.s}</span></div></a>`).join('')
+      :'<div class="note">مفيش نتايج — جرّب كلمة تانية أو بالإنجليزي.</div>';
+  };
+}
+
 function renderReview(){
   const el=$('#review'); if(!el)return;
   el.innerHTML=REVIEW.map(r=>`<div class="lecture"><div class="num">★</div>
     <div class="body"><b>${r.title}</b><span>${r.sub} · ${r.meta}</span></div>
     <div class="acts"><a class="chip" href="${r.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
 }
-document.addEventListener('DOMContentLoaded',()=>{themeInit();renderHome();renderSubject();renderExams();renderReview()});
+document.addEventListener('DOMContentLoaded',()=>{themeInit();renderHome();renderSubject();renderExams();renderReview();renderNow();renderSearch()});

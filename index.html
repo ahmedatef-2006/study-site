@@ -7,7 +7,7 @@
 <meta name="description" content="كل محاضرات وملفات الدفعة، اختبارات على كل جزء من المنهج، ومواعيد الامتحانات والتسليمات في مكان واحد.">
 <meta name="theme-color" content="#070A10">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="assets/css/app.css?v=3">
+<link rel="stylesheet" href="assets/css/app.css?v=4">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -16,6 +16,7 @@
   <nav class="head-nav">
     <a href="index.html" class="active">المواد</a>
     <a href="pages/exams.html">المواعيد</a>
+    <a href="pages/review.html">نقاط ضعفي</a>
     <a href="pages/admin.html">الإدارة</a>
   </nav>
   <button class="icon-btn" id="themeBtn" title="تبديل الوضع">◐</button>
@@ -32,6 +33,16 @@
     </div>
     <div class="stats" id="stats"></div>
     <div id="next"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>ماذا أذاكر الآن؟</h2><p>مبني على المواعيد القادمة واللي لسه مااختبرتش فيه</p></div></div>
+    <div id="now"></div>
+    <div class="searchbar" style="margin-top:6px">
+      <span aria-hidden="true">🔎</span>
+      <input id="searchInput" placeholder="ابحث باسم مادة أو محاضرة أو مصطلح (عربي أو إنجليزي)…" aria-label="بحث">
+    </div>
+    <div class="lectures" id="searchResults"></div>
   </section>
 
   <section id="subjects">
@@ -63,7 +74,8 @@
   <span>منصة الدفعة — مادة الدفعة، مش مادة شخص.</span>
   <span>الملفات من محاضرات الدكاترة والمعيدين.</span>
 </div></footer>
-<script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/quizzes.js?v=3"></script>
-<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/quizzes.js?v=4"></script>
+<script src="assets/js/lessons.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body></html>

@@ -21,19 +21,35 @@
       <div class="q-card">
         <div class="q-meta">سؤال ${i+1} من ${bank.length}</div>
         <h2>${q.q}</h2>
-        <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>
+        ${q.t==='short'?`<div class="field"><label>اكتب إجابتك</label><input id="shortIn" autocomplete="off" placeholder="إجابتك…"></div>
+          <button class="btn btn-primary" id="shortGo">تحقق</button>`
+        :`<div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>`}
         <div class="explain" id="ex"></div>
         <div class="q-foot"><span style="color:var(--muted);font-size:13px">النتيجة: ${score}</span>
           <button class="btn btn-primary hidden" id="next">${i===bank.length-1?'النتيجة':'التالي'}</button></div>
       </div>`;
     shell.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+    const go=document.getElementById('shortGo');
+    if(go) go.onclick=()=>{
+      if(answered)return; answered=true;
+      const v=(document.getElementById('shortIn').value||'').trim().toLowerCase();
+      const ok=(q.answers||[]).some(a=>v.includes(a.toLowerCase()));
+      const ex=document.getElementById('ex'); ex.style.display='block';
+      ex.innerHTML=`<b>${ok?'صح ✓':'مش مطابق'}</b><br>الإجابة المتوقعة: ${(q.answers||[]).join(' / ')}<br>${q.w||''}`;
+      if(ok) score++; else { const w=store.get('weak',[]); if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){w.push({s:sid,l:lid,q:q.q,correct:(q.answers||[])[0]});store.set('weak',w);} }
+      shell.querySelector('.q-foot span').textContent='النتيجة: '+score;
+      document.getElementById('next').classList.remove('hidden');
+    };
     document.getElementById('next').onclick=()=>{i++; i<bank.length?draw():done()};
   }
   function pick(k){
     if(answered)return; answered=true;
     const q=bank[i], opts=shell.querySelectorAll('.opt');
     opts[q.a].classList.add('correct');
-    if(k!==q.a) opts[k].classList.add('wrong'); else score++;
+    if(k!==q.a){ opts[k].classList.add('wrong');
+      const w=store.get('weak',[]);
+      if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){ w.push({s:sid,l:lid,q:q.q,correct:q.o[q.a]}); if(w.length>80) w.shift(); store.set('weak',w); }
+    } else score++;
     const ex=document.getElementById('ex');
     ex.style.display='block'; ex.innerHTML=`<b>${k===q.a?'صح ✓':'الإجابة الصح: '+q.o[q.a]}</b><br>${q.w||''}`;
     shell.querySelector('.q-foot span').textContent='النتيجة: '+score;

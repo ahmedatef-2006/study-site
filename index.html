@@ -4,78 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة الدفعة — الذكاء الاصطناعي وتكنولوجيا البيانات</title>
-<meta name="description" content="كل محاضرات وملفات الدفعة، اختبارات على كل جزء من المنهج، ومواعيد الامتحانات والتسليمات في مكان واحد.">
+<meta name="description" content="لوحة مذاكرة لكل الدفعة: محاضرات وملفات، شرح مبسط بالمصري والإنجليزي، اختبار على كل محاضرة، ومواعيد الامتحانات والتسليمات.">
 <meta name="theme-color" content="#070A10">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="assets/css/app.css?v=7">
+<link rel="stylesheet" href="assets/css/app.css?v=8">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="index.html"><span class="mark">د</span>
     <span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
   <nav class="head-nav">
-    <a href="index.html" class="active">المواد</a>
+    <a href="index.html" class="active">المذاكرة</a>
     <a href="pages/exams.html">المواعيد</a>
-    <a href="pages/review.html">نقاط ضعفي</a>
+    <a href="pages/review.html">تقدمي</a>
     <a href="pages/admin.html">الإدارة</a>
   </nav>
-  <button class="icon-btn" id="themeBtn" title="تبديل الوضع">◐</button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">◐</button>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
     <span class="eyebrow">● دفعة 2026 / 2027 — جامعة القاهرة الجديدة التكنولوجية</span>
-    <h1>كل المنهج في مكان واحد.<br><span class="grad">واختبر نفسك بعد كل محاضرة.</span></h1>
-    <p class="lead">محاضراتك وملفاتك، اختبار قصير على كل جزء من المنهج، ومواعيد الامتحانات والتسليمات — مرتبة للموبايل وبتشتغل بسرعة.</p>
+    <h1>كل المنهج في مكان واحد،<br><span class="grad">وخطوة واضحة كل مرة تفتح فيها.</span></h1>
+    <p class="lead">محاضراتك وملفاتك، شرح مبسط لكل جزء بالمصري والإنجليزي، اختبار قصير بعده، ومواعيدك — كله على الموبايل وبسرعة.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#subjects">ابدأ من المواد</a>
-      <a class="btn btn-ghost" href="pages/exams.html">مواعيد الأسبوع</a>
+      <a class="btn btn-ghost" href="pages/exams.html">المواعيد</a>
     </div>
     <div class="stats" id="stats"></div>
-    <div id="next"></div>
   </section>
 
   <section>
-    <div class="sec-head"><div><h2>ماذا أذاكر الآن؟</h2><p>مبني على المواعيد القادمة واللي لسه مااختبرتش فيه</p></div></div>
-    <div id="now"></div>
-    <div class="searchbar" style="margin-top:6px">
+    <div class="sec-head"><div><h2>لوحة المذاكرة</h2><p>أقرب موعد، واللي يتحلّ الآن، وتقدمك — من بياناتك الفعلية</p></div></div>
+    <div class="dash" id="now"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>بحث</h2><p>بالعربي أو الإنجليزي: مادة، محاضرة، مصطلح، أو مفهوم</p></div></div>
+    <div class="searchbar">
       <span aria-hidden="true">🔎</span>
-      <input id="searchInput" placeholder="ابحث باسم مادة أو محاضرة أو مصطلح (عربي أو إنجليزي)…" aria-label="بحث">
+      <input id="searchInput" placeholder="اكتب اسم مادة أو محاضرة أو مصطلح…" aria-label="بحث في المواد والمحاضرات والمصطلحات">
     </div>
-    <div class="lectures" id="searchResults"></div>
+    <div class="mini-list" id="searchResults"></div>
   </section>
 
   <section id="subjects">
     <div class="sec-head">
-      <div><h2>المواد</h2><p>اضغط أي مادة تشوف محاضراتها واختباراتها</p></div>
+      <div><h2>المواد</h2><p>كل بطاقة بتوريك عدد الملفات والشرح والاختبارات ونسبة الإتقان</p></div>
     </div>
     <div class="subjects" id="subjectCards"></div>
   </section>
 
   <section>
-    <div class="sec-head"><div><h2>المراجعة السريعة</h2><p>الملفات اللي بتحلّها قبل الامتحان — كلها في مكان واحد</p></div></div>
+    <div class="sec-head"><div><h2>راجعها لاحقًا</h2><p>المحاضرات اللي حفظتها بزر «احفظ للمراجعة»</p></div>
+      <a class="more" href="pages/review.html">تقدمي ←</a></div>
+    <div class="mini-list" id="bookmarks"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>المراجعة السريعة</h2><p>ملفات بتحلّها قبل الامتحان</p></div></div>
     <div class="lectures" id="review"></div>
   </section>
 
   <section>
-    <div class="sec-head"><div><h2>إزاي تستخدمها صح</h2><p>ثلاث خطوات بس</p></div></div>
-    <div class="subjects">
-      <div class="subject-card" style="--accent:#5B8CFF"><div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div></div>
-        <div><h3>1. افتح المحاضرة</h3><p>كل محاضرة PDF جوه الموقع نفسه — تفتح على الموبايل، وتقدر تنزّلها على جهازك لو عايز تشتغل من غير نت.</p></div></div>
-      <div class="subject-card" style="--accent:#22C39B"><div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg></div></div>
-        <div><h3>2. اختبر نفسك</h3><p>بعد كل محاضرة في اختبار قصير. اللي تغلط فيه بيتسجل في «نقاط ضعفي» مع المحاضرة بتاعته.</p></div></div>
-      <div class="subject-card" style="--accent:#FFA93C"><div class="top"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div></div>
-        <div><h3>3. تابع المواعيد</h3><p>صفحة المواعيد فيها كل امتحان وتسليم، وتقدر تضيفها لتقويم موبايلك بضغطة.</p></div></div>
+    <div class="sec-head"><div><h2>إزاي تستخدمها</h2><p>ثلاث خطوات</p></div></div>
+    <div class="steps">
+      <div class="step"><span>1</span><b>افتح المحاضرة</b><p>ملف الدكتور ظاهر فوق، والشرح تحته مقسّم مفهوم مفهوم مع رقم الصفحة.</p></div>
+      <div class="step"><span>2</span><b>اختبر نفسك</b><p>سؤال فهم سريع جوه الدرس، وبعده اختبار المحاضرة. اللي تغلط فيه بيتسجل في «تقدمي».</p></div>
+      <div class="step"><span>3</span><b>تابع الإتقان</b><p>المحاضرة تبقى «متقنة» لما تنجح سؤال الفهم وتجيب 80% في الاختبار.</p></div>
     </div>
   </section>
 </main>
 
 <footer class="site-foot"><div class="wrap">
   <span>منصة الدفعة — مادة الدفعة، مش مادة شخص.</span>
-  <span>الملفات من محاضرات الدكاترة والمعيدين.</span>
+  <span>الملفات من محاضرات الدكاترة والمعيدين، والشرح المبسط من إعدادنا.</span>
 </div></footer>
-<script src="assets/js/data.js?v=7"></script>
-<script src="assets/js/quizzes.js?v=7"></script>
-<script src="assets/js/lessons.js?v=7"></script>
-<script src="assets/js/app.js?v=7"></script>
+<script src="assets/js/data.js?v=8"></script>
+<script src="assets/js/quizzes.js?v=8"></script>
+<script src="assets/js/lessons.js?v=8"></script>
+<script src="assets/js/progress.js?v=8"></script>
+<script src="assets/js/app.js?v=8"></script>
 </body></html>

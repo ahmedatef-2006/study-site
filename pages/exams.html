@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المواعيد — منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html" class="active">المواعيد</a><a href="admin.html">الإدارة</a></nav>
+  <button class="icon-btn" id="themeBtn">◐</button>
+</div></header>
+<main class="wrap">
+  <section class="hero" style="padding-bottom:10px">
+    <span class="eyebrow">● أسبوع الامتحانات</span>
+    <h1>المواعيد <span class="grad">مرتبة يوم بيوم</span></h1>
+    <p class="lead">كل كويز وامتحان وتسليم، ومعاه اللي محتاج تجهّزه. ضيفهم لتقويم موبايلك وهتوصلك تنبيهات لوحدك.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="icsBtn">أضف كل المواعيد للتقويم (.ics)</button>
+      <a class="btn btn-ghost" href="../index.html">المواد</a>
+    </div>
+  </section>
+  <section><div class="timeline" id="timeline"></div></section>
+  <section>
+    <div class="sec-head"><div><h2>خطة المذاكرة</h2><p>قبل كل موعد، ذاكر من الموقع مباشرة</p></div></div>
+    <div class="subjects" id="plan"></div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>المواعيد محدّثة من إعلانات الكلاس روم وجروب الدفعة — راجعها دائمًا.</span></div></footer>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const plan=document.getElementById('plan'); if(!plan) return;
+  plan.innerHTML=DEADLINES.filter(d=>['exam','quiz'].includes(d.type)).map(d=>{
+    const s=SUBJECTS.find(x=>x.id===d.subject); if(!s) return '';
+    return `<a class="subject-card" style="--accent:${s.accent}" href="${s.id}.html">
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]||''}</svg></div>
+      <span class="code">${s.code}</span></div>
+      <div><h3>${s.name}</h3><p>${d.title} — ${fmtDate(d.date)}</p></div>
+      <div class="foot"><span>${s.lectures.length} ملف للمراجعة</span><span class="go">ذاكر ←</span></div></a>`}).join('');
+});
+</script>
+</body></html>

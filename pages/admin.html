@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإدارة — منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="admin.html" class="active">الإدارة</a></nav>
+  <button class="icon-btn" id="themeBtn">◐</button>
+</div></header>
+<main class="wrap">
+  <section class="hero" style="padding-bottom:8px">
+    <span class="eyebrow">● لوحة الإدارة</span>
+    <h1>إنت <span class="grad">الأدمن</span> هنا</h1>
+    <p class="lead">عدّل المحاضرات والمواعيد من هنا، وبضغطة واحدة الصفحة بتتحدّث لكل الدفعة.</p>
+  </section>
+
+  <div class="admin-grid">
+    <div class="panel">
+      <h3>1. النشر على GitHub</h3>
+      <p class="hint">محتاج Token شخصي مرة واحدة بس، بيتحفظ على المتصفح ده لوحده ومش بيتنشر مع الموقع.</p>
+      <div class="field"><label>GitHub Token (fine-grained · Contents: Read and write · repo: study-site)</label>
+        <input id="token" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="pubBtn">انشر التعديلات</button>
+        <button class="btn btn-ghost" id="saveBtn">احفظ محليًا</button>
+        <button class="btn btn-ghost" id="dlBtn">نزّل data.js</button>
+        <button class="btn btn-ghost" id="resetBtn">رجّع الأصل</button>
+      </div>
+      <div class="note">إزاي تجيب الـ Token: GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token ← اختار الريبو <b>study-site</b> بس ← Repository permissions ← Contents = Read and write ← Generate ← انسخه والصقه هنا. لو ضاع، اعمل واحد جديد.</div>
+    </div>
+
+    <div class="panel">
+      <h3>2. المحاضرات والملفات</h3>
+      <p class="hint">عدّل العنوان أو مسار الملف، أو ضيف محاضرة جديدة (ارفع الملف الأول في فولدر المادة جوّه <code>files/</code>).</p>
+      <div id="lectures"></div>
+    </div>
+
+    <div class="panel">
+      <h3>3. المواعيد</h3>
+      <p class="hint">أي امتحان أو كويز أو تسليم — بيتظهر في صفحة المواعيد وفي التقويم.</p>
+      <div id="deadlines"></div>
+    </div>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>لوحة الإدارة — للمشرفين فقط.</span></div></footer>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/quizzes.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body></html>

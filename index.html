@@ -1,118 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مذكرات الدراسة — أحمد محمد عاطف</title>
-<meta name="description" content="موقع مذاكرة: محاضرات ومراجعات مواد البرمجة وأساسيات البيانات وأساسيات تكنولوجيا المعلومات والرياضيات والإنجليزية.">
-<meta name="theme-color" content="#0f6b5c">
-<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة الدفعة — الذكاء الاصطناعي وتكنولوجيا البيانات</title>
+<meta name="description" content="كل محاضرات وملفات الدفعة، اختبارات على كل جزء من المنهج، ومواعيد الامتحانات والتسليمات في مكان واحد.">
+<meta name="theme-color" content="#070A10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
+<link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">أ</span>
-      <span class="brand-text">أحمد محمد عاطف<small>مذكرات الدراسة</small></span>
-    </a>
-    
-  </div>
-</header>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">د</span>
+    <span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
+  <nav class="head-nav">
+    <a href="index.html" class="active">المواد</a>
+    <a href="pages/exams.html">المواعيد</a>
+    <a href="pages/admin.html">الإدارة</a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" title="تبديل الوضع">◐</button>
+</div></header>
 
 <main class="wrap">
   <section class="hero">
-    <p class="eyebrow">جامعة القاهرة الجديدة التكنولوجية · الذكاء الاصطناعي وتكنولوجيا البيانات</p>
-    <h1>كل مواد الترم<br><span class="accent">في مكان واحد</span></h1>
-    <p class="lede">خمس مواد، محاضراتها ومراجعاتها، مرتبة وباينة من الموبايل. اضغط أي ملف يفتح في تاب جديد.</p>
-    <div class="stats">
-      <div class="stat"><b>5</b><span>مواد</span></div>
-      <div class="stat"><b>25</b><span>محاضرة وتوتوريال</span></div>
-      <div class="stat"><b>6</b><span>ملف مراجعة</span></div>
+    <span class="eyebrow">● دفعة 2026 / 2027 — جامعة القاهرة الجديدة التكنولوجية</span>
+    <h1>كل المنهج في مكان واحد.<br><span class="grad">واختبر نفسك بعد كل محاضرة.</span></h1>
+    <p class="lead">محاضراتك وملفاتك، اختبار قصير على كل جزء من المنهج، ومواعيد الامتحانات والتسليمات — مرتبة للموبايل وبتشتغل بسرعة.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#subjects">ابدأ من المواد</a>
+      <a class="btn btn-ghost" href="pages/exams.html">مواعيد الأسبوع</a>
     </div>
+    <div class="stats" id="stats"></div>
+    <div id="next"></div>
+  </section>
+
+  <section id="subjects">
+    <div class="sec-head">
+      <div><h2>المواد</h2><p>اضغط أي مادة تشوف محاضراتها واختباراتها</p></div>
+    </div>
+    <div class="subjects" id="subjectCards"></div>
   </section>
 
   <section>
-    <h2 class="section-title">المواد</h2>
-    <div class="grid">
-      <a class="card" href="pages/programming.html">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/><line x1="13.5" y1="5" x2="10.5" y2="19"/></svg></span>
-        <span class="card-title">البرمجة</span>
-        <span class="card-en">Programming · FAC112</span>
-        <span class="card-blurb">بايثون من الصفر: المتغيرات، الشروط، الحلقات، الدوال، والملفات.</span>
-        <span class="card-count">7 ملف</span>
-      </a>
-      <a class="card" href="pages/data-fundamentals.html">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5.5" y="12" width="3.2" height="6" rx="1"/><rect x="10.4" y="8" width="3.2" height="10" rx="1"/><rect x="15.3" y="4" width="3.2" height="14" rx="1"/></svg></span>
-        <span class="card-title">أساسيات البيانات</span>
-        <span class="card-en">Data Fundamentals · AID125</span>
-        <span class="card-blurb">البيانات من أول ما بتتجمع لحد ما تتنضّف وتتحلّل.</span>
-        <span class="card-count">7 ملف · 2 مراجعة</span>
-      </a>
-      <a class="card" href="pages/it-essentials.html">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span>
-        <span class="card-title">أساسيات تكنولوجيا المعلومات</span>
-        <span class="card-en">IT Essentials · ICT112</span>
-        <span class="card-blurb">من الـ IT كوظيفة لحد فك وتجميع الكمبيوتر مكوّن مكوّن.</span>
-        <span class="card-count">4 ملف · 1 مراجعة</span>
-      </a>
-      <a class="card" href="pages/mathematics.html">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H7l5 8-5 8h10"/></svg></span>
-        <span class="card-title">الرياضيات</span>
-        <span class="card-en">Mathematics</span>
-        <span class="card-blurb">جبر، تحليل، معادلات تربيعية، ومتجهات.</span>
-        <span class="card-count">4 ملف · 3 مراجعة</span>
-      </a>
-      <a class="card" href="pages/english-chinese.html">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg></span>
-        <span class="card-title">الإنجليزية والصينية</span>
-        <span class="card-en">English &amp; Chinese</span>
-        <span class="card-blurb">قواعد اللغة: الأزمنة، القراءة والاستماع، والملكية.</span>
-        <span class="card-count">3 ملف</span>
-      </a>
-    </div>
+    <div class="sec-head"><div><h2>المراجعة السريعة</h2><p>الملفات اللي بتحلّها قبل الامتحان — كلها في مكان واحد</p></div></div>
+    <div class="lectures" id="review"></div>
   </section>
 
   <section>
-    <h2 class="section-title">المراجعة السريعة</h2>
-    <p class="section-note">الملفات اللي بتحلّها قبل الامتحان — كلها في مكان واحد.</p>
-    <div class="mini-list">
-      <a class="mini" href="files/review/aid125-questions-and-answers.pdf" target="_blank" rel="noopener">
-        <span class="mini-dot"></span>
-        <span>إجاباتك على أسئلة AID125<small>أساسيات البيانات · 376 KB</small></span>
-      </a>
-      <a class="mini" href="files/review/data-fundamentals-observation-sheet.pdf" target="_blank" rel="noopener">
-        <span class="mini-dot"></span>
-        <span>شيت ملاحظات المادة<small>أساسيات البيانات · 224 KB</small></span>
-      </a>
-      <a class="mini" href="files/review/it-essentials-capsule-ch1-4.pdf" target="_blank" rel="noopener">
-        <span class="mini-dot"></span>
-        <span>كبسولة تقفيل IT Essentials (شابتر 1 إلى 4)<small>أساسيات تكنولوجيا المعلومات · 508 KB</small></span>
-      </a>
-      <a class="mini" href="files/review/math-midterm-summary.pdf" target="_blank" rel="noopener">
-        <span class="mini-dot"></span>
-        <span>ملخص الميدتيرم<small>الرياضيات · 84 KB</small></span>
-      </a>
-      <a class="mini" href="files/review/math-question-bank.pdf" target="_blank" rel="noopener">
-        <span class="mini-dot"></span>
-        <span>بنك أسئلة<small>الرياضيات · 62 KB</small></span>
-      </a>
-      <a class="mini" href="files/review/expanding-and-factoring-sheet.pdf" target="_blank" rel="noopener">
-        <span class="mini-dot"></span>
-        <span>شيت فك الأقواس والتحليل<small>الرياضيات · 30 KB</small></span>
-      </a>
+    <div class="sec-head"><div><h2>إزاي تستخدمها صح</h2><p>ثلاث خطوات بس</p></div></div>
+    <div class="subjects">
+      <div class="subject-card" style="--accent:#5B8CFF"><div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div></div>
+        <div><h3>1. افتح المحاضرة</h3><p>كل محاضرة PDF جوه الموقع نفسه — تفتح على الموبايل وتشتغل حتى لو النت ضعيف.</p></div></div>
+      <div class="subject-card" style="--accent:#22C39B"><div class="top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg></div></div>
+        <div><h3>2. اختبر نفسك</h3><p>بعد كل محاضرة في اختبار قصير. اللي تغلط فيه هو بالظبط اللي ترجع له.</p></div></div>
+      <div class="subject-card" style="--accent:#FFA93C"><div class="top"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div></div>
+        <div><h3>3. تابع المواعيد</h3><p>صفحة المواعيد فيها كل امتحان وتسليم، وتقدر تضيفها لتقويم موبايلك بضغطة.</p></div></div>
     </div>
-  </section>
-
-  <section class="tip">
-    <h2 class="section-title">قبل ما تذاكر</h2>
-    <p>افتح محاضرة واحدة، واقرأها، وبعدها اقفل الملف واكتب اللي فهمته بكلامك. اللي هتلاقي نفسك مش قادر تكتبه هو بالظبط اللي محتاج ترجع له.</p>
   </section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <p>كل الملفات دي من محاضراتك، منزّلة جوّه نفس الريبو — يعني الصفحة بتشتغل حتى من غير إنترنت.</p>
-    <p class="tiny">الذكاء الاصطناعي وتكنولوجيا البيانات — النظام الصيني · جامعة القاهرة الجديدة التكنولوجية</p>
-  </div>
-</footer>
-</body>
-</html>
+
+<footer class="site-foot"><div class="wrap">
+  <span>منصة الدفعة — مادة الدفعة، مش مادة شخص.</span>
+  <span>الملفات من محاضرات الدكاترة والمعيدين.</span>
+</div></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/quizzes.js"></script>
+<script src="assets/js/app.js"></script>
+</body></html>

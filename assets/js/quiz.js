@@ -19,10 +19,11 @@
     <p style="color:var(--muted);margin:0;font-size:14px">${bank.length} أسئلة · ${types}</p>`;
 
   function srcRef(q){return q.c?`<div class="q-src">${q.c}</div>`:''}
-  function explain(ok,q,extra){
+  function explain(ok,q,extra,headline){
     const ex=document.getElementById('ex'); ex.style.display='block';
     const part=`<a href="lesson.html?s=${sid}&l=${lid}${q.c?'#c0':''}">راجع الجزء ده في الشرح ←</a>`;
-    ex.innerHTML=`<b>${ok?'صح ✓':'الإجابة الصح: '+(q.o?q.o[q.a]:(q.answers||[]).join(' / '))}</b><br>${q.w||''}<br>${part}${extra||''}`;
+    const right=headline||(q.o?q.o[q.a]:(q.answers||[]).join(' / '));
+    ex.innerHTML=`<b>${ok?'صح ✓':'الإجابة الصح: '+right}</b><br>${q.w||''}<br>${part}${extra||''}`;
   }
   function pushWeak(q,correct){
     const w=store.get('weak',[]);
@@ -84,7 +85,7 @@
     if(ok) score++; else pushWeak(q,q.items[q.a[0]]);
     const picked=document.getElementById('picked');
     picked.innerHTML=order.map((k,n)=>`<span class="tag ${k===q.a[n]?'good':'bad'}">${n+1}. ${q.items[k]}</span>`).join(' ');
-    explain(ok,q,`<br>الترتيب الصح: ${q.a.map(k=>q.items[k]).join(' ← ')}`);
+    explain(ok,q,'','الترتيب الصح');
     finishQ();
   }
   function pick(k,q){

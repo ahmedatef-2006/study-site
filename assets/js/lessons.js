@@ -1,5 +1,156 @@
 /* ===== شرح المحاضرات — مبني على ملفات الدكاترة، والشرح المبسط من إعدادنا ===== */
 const LESSONS = {
+"english:07": {
+ "reviewed": "2026-12-30",
+ "note": "الملخص الكامل: جرامر + كلمات + نطق + كتابة أكاديمية + قراءات IT. ده أهم ملف قبل الفاينل.",
+ "source": {
+  "file": "files/english-chinese/english-summary.pdf",
+  "pages": "1-7"
+ },
+ "summary_ar": "ملخص المنهج كله في ١٢ قسم: الأفعال والجمع والملكية والأزمنة والأسئلة والنطق والكتابة الأكاديمية وقراءات AI وIT.",
+ "summary_en": "A twelve-section summary: verb be, plurals, narrative tenses, possessives, questions, pronunciation, academic writing, AI and IT readings.",
+ "concepts": [
+  {
+   "en": "Academic writing",
+   "ar": "الكتابة الأكاديمية",
+   "page": "5",
+   "body_en": "Formal, accurate, clear, precise, brief, objective, coherent and suitable for the reader. No contractions, no idioms, no “I think”.",
+   "body_ar": "الأكاديمية معناها: رسمي، دقيق، واضح، مختصر، موضوعي، ومترابط. ممنوع الاختصارات (can’t → cannot) والأمثال و«I think that».",
+   "example": "can’t → cannot · so on → name the items"
+  },
+  {
+   "en": "AI and data",
+   "ar": "الذكاء الاصطناعي والبيانات",
+   "page": "6",
+   "body_en": "AI builds systems for tasks that usually need human intelligence. Stages: collect → process → analyse/train → predict. Results depend on data quality and amount.",
+   "body_ar": "الذكاء الاصطناعي بيبني أنظمة لمهام محتاجة ذكاء بشري. المراحل: جمع البيانات → معالجتها → تحليلها/تدريب موديل → توقع. والنتيجة بتعتمد على جودة البيانات وكميتها.",
+   "example": "structured data: tables · unstructured: images, video, audio"
+  },
+  {
+   "en": "IT and non-IT software",
+   "ar": "برامج IT وغير IT",
+   "page": "6",
+   "body_en": "IT software develops and maintains systems, networks and databases for specialists. Non-IT software serves end users. The line is blurring.",
+   "body_ar": "برامج IT للمتخصصين (Windows, Linux, Visual Studio)، وبرامج غير IT للمستخدم النهائي (Word, Excel, Photoshop). والحد بينهم بقى مش واضح.",
+   "example": "Windows = IT · Excel = non-IT"
+  }
+ ],
+ "terms": [
+  [
+   "tense",
+   "زمن",
+   "/tens/",
+   "تِنس"
+  ],
+  [
+   "plural",
+   "جمع",
+   "/ˈplʊərəl/",
+   "بلورال"
+  ],
+  [
+   "possessive",
+   "ملكية",
+   "/pəˈzesɪv/",
+   "بوزيسِف"
+  ],
+  [
+   "preposition",
+   "حرف جر",
+   "/ˌprepəˈzɪʃn/",
+   "بريبوزيشن"
+  ],
+  [
+   "auxiliary verb",
+   "فعل مساعد",
+   "/ɔːɡˈzɪliəri vɜːb/",
+   "أوجزيلياري فيرب"
+  ],
+  [
+   "adverb",
+   "ظرف",
+   "/ˈædvɜːb/",
+   "أدفيرب"
+  ],
+  [
+   "adjective",
+   "صفة",
+   "/ˈædʒɪktɪv/",
+   "أدجكتِف"
+  ],
+  [
+   "imperative",
+   "فعل أمر",
+   "/ɪmˈperətɪv/",
+   "إمبيراتِف"
+  ],
+  [
+   "narrative",
+   "سردي",
+   "/ˈnærətɪv/",
+   "ناراتِف"
+  ],
+  [
+   "indirect question",
+   "سؤال غير مباشر",
+   "/ˌɪndəˈrekt ˈkwestʃən/",
+   "إنديركت كويستشن"
+  ],
+  [
+   "word stress",
+   "نبر الكلمة",
+   "/wɜːd stres/",
+   "وورد سترس"
+  ],
+  [
+   "academic",
+   "أكاديمي",
+   "/ˌækəˈdemɪk/",
+   "أكاديمِك"
+  ],
+  [
+   "coherent",
+   "مترابط",
+   "/kəʊˈhɪərənt/",
+   "كوهيرنت"
+  ],
+  [
+   "objective",
+   "موضوعي",
+   "/əbˈdʒektɪv/",
+   "أوبجكتِف"
+  ],
+  [
+   "concise",
+   "مختصر",
+   "/kənˈsaɪs/",
+   "كونسايس"
+  ],
+  [
+   "structured data",
+   "بيانات منظمة",
+   "/ˈstrʌktʃəd ˈdeɪtə/",
+   "ستركتشد داتا"
+  ],
+  [
+   "unstructured data",
+   "بيانات غير منظمة",
+   "/ʌnˈstrʌktʃəd ˈdeɪtə/",
+   "أنستركتشد داتا"
+  ]
+ ],
+ "check": {
+  "q": "في الكتابة الأكاديمية، إيه البديل الصح لـ can’t؟",
+  "o": [
+   "cannot",
+   "can not’t",
+   "can’t (زي ما هي)",
+   "cannot be"
+  ],
+  "a": 0,
+  "w": "الأكاديمي بيمنع الاختصارات: can’t → cannot."
+ }
+},
 "english:04": {
  "reviewed": "2026-12-30",
  "note": "تمرين نطق فعلي: أزواج متشابهة، النبر، والـ-s في آخر الكلمة. دوس على أي كلمة تسمعها.",
@@ -1098,7 +1249,7 @@ const LESSONS = {
    body_ar:"لحدث شغّال دلوقتي أو مؤقت: am/is/are + الفعل + ing.",
    example:"She is drinking coffee now — بتحصل في اللحظة دي."}
  ],
- terms:[["tense","زمن"],["routine","روتين"],["signal word","كلمة دالة"],["auxiliary","فعل مساعد"]],
+ terms:[["tense","زمن","/tens/","تِنس"],["routine","روتين","/ruːˈtiːn/","رووتين"],["signal word","كلمة دالة","/ˈsɪɡnəl wɜːd/","سيجنل وورد"],["auxiliary","فعل مساعد","/ɔːɡˈzɪliəri/","أوجزيلياري"]],
  check:{q:"He ___ to school every day.",o:["go","goes","going","is go"],a:1,w:"مع he/she/it بنضيف s في المضارع البسيط."}
 },
 "english:02":{
@@ -1117,7 +1268,7 @@ const LESSONS = {
    body_ar:"لحدث كان مستمر في وقت ماضي، وغالبًا بيتقاطع مع حدث تاني.",
    example:"I was studying when he called."}
  ],
- terms:[["irregular verb","فعل شاذ"],["signal word","كلمة دالة"],["pronunciation","نطق"],["listening","استماع"]],
+ terms:[["irregular verb","فعل شاذ","/ɪˈreɡjələ vɜːb/","إيريجولار فيرب"],["signal word","كلمة دالة","/ˈsɪɡnəl wɜːd/","سيجنل وورد"],["pronunciation","نطق","/prəˌnʌnsiˈeɪʃn/","برونانسييشن"],["listening","استماع","/ˈlɪsnɪŋ/","ليسنِنج"]],
  check:{q:"They ___ to the cinema yesterday.",o:["go","goes","went","going"],a:2,w:"yesterday علامة ماضي، وgo شاذة → went."}
 },
 "english:03":{
@@ -1136,7 +1287,7 @@ const LESSONS = {
    body_ar:"بتيجي قبل الاسم مباشرة: her name، their books.",
    example:"Her name is Sara — مش Hers name."}
  ],
- terms:[["possessive","ملكية"],["adjective","صفة"],["pronoun","ضمير"],["apostrophe","علامة '"]],
+ terms:[["possessive","ملكية","/pəˈzesɪv/","بوزيسِف"],["adjective","صفة","/ˈædʒɪktɪv/","أدجكتِف"],["pronoun","ضمير","/ˈprəʊnaʊn/","بروناون"],["apostrophe","علامة '","/əˈpɒstrəfi/","أبوستروفي"]],
  check:{q:"اختيار صح: the book of Ahmed",o:["Ahmed's book","Ahmed book's","Ahmeds book","book Ahmed's"],a:0,w:"'s للشخص."}
 },
 "english:04":{

@@ -22,7 +22,17 @@ const SUBJECTS = [
       {n:"08", title:"التعامل مع القوائم (Lists)", file:"files/programming/08-lists-manipulations.pdf", meta:"محاضرة · PDF"}
     ],
     extra: [
-      {title:"خطة المادة كاملة", file:"files/programming/course-plan.pdf", meta:"مرجع · PDF"}
+      {title:"خطة المادة كاملة", file:"files/programming/course-plan.pdf", meta:"مرجع · PDF"},
+      {title:"سكشن ١ — حل المشكلات والخوارزميات", file:"files/programming/section-1.pdf", meta:"سكشن · PDF"},
+      {title:"سكشن ٣ — أنواع البيانات والمعاملات", file:"files/programming/section-3.pdf", meta:"سكشن · PDF"},
+      {title:"سكشن ٤ — الجمل الشرطية", file:"files/programming/section-4.pdf", meta:"سكشن · PDF"},
+      {title:"سكشن ٥ — الحلقات وبنى التحكم", file:"files/programming/section-5.pdf", meta:"سكشن · PDF"},
+      {title:"سكشن ٦ — الدوال والبرمجة المعيارية", file:"files/programming/section-6.pdf", meta:"سكشن · PDF"},
+      {title:"سكشن ٧ — التعامل مع الملفات", file:"files/programming/section-7.pdf", meta:"سكشن · PDF"},
+      {title:"كويز ١", file:"files/programming/quiz-1.pdf", meta:"كويز · PDF"},
+      {title:"كويز ٢", file:"files/programming/quiz-2.pdf", meta:"كويز · PDF"},
+      {title:"كويز ٣", file:"files/programming/quiz-3.pdf", meta:"كويز · PDF"},
+      {title:"كويز ٤", file:"files/programming/quiz-4.pdf", meta:"كويز · PDF"}
     ]
   },
   {

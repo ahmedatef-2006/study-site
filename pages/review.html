@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const pct=Math.round(((left.length-1)/Math.max(left.length,1))*100);
     box.innerHTML=`<div class="q-card" style="--accent:${s.accent}">
       <div class="q-progress"><i style="width:${pct}%"></i></div>
-      <div class="q-meta">${s.name} · المحاضرة ${lec.n} — ${lec.title} · محتاج تجاوبه صح ${need} ${need===1?'مرة':'مرتين'} كمان</div>
+      <div class="q-meta">${s.name} · المحاضرة ${lec.n} — ${lec.title} · محتاج تجاوبه صح ${need===1?'كمان مرة':'كمان مرتين'}</div>
       <h2>${q.q}</h2>
       <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>
       <div class="explain" id="ex"></div>

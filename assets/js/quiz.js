@@ -36,7 +36,8 @@
       const ok=(q.answers||[]).some(a=>v.includes(a.toLowerCase()));
       const ex=document.getElementById('ex'); ex.style.display='block';
       ex.innerHTML=`<b>${ok?'صح ✓':'مش صح'}</b><br>الإجابة الصح: ${(q.answers||[]).join(' / ')}<br>${q.w||''}`;
-      if(ok) score++; else { const w=store.get('weak',[]); if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){w.push({s:sid,l:lid,q:q.q,correct:(q.answers||[])[0]});store.set('weak',w);} }
+      if(ok) score++; else { const w=store.get('weak',[]); if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){w.push({s:sid,l:lid,q:q.q,correct:(q.answers||[])[0]});store.set('weak',w);}
+        const rv=store.get('rev',{}); const rk=sid+'|'+lid+'|'+i; const cur=rv[rk]||{s:sid,l:lid,i:i,right:0}; cur.right=0; cur.t=Date.now(); rv[rk]=cur; store.set('rev',rv); }
       shell.querySelector('.q-foot span').textContent='النتيجة: '+score;
       document.getElementById('next').classList.remove('hidden');
     };
@@ -49,6 +50,7 @@
     if(k!==q.a){ opts[k].classList.add('wrong');
       const w=store.get('weak',[]);
       if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){ w.push({s:sid,l:lid,q:q.q,correct:q.o[q.a]}); if(w.length>80) w.shift(); store.set('weak',w); }
+      const rv=store.get('rev',{}); const rk=sid+'|'+lid+'|'+i; const cur=rv[rk]||{s:sid,l:lid,i:i,right:0}; cur.right=0; cur.t=Date.now(); rv[rk]=cur; store.set('rev',rv);
     } else score++;
     const ex=document.getElementById('ex');
     ex.style.display='block'; ex.innerHTML=`<b>${k===q.a?'صح ✓':'الإجابة الصح: '+q.o[q.a]}</b><br>${q.w||''}`;

@@ -63,9 +63,9 @@
   }
   function body(){
     if(!L||L.needs_input||!L.concepts.length){
-      return `<div class="tpl"><b>الشرح هنا محتاج إدخال يدوي.</b><br>
-        الملف الأصلي موجود ومفتوح من فوق، لكن النص فيه مش قابل للاستخراج آليًا (سكانر/صور) أو المحتوى لسه مااتراجعش.
-        استخدم <a href="admin.html" style="color:var(--brand);font-weight:700">لوحة الإدارة</a> لإضافة الشرح، أو أبلغنا ونجهزه من الملف.
+      return `<div class="tpl"><b>الشرح هنا محتاج إدخال بإيدك.</b><br>
+        الملف الأصلي موجود ومفتوح من فوق، لكن النص مش بيتقري أوتوماتيك (سكانر/صور) أو المحتوى لسه ماتراجعناش.
+        استخدم <a href="admin.html" style="color:var(--brand);font-weight:700">لوحة الإدارة</a> تضيف الشرح، أو قول لنا ونجهزه من الملف.
         <div class="example">الملف: ${decodeURIComponent(lec.file.split('/').pop())}</div></div>`;
     }
     const b=(o)=>lang==='ar'?o.body_ar:(lang==='en'?`<span class="en">${o.body_en}</span>`:`${o.body_ar}<div class="en" style="margin-top:6px">${o.body_en}</div>`);
@@ -83,7 +83,7 @@
   function check(){
     if(!L||!L.check) return '';
     const c=L.check, ok=passed[key];
-    return `<div class="check" id="chk"><h2>اختبر فهمك ${ok?'· <span style="color:var(--ok);font-size:13px">تم ✓</span>':''}</h2>
+    return `<div class="check" id="chk"><h2>اختبر نفسك ${ok?'· <span style="color:var(--ok);font-size:13px">تم ✓</span>':''}</h2>
       <p style="margin:0 0 12px">${c.q}</p>
       <div class="opts">${c.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>
       <div class="explain" id="cex"></div></div>`;
@@ -97,7 +97,7 @@
           <button data-l="en" aria-pressed="${lang==='en'}">English</button>
           <button data-l="both" aria-pressed="${lang==='both'}">الاتنين</button>
         </div>
-        <button class="chip" id="focusBtn">${focus?'خروج من وضع التركيز':'وضع تركيز'}</button>
+        <button class="chip" id="focusBtn">${focus?'اقفل وضع التركيز':'وضع تركيز'}</button>
       </div></div>
       <div class="progress-line"><i style="width:${pct}%"></i></div>
       <div class="sub" style="font-size:12.5px;color:var(--muted);margin:-16px 0 14px">${readCount} من ${s.lectures.length} محاضرة مقروءة في المادة (${pct}%)</div>
@@ -107,10 +107,10 @@
         ${next?`<a class="chip" href="lesson.html?s=${sid}&l=${next.n}">${next.title} ←</a>`:'<span></span>'}
       </div>
       <div class="card" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-        <div><b style="font-size:14px">فيه غلطة في الشرح؟</b><div class="sub" style="font-size:12.5px;color:var(--muted)">بلّغ عنها وهتتراجع</div></div>
+        <div><b style="font-size:14px">فيه غلطة في الشرح؟</b><div class="sub" style="font-size:12.5px;color:var(--muted)">قول لنا وهنراجعها</div></div>
         <div class="toolbar">
-          <a class="chip" target="_blank" rel="noopener" href="https://github.com/ahmedatef-2006/study-site/issues/new?title=${encodeURIComponent('خطأ في '+s.name+' - المحاضرة '+lec.n)}&body=${encodeURIComponent('الدرس: '+lec.title+'\nالرابط: '+location.href+'\n\nالخطأ: ')}">أبلغ عن خطأ</a>
-          <a class="chip quiz" href="quiz.html?s=${sid}&l=${lid}">اختبار المحاضرة</a>
+          <a class="chip" target="_blank" rel="noopener" href="https://github.com/ahmedatef-2006/study-site/issues/new?title=${encodeURIComponent('خطأ في '+s.name+' - المحاضرة '+lec.n)}&body=${encodeURIComponent('الدرس: '+lec.title+'\nالرابط: '+location.href+'\n\nالخطأ: ')}">بلّغ عن غلطة</a>
+          <a class="chip quiz" href="quiz.html?s=${sid}&l=${lid}">اختبر نفسك</a>
         </div>
       </div>`;
     root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);render();bind()});

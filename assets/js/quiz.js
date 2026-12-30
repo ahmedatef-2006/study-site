@@ -22,7 +22,7 @@
         <div class="q-meta">سؤال ${i+1} من ${bank.length}</div>
         <h2>${q.q}</h2>
         ${q.t==='short'?`<div class="field"><label>اكتب إجابتك</label><input id="shortIn" autocomplete="off" placeholder="إجابتك…"></div>
-          <button class="btn btn-primary" id="shortGo">تحقق</button>`
+          <button class="btn btn-primary" id="shortGo">شوف إجابتك</button>`
         :`<div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>`}
         <div class="explain" id="ex"></div>
         <div class="q-foot"><span style="color:var(--muted);font-size:13px">النتيجة: ${score}</span>
@@ -35,7 +35,7 @@
       const v=(document.getElementById('shortIn').value||'').trim().toLowerCase();
       const ok=(q.answers||[]).some(a=>v.includes(a.toLowerCase()));
       const ex=document.getElementById('ex'); ex.style.display='block';
-      ex.innerHTML=`<b>${ok?'صح ✓':'مش مطابق'}</b><br>الإجابة المتوقعة: ${(q.answers||[]).join(' / ')}<br>${q.w||''}`;
+      ex.innerHTML=`<b>${ok?'صح ✓':'مش صح'}</b><br>الإجابة الصح: ${(q.answers||[]).join(' / ')}<br>${q.w||''}`;
       if(ok) score++; else { const w=store.get('weak',[]); if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){w.push({s:sid,l:lid,q:q.q,correct:(q.answers||[])[0]});store.set('weak',w);} }
       shell.querySelector('.q-foot span').textContent='النتيجة: '+score;
       document.getElementById('next').classList.remove('hidden');

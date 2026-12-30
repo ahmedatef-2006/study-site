@@ -35,6 +35,32 @@
       <a class="chip" href="../${lec.file}" target="_blank" rel="noopener">افتح ملف الدكتور</a>
     </div>`;
   }
+  function termRow(t){
+    const arr=Array.isArray(t);
+    const w=arr?t[0]:t.w, ar=arr?(t[1]||''):(t.ar||'');
+    const ipa=arr?t[2]:t.ipa, say=arr?t[3]:t.say;
+    const u=encodeURIComponent(String(w).toLowerCase());
+    return `<div class="term-row">
+      <div class="tr-head"><b>${w}</b><span class="tr-ar">${ar}</span></div>
+      ${(ipa||say)?`<div class="tr-say">${ipa?`<span class="ipa">${ipa}</span>`:''}${say?`<span class="say">${say}</span>`:''}</div>`:''}
+      <div class="tr-acts">
+        <button class="spk" type="button" data-w="${String(w).replace(/"/g,'')}" data-rate="0.7">🔊 نطق بطيء</button>
+        <button class="spk" type="button" data-w="${String(w).replace(/"/g,'')}" data-rate="1">🔈 نطق عادي</button>
+        <a class="chip mini" target="_blank" rel="noopener" href="https://youglish.com/pronounce/${u}/english">YouGlish</a>
+      </div></div>`;
+  }
+  function speak(w,rate){
+    try{
+      if(!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(w);
+      u.lang='en-US'; u.rate=rate||1;
+      const vs=speechSynthesis.getVoices()||[];
+      const v=vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));
+      if(v) u.voice=v;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
   function body(){
     if(!L||L.needs_input||!L.concepts.length){
       return `<div class="tpl"><b>الشرح هنا محتاج إدخال يدوي.</b><br>
@@ -50,7 +76,7 @@
       ${c.example?`<div class="example"><b>مثال:</b> ${c.example}</div>`:''}
     </div>`).join('');
     const terms=(L.terms&&L.terms.length)?`<div class="card"><h2>مصطلحات المحاضرة</h2><div class="terms">
-      ${L.terms.map(t=>`<div class="term-row"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div></div>`:'';
+      ${L.terms.map(termRow).join('')}</div></div>`:'';
     return `<div class="card"><h2>خلاصة المحاضرة</h2><p>${sum}</p>${L.note?`<p class="muted">${L.note}</p>`:''}</div>
       <div class="card"><h2>الشرح — مفهوم مفهوم</h2>${concepts}</div>${terms}`;
   }
@@ -94,6 +120,7 @@
   }
   function bind(){
     root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);render()});
+    root.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(b.dataset.w,+b.dataset.rate));
     const fb=document.getElementById('focusBtn');
     if(fb) fb.onclick=()=>{focus=!focus;store.set('focus',focus);document.body.classList.toggle('focus',focus);render()};
     const c=L&&L.check; if(!c) return;
@@ -114,3 +141,4 @@
   }
   render();
 })();
+

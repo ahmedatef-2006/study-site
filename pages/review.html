@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نقاط ضعفي — منصة الدفعة</title>
+<title>الأسئلة اللي غلطت فيها — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
 <link rel="stylesheet" href="../assets/css/app.css?v=8">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
-  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="recent.html">آخر التحديثات</a><a href="review.html" class="active">نقاط ضعفي</a><a href="admin.html">الإدارة</a></nav>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="recent.html">آخر التحديثات</a><a href="review.html" class="active">اللي غلطت فيه</a><a href="admin.html">الإدارة</a></nav>
   <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">◐</button>
 </div></header>
 <main class="wrap">
   <section class="hero" style="padding-bottom:8px">
-    <span class="eyebrow">● على حسب إجاباتك</span>
-    <h1>راجع <span class="grad">نقاط ضعفك</span></h1>
-    <p class="lead">كل سؤال غلطت فيه بيتسجل هنا مع المحاضرة بتاعته. مفيش أرقام من دماغنا — لو مفيش بيانات، الصفحة هتقولك.</p>
+    <span class="eyebrow">● مراجعة على حسب غلطاتك</span>
+    <h1>الأسئلة اللي <span class="grad">غلطت فيها</span></h1>
+    <p class="lead">كل سؤال بتغلط فيه بيتسجل هنا ويرجعلك تاني. السؤال مبيطلعش من القائمة غير لما تجاوبه <b>صح مرتين</b>. كل حاجة محفوظة على المتصفح ده بس.</p>
   </section>
+
   <section>
-    <div class="sec-head"><div><h2>الأسئلة اللي غلطت فيها</h2><p id="cnt"></p></div>
-      <button class="chip" id="clearBtn">امسح السجل</button></div>
-    <div id="weak" class="lectures"></div>
+    <div class="sec-head">
+      <div><h2>راجع غلطاتك</h2><p id="cnt">بنجهّز القائمة…</p></div>
+      <button class="chip" id="clearBtn">امسح السجل</button>
+    </div>
+    <div id="revBox"></div>
   </section>
+
   <section>
     <div class="sec-head"><div><h2>اقتراح للمراجعة</h2><p>محاضرات عليها موعد قريب ومحتاجة مراجعة</p></div></div>
     <div id="suggest" class="lectures"></div>
@@ -36,17 +40,85 @@
 <script src="../assets/js/app.js?v=8"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-  const weak=store.get('weak',[]);
-  document.getElementById('cnt').textContent=weak.length?`${weak.length} سؤال محفوظ`:'لسه مفيش أسئلة غلط مسجلة';
-  const box=document.getElementById('weak');
-  box.innerHTML=weak.length?weak.slice().reverse().map(w=>{
-    const s=SUBJECTS.find(x=>x.id===w.s); if(!s) return '';
-    return `<div class="lecture" style="--accent:${s.accent}"><div class="num">!</div>
-      <div class="body"><b>${w.q}</b><span>${s.name} · المحاضرة ${w.l} · الإجابة الصح: ${w.correct}</span></div>
-      <div class="acts"><a class="chip" href="lesson.html?s=${w.s}&l=${w.l}">راجع الشرح</a>
-      <a class="chip quiz" href="quiz.html?s=${w.s}&l=${w.l}">أعد الاختبار</a></div></div>`}).join('')
-    :'<div class="note">لسه مااختبرتش كفاية. ابدأ باختبار أي محاضرة وهتلاقي اللي غلطت فيه هنا.</div>';
-  document.getElementById('clearBtn').onclick=()=>{store.set('weak',[]);location.reload()};
+  const box=document.getElementById('revBox');
+  const cnt=document.getElementById('cnt');
+  const bankOf=(s,l)=>(QUIZZES[s]||{})[l]||[];
+  let rev=store.get('rev',{});
+
+  function items(){
+    return Object.keys(rev).map(k=>Object.assign({k},rev[k]))
+      .filter(x=>{ const b=bankOf(x.s,x.l); return b[x.i] && b[x.i].q; })
+      .sort((a,b)=>(b.t||0)-(a.t||0));
+  }
+
+  function save(){ store.set('rev',rev); }
+
+  function draw(){
+    const list=items();
+    const left=list.filter(x=>(x.right||0)<2);
+    const done=list.filter(x=>(x.right||0)>=2);
+    cnt.textContent = list.length
+      ? `فاضل ${left.length} سؤال · خلصت ${done.length} (كل سؤال لازم صح مرتين)`
+      : 'لسه مفيش أسئلة غلط مسجلة';
+    if(!list.length){
+      box.innerHTML=`<div class="panel"><h3>مفيش أسئلة غلط لحد دلوقتي</h3>
+        <p class="hint">ادخل أي محاضرة واختبر نفسك — أي سؤال تغلط فيه هيظهر هنا على طول.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="../index.html">اختار مادة</a>
+        <a class="btn btn-ghost" href="exams.html">المواعيد</a></div></div>`;
+      return;
+    }
+    if(!left.length){
+      box.innerHTML=`<div class="panel"><h3>خلصت كل غلطاتك ✓</h3>
+        <p class="hint">جاوبت كل سؤال صح مرتين. لو غلطت في حاجة جديدة هتظهر هنا تاني.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="../index.html">اختبر نفسك في محاضرة تانية</a></div></div>`;
+      return;
+    }
+    drawQ(left[0],left);
+  }
+
+  function drawQ(x,left){
+    const s=SUBJECTS.find(v=>v.id===x.s)||{name:x.s,accent:'#6E8BFF'};
+    const lec=(s.lectures||[]).find(l=>l.n===x.l)||{title:'محاضرة '+x.l,n:x.l};
+    const q=bankOf(x.s,x.l)[x.i];
+    const need=2-(x.right||0);
+    const pct=Math.round(((left.length-1)/Math.max(left.length,1))*100);
+    box.innerHTML=`<div class="q-card" style="--accent:${s.accent}">
+      <div class="q-progress"><i style="width:${pct}%"></i></div>
+      <div class="q-meta">${s.name} · المحاضرة ${lec.n} — ${lec.title} · محتاج تجاوبه صح ${need} ${need===1?'مرة':'مرتين'} كمان</div>
+      <h2>${q.q}</h2>
+      <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="explain" id="ex"></div>
+      <div class="q-foot">
+        <span style="color:var(--muted);font-size:13px">${left.length} سؤال فاضل في القائمة</span>
+        <div class="hero-actions">
+          <a class="chip" href="lesson.html?s=${x.s}&l=${x.l}">راجع الشرح</a>
+          <button class="btn btn-primary hidden" id="next">${left.length>1?'التالي':'شوف النتيجة'}</button>
+        </div>
+      </div></div>`;
+    let answered=false;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(answered) return; answered=true;
+      const k=+b.dataset.k, opts=box.querySelectorAll('.opt');
+      opts[q.a].classList.add('correct');
+      const ex=document.getElementById('ex'); ex.style.display='block';
+      const cur=rev[x.k]||Object.assign({},x);
+      if(k===q.a){
+        cur.right=(cur.right||0)+1; cur.t=Date.now(); rev[x.k]=cur; save();
+        ex.innerHTML=`<b>صح ✓</b> ${cur.right>=2?'— اتشال من القائمة، جبته صح مرتين.':'— باقي مرة واحدة.'}<br>${q.w||''}`;
+      }else{
+        opts[k].classList.add('wrong');
+        cur.right=0; cur.t=Date.now(); rev[x.k]=cur; save();
+        ex.innerHTML=`<b>الإجابة الصح: ${q.o[q.a]}</b><br>${q.w||''}<div style="margin-top:6px;color:var(--muted)">السؤال هيرجعلك تاني — لازم تجاوبه صح مرتين ورا بعض.</div>`;
+      }
+      document.getElementById('next').classList.remove('hidden');
+    });
+    document.getElementById('next').onclick=draw;
+  }
+
+  document.getElementById('clearBtn').onclick=()=>{
+    if(!confirm('تمسح كل الأسئلة المسجلة؟')) return;
+    rev={}; save(); draw();
+  };
 
   const read=store.get('read',{}), check=store.get('check',{});
   const sug=[];
@@ -60,6 +132,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="num">${x.l.n}</div><div class="body"><b>${x.l.title}</b><span>${x.s.name}${up.includes(x.s.id)?' · عليه موعد قريب':''}</span></div>
     <div class="acts"><a class="chip" href="lesson.html?s=${x.s.id}&l=${x.l.n}">اشرحها</a></div></div>`).join('')
     || '<div class="note">كل المحاضرات اتخطت في الاختبارات. 👌</div>';
+
+  draw();
 });
 </script>
 </body></html>

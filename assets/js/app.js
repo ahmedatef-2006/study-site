@@ -85,7 +85,7 @@ function renderSubject(){
       </div></div>`}).join('');
   const extra=(s.extra||[]).map(e=>`<div class="lecture"><div class="num">·</div>
       <div class="body"><b>${e.title}</b><span>${e.meta}</span></div>
-      <div class="acts"><a class="chip" href="../${e.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
+      <div class="acts"><a class="chip" href="${/^https?:/i.test(e.file)?e.file:'../'+e.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
   root.innerHTML=`
     <div class="subject-hero" style="--accent:${s.accent}">
       <div class="icon" style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px;background:color-mix(in srgb,${s.accent} 20%,transparent);border:1px solid color-mix(in srgb,${s.accent} 40%,transparent)"><svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:${s.accent};fill:none;stroke-width:1.7">${ICONS[s.icon]||''}</svg></div>
@@ -120,7 +120,7 @@ function renderExams(){
       <span class="cd">${over?'عدّى':dd===0?'النهارده':dd===1?'بكرة':'بعد '+dd+' يوم'}</span></div>${items}</div>`}).join('');
   const btn=$('#icsBtn'); if(btn) btn.onclick=downloadICS;
   const st=$('#stamp');
-  if(st) st.innerHTML=`آخر تحديث للمواعيد: <b>${typeof UPDATED!=='undefined'?UPDATED:'—'}</b> · المصدر تحت كل موعد.`;
+  if(st) st.innerHTML=`آخر تحديث للمواعيد: <b>${typeof UPDATED!=='undefined'?UPDATED:'—'}</b> · المصدر مكتوب تحت كل موعد.`;
 }
 
 /* ===== العداد التنازلي + جدول الفاينلز ===== */
@@ -200,7 +200,7 @@ function renderNow(){
       const todo=s.lectures.filter(l=>!((check[s.id]||{})[l.n])).slice(0,3);
       html+=`<div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-bottom:14px">
         <b style="font-size:15px">أقرب موعد: ${near.title} — ${fmtDate(near.date)}</b>
-        <p style="color:var(--muted);font-size:13.5px;margin:6px 0 12px">${todo.length?'ابدأ بالمحاضرات اللي لسه مااختبرتهاش:':'كل محاضرات المادة دي اتخطت في الاختبارات — راجع الملخصات قبل الموعد.'}</p>
+        <p style="color:var(--muted);font-size:13.5px;margin:6px 0 12px">${todo.length?'ابدأ من المحاضرات اللي لسه مااختبرتش فيها:':'كل محاضرات المادة دي اتخطت في الاختبارات — راجع الملخصات قبل الموعد.'}</p>
         <div class="lectures">${todo.map(l=>`<div class="lecture" style="--accent:${s.accent}">
           <div class="num">${l.n}</div><div class="body"><b><a href="pages/lesson.html?s=${s.id}&l=${l.n}">${l.title}</a></b><span>${s.name}</span></div>
           <div class="acts"><a class="chip" href="pages/lesson.html?s=${s.id}&l=${l.n}">اشرحها</a></div></div>`).join('')}</div></div>`;

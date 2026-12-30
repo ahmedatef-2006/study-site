@@ -101,7 +101,7 @@ const SUBJECTS = [
       {n:"01", title:"الأزمنة الحاضرة (Present Tenses)", file:"files/english-chinese/present-tenses.pdf", meta:"محاضرة · PDF"},
       {n:"02", title:"القراءة والاستماع والأزمنة الماضية", file:"files/english-chinese/reading-listening-past-tenses.pdf", meta:"محاضرة · PDF"},
       {n:"03", title:"الملكية (Possessive)", file:"files/english-chinese/possessive.pdf", meta:"محاضرة · PDF"},
-      {n:"04", title:"نطق الكلمات (Word Stress)", file:"files/english-chinese/word-stress.docx", meta:"سكشن · DOCX"},
+      {n:"04", title:"نطق الكلمات والنبر (Word Stress)", file:"files/english-chinese/word-stress.pdf", meta:"سكشن · PDF"},
       {n:"05", title:"تكوين السؤال (Question Formation)", file:"files/english-chinese/question-formation.docx", meta:"سكشن · DOCX"},
       {n:"06", title:"حوارات تدريب الأزمنة (Conversations)", file:"files/english-chinese/conversations.pdf", meta:"تدريب · PDF"},
       {n:"07", title:"الملخص الكامل — جرامر وكلمات ونطق", file:"files/english-chinese/english-summary.pdf", meta:"ملخص · PDF"},
@@ -109,13 +109,17 @@ const SUBJECTS = [
       {n:"09", title:"ورقة تدريب ١ (Exercises 1)", file:"files/english-chinese/exercises-1.pdf", meta:"تدريب · PDF"},
       {n:"10", title:"أسبوع ١ — ورقة عمل", file:"files/english-chinese/week-1.pdf", meta:"تدريب · PDF"},
       {n:"11", title:"أسبوع ٢ — ورقة عمل", file:"files/english-chinese/week-2.pdf", meta:"تدريب · PDF"},
-      {n:"12", title:"امتحان تجريبي على شكل الفاينل — ٦٠ سؤال", file:"files/english-chinese/mcq-revision.pdf", meta:"امتحان · ٦٠ سؤال"}
+      {n:"12", title:"امتحان تجريبي على شكل الفاينل — ٦٠ سؤال", file:"files/english-chinese/mcq-revision.pdf", meta:"امتحان · ٦٠ سؤال"},
+      {n:"13", title:"File 1 — الوحدة ١ (Welcome to the class)", file:"files/english-chinese/file-1.pdf", meta:"كتاب المادة · PDF"},
+      {n:"14", title:"File 2 — الوحدة ٢", file:"files/english-chinese/file-2.pdf", meta:"كتاب المادة · PDF"},
+      {n:"15", title:"Unit 2 (Y1)", file:"files/english-chinese/unit-2.pdf", meta:"كتاب المادة · PDF"}
     ],
     extra: [
       {title:"حروف الجر (Prepositions)", file:"files/english-chinese/prepositions.png", meta:"صورة · PNG"},
       {title:"تكوين السؤال — نسخة PDF", file:"files/english-chinese/question-formation.pdf", meta:"سكشن · PDF"},
       {title:"Task 7", file:"files/english-chinese/task-7.png", meta:"تسليم · PNG"},
-      {title:"Task 8", file:"files/english-chinese/task-8.png", meta:"تسليم · PNG"}
+      {title:"Task 8", file:"files/english-chinese/task-8.png", meta:"تسليم · PNG"},
+      {title:"نطق الكلمات — نسخة DOCX", file:"files/english-chinese/word-stress.docx", meta:"سكشن · DOCX"}
     ]
   },
   {

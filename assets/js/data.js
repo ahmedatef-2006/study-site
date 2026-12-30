@@ -46,6 +46,7 @@ const SUBJECTS = [
       {n:"04", title:"طرق ومصادر جمع البيانات", file:"files/data-fundamentals/03-data-collection-methods.pdf", meta:"محاضرة · PDF"},
       {n:"05", title:"جودة البيانات والمشكلات الشائعة", file:"files/data-fundamentals/04-data-quality-problems.pdf", meta:"محاضرة · PDF"},
       {n:"06", title:"تنظيف البيانات بـ Python و Pandas", file:"files/data-fundamentals/05-data-cleaning.pdf", meta:"محاضرة · PDF"},
+      {n:"06b", title:"تحويل البيانات (Data Transformation) — محاضرة ٦", file:"files/data-fundamentals/lecture-06-transformation.pdf", meta:"محاضرة · PDF"},
       {n:"07", title:"تجهيز البيانات للتحليل وتعلّم الآلة", file:"files/data-fundamentals/07-data-preprocessing.pdf", meta:"محاضرة · PDF"},
       {n:"08", title:"لابل 1: دورة حياة البيانات على بيانات خام", file:"files/data-fundamentals/lab-01-data-lifecycle.pdf", meta:"لاب · PDF"}
     ],
@@ -54,7 +55,10 @@ const SUBJECTS = [
       {title:"سكشن 4 — العروض التقديمية", file:"files/data-fundamentals/section-04.pdf", meta:"سكشن · PDF"},
       {title:"ملف تدريب: messy_HR_data.csv", file:"files/data-fundamentals/messy-hr-data.csv", meta:"داتا سيت · CSV"},
       {title:"Pandas Cheat Sheet", file:"files/data-fundamentals/pandas-cheat-sheet.pdf", meta:"مرجع سريع · PDF"},
-      {title:"Scikit-Learn Cheat Sheet", file:"files/data-fundamentals/sklearn-cheat-sheet.pdf", meta:"مرجع سريع · PDF"}
+      {title:"Scikit-Learn Cheat Sheet", file:"files/data-fundamentals/sklearn-cheat-sheet.pdf", meta:"مرجع سريع · PDF"},
+      {title:"ملخص المادة (data.pdf)", file:"files/data-fundamentals/data-summary.pdf", meta:"ملخص · PDF"},
+      {title:"كويز محاضرة ٢", file:"files/data-fundamentals/quiz-2.pdf", meta:"كويز · PDF"},
+      {title:"كويز محاضرة ٣", file:"files/data-fundamentals/quiz-3.pdf", meta:"كويز · PDF"}
     ]
   },
   {
@@ -142,9 +146,14 @@ const SUBJECTS = [
       {n:"02", title:"دورة التواصل (Communication Cycle)", file:"files/ppcs/02-communication-cycle.pdf", meta:"محاضرة · PDF"},
       {n:"03", title:"اتجاهات التواصل في المؤسسة", file:"files/ppcs/03-communication-flow.pdf", meta:"محاضرة · PDF"},
       {n:"04", title:"العمل الجماعي والتعاون", file:"files/ppcs/04-teamwork.pdf", meta:"محاضرة · PDF"},
-      {n:"05", title:"ملخص الميدتيرم", file:"files/ppcs/ppcs-midterm-summary.pdf", meta:"مراجعة · PDF"}
+      {n:"05", title:"محاضرة ٥ (Lec 5 — 12 Dec)", file:"files/ppcs/lec-5.pdf", meta:"محاضرة · PDF"},
+      {n:"06", title:"ملخص الميدتيرم", file:"files/ppcs/ppcs-midterm-summary.pdf", meta:"مراجعة · PDF"}
     ],
-    extra: []
+    extra: [
+      {title:"ملخص مهارات التواصل (Communication Skills)", file:"files/ppcs/communication-skills-summary.pdf", meta:"ملخص · PDF"},
+      {title:"Assignment 1 (LO1)", file:"files/ppcs/assignment-1.pdf", meta:"تسليم · PDF"},
+      {title:"Assignment 2 (LO2)", file:"files/ppcs/assignment-2.pdf", meta:"تسليم · PDF"}
+    ]
   }
 ];
 

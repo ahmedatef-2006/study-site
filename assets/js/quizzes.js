@@ -374,755 +374,1519 @@ math: {
  {q:"الضرب القياسي (Dot Product) بين متجهين متعامدين؟",o:["صفر","واحد","مقدار الأول","لا نهائي"],a:0,w:"cos 90 = 0 فالناتج صفر."}]
 },
 english: {
-"04": [
- {
-  "q": "إيه الفرق بين ship و sheep؟",
-  "o": [
-   "مفيش فرق في النطق",
-   "ship قصيرة /ʃɪp/ و sheep طويلة /ʃiːp/",
-   "ship للجمع",
-   "sheep فعل"
-  ],
-  "a": 1,
-  "w": "الفرق في طول الصوت: /ɪ/ قصير و /iː/ طويل."
- },
- {
-  "q": "صوت الـ-s في watches بيتنطق إيه؟",
-  "o": [
-   "/s/",
-   "/z/",
-   "/ɪz/",
-   "مش بيتنطق"
-  ],
-  "a": 2,
-  "w": "بعد s, z, ch, sh, x بنضيف صوت /ɪz/."
- },
- {
-  "q": "record (اسم) النبر فيه على أنهي مقطع؟",
-  "o": [
-   "الأول: REcord",
-   "التاني: reCORD",
-   "الاتنين",
-   "مفيش نبر"
-  ],
-  "a": 0,
-  "w": "الأسماء غالبًا النبر على المقطع الأول."
- },
- {
-  "q": "إيه الصوت اللي في آخر كلمة keys؟",
-  "o": [
-   "/s/",
-   "/z/",
-   "/ɪz/",
-   "/t/"
-  ],
-  "a": 1,
-  "w": "بعد صوت مجهور زي ee بننطق /z/."
- },
- {
-  "q": "صوت الـ-s في books؟",
-  "o": [
-   "/z/",
-   "/s/",
-   "/ɪz/",
-   "/d/"
-  ],
-  "a": 1,
-  "w": "بعد صوت مهموس زي k بننطق /s/."
- }
-],
-"05": [
- {
-  "q": "إيه الشكل الصح للسؤال المؤدب؟",
-  "o": [
-   "Could you tell me where is the lab?",
-   "Could you tell me where the lab is?",
-   "Could you tell me where does the lab?"
-  ],
-  "a": 1,
-  "w": "بعد العبارة المؤدبة بترتيب الجملة العادية."
- },
- {
-  "q": "بنستخدم إيه في السؤال غير المباشر اللي إجابته نعم/لا؟",
-  "o": [
-   "that",
-   "if / whether",
-   "what",
-   "which"
-  ],
-  "a": 1,
-  "w": "if أو whether."
- },
- {
-  "q": "في السؤال غير المباشر بنستخدم do/does/did؟",
-  "o": [
-   "أيوه دايمًا",
-   "لأ، بنشيلهم",
-   "بس في الماضي",
-   "بس مع he"
-  ],
-  "a": 1,
-  "w": "مفيش do/does/did جوه الجزء غير المباشر."
- },
- {
-  "q": "إيه الصح: Do you know ___?",
-  "o": [
-   "what time is it",
-   "what time it is",
-   "what time does it"
-  ],
-  "a": 1,
-  "w": "الفاعل قبل الفعل: what time it is."
- },
- {
-  "q": "إيه من دول عبارة افتتاحية مؤدبة؟",
-  "o": [
-   "Tell me now",
-   "Would you mind telling me",
-   "You must tell me",
-   "Say it"
-  ],
-  "a": 1,
-  "w": "Would you mind telling me — مؤدبة."
- }
-],
-"12": [
- {
-  "q": "She ____ here since 2019.",
-  "o": [
-   "works",
-   "is working",
-   "has worked",
-   "worked"
-  ],
-  "a": 2,
-  "w": "since 2019 مع المضارع التام: has worked."
- },
- {
-  "q": "Look! The bus ____.",
-  "o": [
-   "comes",
-   "is coming",
-   "came",
-   "has come"
-  ],
-  "a": 1,
-  "w": "Look! علامة على حدث بيحصل دلوقتي → مضارع مستمر."
- },
- {
-  "q": "Water ____ at 100°C.",
-  "o": [
-   "boil",
-   "is boiling",
-   "boils",
-   "boiled"
-  ],
-  "a": 2,
-  "w": "حقيقة علمية → مضارع بسيط، ومع it بنضيف s."
- },
- {
-  "q": "I ____ this book three times.",
-  "o": [
-   "read",
-   "am reading",
-   "have read",
-   "was reading"
-  ],
-  "a": 2,
-  "w": "عدد مرات لحد دلوقتي → مضارع تام: have read."
- },
- {
-  "q": "The ____ toys are everywhere.",
-  "o": [
-   "childrens",
-   "children’s",
-   "childrens’",
-   "childs"
-  ],
-  "a": 1,
-  "w": "children جمع شاذ، فالملكية بتبقى children’s."
- },
- {
-  "q": "The dog wagged ____ tail.",
-  "o": [
-   "it’s",
-   "its",
-   "his’s",
-   "it"
-  ],
-  "a": 1,
-  "w": "its = ملكية، و it’s = it is."
- },
- {
-  "q": "They ____ to the cinema yesterday.",
-  "o": [
-   "go",
-   "goes",
-   "went",
-   "gone"
-  ],
-  "a": 2,
-  "w": "yesterday → ماضي بسيط، و go شاذة بتبقى went."
- },
- {
-  "q": "While we ____ dinner, the phone rang.",
-  "o": [
-   "have",
-   "were having",
-   "had",
-   "are having"
-  ],
-  "a": 1,
-  "w": "حدث كان مستمر واتقطع → ماضي مستمر: were having."
- },
- {
-  "q": "He asked me ____ I had finished the report.",
-  "o": [
-   "that",
-   "if",
-   "what",
-   "which"
-  ],
-  "a": 1,
-  "w": "سؤال غير مباشر إجابته نعم/لا → if أو whether."
- },
- {
-  "q": "Could you tell me where ____?",
-  "o": [
-   "is the lab",
-   "the lab is",
-   "does the lab",
-   "the lab does"
-  ],
-  "a": 1,
-  "w": "السؤال غير المباشر بترتيب الجملة العادية: the lab is."
- },
- {
-  "q": "This is ____ book, not mine.",
-  "o": [
-   "Ahmed",
-   "Ahmed’s",
-   "Ahmeds",
-   "of Ahmed"
-  ],
-  "a": 1,
-  "w": "شخص + ’s للملكية."
- },
- {
-  "q": "I’m interested ____ artificial intelligence.",
-  "o": [
-   "on",
-   "at",
-   "in",
-   "for"
-  ],
-  "a": 2,
-  "w": "الصح: interested in."
- },
- {
-  "q": "The data ____ analysed before the model was trained.",
-  "o": [
-   "is",
-   "was",
-   "were",
-   "be"
-  ],
-  "a": 1,
-  "w": "data هنا مفرد كمجموعة معالجة؛ والأشهر في السياق الأكاديمي: was analysed قبل تدريب الموديل."
- },
- {
-  "q": "She works ____ a network administrator.",
-  "o": [
-   "like",
-   "as",
-   "such",
-   "how"
-  ],
-  "a": 1,
-  "w": "as = بصفة/كوظيفة."
- },
- {
-  "q": "If the data ____ incomplete, the prediction will be wrong.",
-  "o": [
-   "is",
-   "are",
-   "will be",
-   "was"
-  ],
-  "a": 0,
-  "w": "شرط من النوع الأول: if + مضارع بسيط، والنتيجة will."
- },
- {
-  "q": "He didn’t use to ____ late.",
-  "o": [
-   "worked",
-   "working",
-   "work",
-   "works"
-  ],
-  "a": 2,
-  "w": "بعد didn’t use to بنستخدم المصدر: work."
- },
- {
-  "q": "The lecture was ____ boring that half the class slept.",
-  "o": [
-   "so",
-   "such",
-   "very",
-   "too"
-  ],
-  "a": 0,
-  "w": "so + صفة + that."
- },
- {
-  "q": "It was ____ interesting lecture that I took notes.",
-  "o": [
-   "so",
-   "such an",
-   "such",
-   "very"
-  ],
-  "a": 1,
-  "w": "such a/an + صفة + اسم."
- },
- {
-  "q": "I ____ my email when the system crashed.",
-  "o": [
-   "checked",
-   "was checking",
-   "have checked",
-   "check"
-  ],
-  "a": 1,
-  "w": "حدث مستمر اتقطع → ماضي مستمر."
- },
- {
-  "q": "Have you finished the assignment ____?",
-  "o": [
-   "yet",
-   "already",
-   "still",
-   "ever"
-  ],
-  "a": 0,
-  "w": "في السؤال بنستخدم yet في الآخر."
- },
- {
-  "q": "في المضارع البسيط مع he/she/it بنضيف s للفعل.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 0,
-  "w": "صح: He studies every day."
- },
- {
-  "q": "بنستخدم المضارع المستمر مع الأفعال الحالة زي know و want.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: أفعال الحالة مش بتاخد ing عادةً."
- },
- {
-  "q": "كلمة its معناها it is.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: it’s هي it is، و its ملكية."
- },
- {
-  "q": "جمع child هو childs.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: children."
- },
- {
-  "q": "بنستخدم ’s مع الأشياء زي the back of the bus.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: مع الأشياء بنستخدم of غالبًا."
- },
- {
-  "q": "بعد العبارة المؤدبة Could you tell me بنستخدم ترتيب السؤال العادي (فعل قبل فاعل).",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: بنرجع لترتيب الجملة العادية: فاعل ثم فعل."
- },
- {
-  "q": "في الماضي التام بنستخدم had + التصريف الثالث.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 0,
-  "w": "صح: had saved / had left."
- },
- {
-  "q": "so بتتخدم قبل اسم، و such قبل صفة بس.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: so + صفة/ظرف، و such + اسم (غالبًا مع صفة)."
- },
- {
-  "q": "hardly معناها «بجهد كبير».",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: hardly = تقريبًا مش/بالكاد، و hard = بجهد."
- },
- {
-  "q": "actually معناها «حاليًا/دلوقتي».",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: actually = في الحقيقة، و at the moment = دلوقتي."
- },
- {
-  "q": "arrive in بتتخدم مع المدن والدول.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 0,
-  "w": "صح: arrive in Cairo، و arrive at the airport."
- },
- {
-  "q": "dependent on هي التركيبة الصح مع depend.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: depend on."
- },
- {
-  "q": "النبر في الأسماء ذات المقطعين غالبًا على المقطع الأول.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 0,
-  "w": "صح: REcord (اسم) و reCORD (فعل)."
- },
- {
-  "q": "صوت الـ-s في watches بيتنطق /s/.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: /ɪz/."
- },
- {
-  "q": "ship و sheep نفس النطق.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: /ʃɪp/ قصيرة و /ʃiːp/ طويلة."
- },
- {
-  "q": "الكتابة الأكاديمية بتستخدم الاختصارات زي can’t و don’t.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: بنكتب cannot و do not."
- },
- {
-  "q": "في الكتابة الأكاديمية بنكتب «I think that» قبل كل رأي.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: الأسلوب الأكاديمي موضوعي، بنذكر الحقيقة مباشرة."
- },
- {
-  "q": "برامج IT بتُستخدم لتطوير وإدارة الأنظمة والشبكات وقواعد البيانات.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 0,
-  "w": "صح: Windows و Linux و Visual Studio أمثلة."
- },
- {
-  "q": "Excel و Photoshop أمثلة على برامج IT.",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 1,
-  "w": "غلط: دي برامج غير IT بتخدم المستخدم النهائي."
- },
- {
-  "q": "monitor معناها «يراقب ويتابع».",
-  "o": [
-   "صح",
-   "غلط"
-  ],
-  "a": 0,
-  "w": "صح: monitor = watch and check."
- },
- {
-  "q": "maintain = ؟",
-  "o": [
-   "يبيع",
-   "يحافظ على",
-   "يحذف",
-   "يطبع"
-  ],
-  "a": 1,
-  "w": "maintain = keep working well."
- },
- {
-  "q": "end user = ؟",
-  "o": [
-   "مسؤول الشبكة",
-   "المستخدم النهائي",
-   "مبرمج النظام",
-   "مدير الشركة"
-  ],
-  "a": 1,
-  "w": "end user = اللي بيستخدم البرنامج في شغله."
- },
- {
-  "q": "analyze = ؟",
-  "o": [
-   "يفحص ويحلل",
-   "يخفي",
-   "يشتري",
-   "يوقف"
-  ],
-  "a": 0,
-  "w": "analyze = examine carefully."
- },
- {
-  "q": "accurately = ؟",
-  "o": [
-   "بسرعة",
-   "بدقة",
-   "بصوت عالي",
-   "بالمجان"
-  ],
-  "a": 1,
-  "w": "accurately = correctly / بدقة."
- },
- {
-  "q": "divide = ؟",
-  "o": [
-   "يجمع",
-   "يقسّم",
-   "يبيع",
-   "يكتب"
-  ],
-  "a": 1,
-  "w": "divide = separate."
- },
- {
-  "q": "related = ؟",
-  "o": [
-   "منفصل",
-   "مرتبط",
-   "قديم",
-   "غالي"
-  ],
-  "a": 1,
-  "w": "related = connected."
- },
- {
-  "q": "major = ؟",
-  "o": [
-   "صغير",
-   "أساسي/كبير",
-   "سريع",
-   "رخيص"
-  ],
-  "a": 1,
-  "w": "major = important."
- },
- {
-  "q": "operating system = ؟",
-  "o": [
-   "برنامج رسم",
-   "نظام التشغيل",
-   "كارت شاشة",
-   "كابل شبكة"
-  ],
-  "a": 1,
-  "w": "زي Windows و Linux."
- },
- {
-  "q": "framework = ؟",
-  "o": [
-   "إطار عمل",
-   "شاشة",
-   "ماوس",
-   "راوتر"
-  ],
-  "a": 0,
-  "w": "framework = إطار عمل للبناء عليه."
- },
- {
-  "q": "database = ؟",
-  "o": [
-   "قاعدة بيانات",
-   "لوحة مفاتيح",
-   "طابعة",
-   "سماعة"
-  ],
-  "a": 0,
-  "w": "database = مكان تخزين البيانات منظم."
- },
- {
-  "q": "update = ؟",
-  "o": [
-   "يحدّث",
-   "يوقف",
-   "يبيع",
-   "يخفي"
-  ],
-  "a": 0,
-  "w": "update = يحدّث لنسخة أحدث."
- },
- {
-  "q": "back up = ؟",
-  "o": [
-   "ياخد نسخة احتياطية",
-   "يحذف كل حاجة",
-   "يشغّل الفيروس",
-   "يفصل الكهربا"
-  ],
-  "a": 0,
-  "w": "back up = نسخة احتياطية."
- },
- {
-  "q": "إيه نطق كلمة record لما تكون فعل (يسجّل)؟",
-  "o": [
-   "/ˈrekɔːd/ — النبر على الأول",
-   "/rɪˈkɔːd/ — النبر على التاني",
-   "نفس نطق الاسم",
-   "/rekord/ بالسكون"
-  ],
-  "a": 1,
-  "w": "الفعل النبر على المقطع التاني: reCORD."
- },
- {
-  "q": "إيه الفرق بين full و fool؟",
-  "o": [
-   "مفيش فرق",
-   "full قصيرة /fʊl/ و fool طويلة /fuːl/",
-   "full للجمع بس",
-   "fool اسم بس"
-  ],
-  "a": 1,
-  "w": "الفرق في طول الصوت."
- },
- {
-  "q": "صوت الـ-s في books بيتنطق إيه؟",
-  "o": [
-   "/z/",
-   "/s/",
-   "/ɪz/",
-   "مش بيتنطق"
-  ],
-  "a": 1,
-  "w": "بعد صوت مهموس → /s/."
- },
- {
-  "q": "صوت الـ-s في keys بيتنطق إيه؟",
-  "o": [
-   "/s/",
-   "/z/",
-   "/ɪz/",
-   "/t/"
-  ],
-  "a": 1,
-  "w": "بعد صوت مجهور → /z/."
- },
- {
-  "q": "إيه الكلمة اللي النبر فيها على المقطع التاني؟",
-  "o": [
-   "TAble",
-   "aDDRESS",
-   "PICture",
-   "DOCtor"
-  ],
-  "a": 1,
-  "w": "address النبر على التاني: /əˈdres/."
- },
- {
-  "q": "prepositions: I’m good ____ maths.",
-  "o": [
-   "in",
-   "at",
-   "on",
-   "of"
-  ],
-  "a": 1,
-  "w": "good at."
- },
- {
-  "q": "prepositions: It depends ____ the data quality.",
-  "o": [
-   "of",
-   "on",
-   "in",
-   "for"
-  ],
-  "a": 1,
-  "w": "depend on."
- },
- {
-  "q": "indirect question: Do you know ____?",
-  "o": [
-   "what time is it",
-   "what time it is",
-   "what time does it",
-   "is what time"
-  ],
-  "a": 1,
-  "w": "ترتيب الجملة العادية بعد العبارة المؤدبة."
- }
-],
-"01":[
- {q:"Present Simple بنستخدمه لـ…",o:["حقائق وعادات متكررة","حدث بيحصل دلوقتي بالظبط","حدث انتهى","خطة مستقبلية"],a:0,w:"روتين وحقائق: I study every day."},
- {q:"Present Continuous بيتكوّن من…",o:["am/is/are + verb-ing","do + verb","have + verb","will + verb"],a:0,w:"بيوصف حدث شغّال دلوقتي."},
- {q:"He ___ to school every day.",o:["go","goes","going","is go"],a:1,w:"مع he/she/it بنضيف s في المضارع البسيط."},
- {q:"كلمة like: She ___ coffee.",o:["like","likes","liking","is like"],a:1,w:"نفس قاعدة الإضافة s."}],
-"02":[
- {q:"Past Simple للنظامي بيتكوّن إزاي؟",o:["verb + ed","will + verb","is + ing","have + verb"],a:0,w:"play → played، والحالات الشاذة زي go → went."},
- {q:"They ___ to the cinema yesterday.",o:["go","goes","went","going"],a:2,w:"yesterday علامة ماضي."},
- {q:"Past Continuous بيتكوّن من…",o:["was/were + verb-ing","did + verb","has + verb","will be"],a:0,w:"حدث كان مستمر في وقت ماضي."},
- {q:"السؤال في الماضي البسيط بيبدأ بـ…",o:["Did","Do","Is","Has"],a:0,w:"Did + المصدر."}],
-"03":[
- {q:"اختيار الملكية الصح: the book of Ahmed",o:["Ahmed's book","Ahmed book's","Ahmeds book","book Ahmed's"],a:0,w:"'s للأشخاص."},
- {q:"Possessive adjective مناسب: ___ name is Sara.",o:["She","Her","Hers","She's"],a:1,w:"Her + اسم."},
- {q:"This pen is ___.",o:["my","mine","me","I"],a:1,w:"mine ضمير ملكية مستقل."},
- {q:"جمع: the students' books معناها؟",o:["كتب طالب واحد","كتب الطلاب","كتاب الطلاب","مفيش معنى"],a:1,w:"' بعد s للجمع."}]
+ "12": [
+  {
+   "q": "She ____ here since 2019.",
+   "o": [
+    "works",
+    "is working",
+    "has worked",
+    "worked"
+   ],
+   "a": 2,
+   "w": "since 2019 مع المضارع التام: has worked."
+  },
+  {
+   "q": "Look! The bus ____.",
+   "o": [
+    "comes",
+    "is coming",
+    "came",
+    "has come"
+   ],
+   "a": 1,
+   "w": "Look! علامة على حدث بيحصل دلوقتي → مضارع مستمر."
+  },
+  {
+   "q": "Water ____ at 100°C.",
+   "o": [
+    "boil",
+    "is boiling",
+    "boils",
+    "boiled"
+   ],
+   "a": 2,
+   "w": "حقيقة علمية → مضارع بسيط، ومع it بنضيف s."
+  },
+  {
+   "q": "I ____ this book three times.",
+   "o": [
+    "read",
+    "am reading",
+    "have read",
+    "was reading"
+   ],
+   "a": 2,
+   "w": "عدد مرات لحد دلوقتي → مضارع تام: have read."
+  },
+  {
+   "q": "The ____ toys are everywhere.",
+   "o": [
+    "childrens",
+    "children’s",
+    "childrens’",
+    "childs"
+   ],
+   "a": 1,
+   "w": "children جمع شاذ، فالملكية بتبقى children’s."
+  },
+  {
+   "q": "The dog wagged ____ tail.",
+   "o": [
+    "it’s",
+    "its",
+    "his’s",
+    "it"
+   ],
+   "a": 1,
+   "w": "its = ملكية، و it’s = it is."
+  },
+  {
+   "q": "They ____ to the cinema yesterday.",
+   "o": [
+    "go",
+    "goes",
+    "went",
+    "gone"
+   ],
+   "a": 2,
+   "w": "yesterday → ماضي بسيط، و go شاذة بتبقى went."
+  },
+  {
+   "q": "While we ____ dinner, the phone rang.",
+   "o": [
+    "have",
+    "were having",
+    "had",
+    "are having"
+   ],
+   "a": 1,
+   "w": "حدث كان مستمر واتقطع → ماضي مستمر: were having."
+  },
+  {
+   "q": "He asked me ____ I had finished the report.",
+   "o": [
+    "that",
+    "if",
+    "what",
+    "which"
+   ],
+   "a": 1,
+   "w": "سؤال غير مباشر إجابته نعم/لا → if أو whether."
+  },
+  {
+   "q": "Could you tell me where ____?",
+   "o": [
+    "is the lab",
+    "the lab is",
+    "does the lab",
+    "the lab does"
+   ],
+   "a": 1,
+   "w": "السؤال غير المباشر بترتيب الجملة العادية: the lab is."
+  },
+  {
+   "q": "This is ____ book, not mine.",
+   "o": [
+    "Ahmed",
+    "Ahmed’s",
+    "Ahmeds",
+    "of Ahmed"
+   ],
+   "a": 1,
+   "w": "شخص + ’s للملكية."
+  },
+  {
+   "q": "I’m interested ____ artificial intelligence.",
+   "o": [
+    "on",
+    "at",
+    "in",
+    "for"
+   ],
+   "a": 2,
+   "w": "الصح: interested in."
+  },
+  {
+   "q": "The data ____ analysed before the model was trained.",
+   "o": [
+    "is",
+    "was",
+    "were",
+    "be"
+   ],
+   "a": 1,
+   "w": "data هنا مفرد كمجموعة معالجة؛ والأشهر في السياق الأكاديمي: was analysed قبل تدريب الموديل."
+  },
+  {
+   "q": "She works ____ a network administrator.",
+   "o": [
+    "like",
+    "as",
+    "such",
+    "how"
+   ],
+   "a": 1,
+   "w": "as = بصفة/كوظيفة."
+  },
+  {
+   "q": "If the data ____ incomplete, the prediction will be wrong.",
+   "o": [
+    "is",
+    "are",
+    "will be",
+    "was"
+   ],
+   "a": 0,
+   "w": "شرط من النوع الأول: if + مضارع بسيط، والنتيجة will."
+  },
+  {
+   "q": "He didn’t use to ____ late.",
+   "o": [
+    "worked",
+    "working",
+    "work",
+    "works"
+   ],
+   "a": 2,
+   "w": "بعد didn’t use to بنستخدم المصدر: work."
+  },
+  {
+   "q": "The lecture was ____ boring that half the class slept.",
+   "o": [
+    "so",
+    "such",
+    "very",
+    "too"
+   ],
+   "a": 0,
+   "w": "so + صفة + that."
+  },
+  {
+   "q": "It was ____ interesting lecture that I took notes.",
+   "o": [
+    "so",
+    "such an",
+    "such",
+    "very"
+   ],
+   "a": 1,
+   "w": "such a/an + صفة + اسم."
+  },
+  {
+   "q": "I ____ my email when the system crashed.",
+   "o": [
+    "checked",
+    "was checking",
+    "have checked",
+    "check"
+   ],
+   "a": 1,
+   "w": "حدث مستمر اتقطع → ماضي مستمر."
+  },
+  {
+   "q": "Have you finished the assignment ____?",
+   "o": [
+    "yet",
+    "already",
+    "still",
+    "ever"
+   ],
+   "a": 0,
+   "w": "في السؤال بنستخدم yet في الآخر."
+  },
+  {
+   "q": "في المضارع البسيط مع he/she/it بنضيف s للفعل.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 0,
+   "w": "صح: He studies every day."
+  },
+  {
+   "q": "بنستخدم المضارع المستمر مع الأفعال الحالة زي know و want.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: أفعال الحالة مش بتاخد ing عادةً."
+  },
+  {
+   "q": "كلمة its معناها it is.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: it’s هي it is، و its ملكية."
+  },
+  {
+   "q": "جمع child هو childs.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: children."
+  },
+  {
+   "q": "بنستخدم ’s مع الأشياء زي the back of the bus.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: مع الأشياء بنستخدم of غالبًا."
+  },
+  {
+   "q": "بعد العبارة المؤدبة Could you tell me بنستخدم ترتيب السؤال العادي (فعل قبل فاعل).",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: بنرجع لترتيب الجملة العادية: فاعل ثم فعل."
+  },
+  {
+   "q": "في الماضي التام بنستخدم had + التصريف الثالث.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 0,
+   "w": "صح: had saved / had left."
+  },
+  {
+   "q": "so بتتخدم قبل اسم، و such قبل صفة بس.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: so + صفة/ظرف، و such + اسم (غالبًا مع صفة)."
+  },
+  {
+   "q": "hardly معناها «بجهد كبير».",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: hardly = تقريبًا مش/بالكاد، و hard = بجهد."
+  },
+  {
+   "q": "actually معناها «حاليًا/دلوقتي».",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: actually = في الحقيقة، و at the moment = دلوقتي."
+  },
+  {
+   "q": "arrive in بتتخدم مع المدن والدول.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 0,
+   "w": "صح: arrive in Cairo، و arrive at the airport."
+  },
+  {
+   "q": "dependent on هي التركيبة الصح مع depend.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: depend on."
+  },
+  {
+   "q": "النبر في الأسماء ذات المقطعين غالبًا على المقطع الأول.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 0,
+   "w": "صح: REcord (اسم) و reCORD (فعل)."
+  },
+  {
+   "q": "صوت الـ-s في watches بيتنطق /s/.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: /ɪz/."
+  },
+  {
+   "q": "ship و sheep نفس النطق.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: /ʃɪp/ قصيرة و /ʃiːp/ طويلة."
+  },
+  {
+   "q": "الكتابة الأكاديمية بتستخدم الاختصارات زي can’t و don’t.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: بنكتب cannot و do not."
+  },
+  {
+   "q": "في الكتابة الأكاديمية بنكتب «I think that» قبل كل رأي.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: الأسلوب الأكاديمي موضوعي، بنذكر الحقيقة مباشرة."
+  },
+  {
+   "q": "برامج IT بتُستخدم لتطوير وإدارة الأنظمة والشبكات وقواعد البيانات.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 0,
+   "w": "صح: Windows و Linux و Visual Studio أمثلة."
+  },
+  {
+   "q": "Excel و Photoshop أمثلة على برامج IT.",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 1,
+   "w": "غلط: دي برامج غير IT بتخدم المستخدم النهائي."
+  },
+  {
+   "q": "monitor معناها «يراقب ويتابع».",
+   "o": [
+    "صح",
+    "غلط"
+   ],
+   "a": 0,
+   "w": "صح: monitor = watch and check."
+  },
+  {
+   "q": "maintain = ؟",
+   "o": [
+    "يبيع",
+    "يحافظ على",
+    "يحذف",
+    "يطبع"
+   ],
+   "a": 1,
+   "w": "maintain = keep working well."
+  },
+  {
+   "q": "end user = ؟",
+   "o": [
+    "مسؤول الشبكة",
+    "المستخدم النهائي",
+    "مبرمج النظام",
+    "مدير الشركة"
+   ],
+   "a": 1,
+   "w": "end user = اللي بيستخدم البرنامج في شغله."
+  },
+  {
+   "q": "analyze = ؟",
+   "o": [
+    "يفحص ويحلل",
+    "يخفي",
+    "يشتري",
+    "يوقف"
+   ],
+   "a": 0,
+   "w": "analyze = examine carefully."
+  },
+  {
+   "q": "accurately = ؟",
+   "o": [
+    "بسرعة",
+    "بدقة",
+    "بصوت عالي",
+    "بالمجان"
+   ],
+   "a": 1,
+   "w": "accurately = correctly / بدقة."
+  },
+  {
+   "q": "divide = ؟",
+   "o": [
+    "يجمع",
+    "يقسّم",
+    "يبيع",
+    "يكتب"
+   ],
+   "a": 1,
+   "w": "divide = separate."
+  },
+  {
+   "q": "related = ؟",
+   "o": [
+    "منفصل",
+    "مرتبط",
+    "قديم",
+    "غالي"
+   ],
+   "a": 1,
+   "w": "related = connected."
+  },
+  {
+   "q": "major = ؟",
+   "o": [
+    "صغير",
+    "أساسي/كبير",
+    "سريع",
+    "رخيص"
+   ],
+   "a": 1,
+   "w": "major = important."
+  },
+  {
+   "q": "operating system = ؟",
+   "o": [
+    "برنامج رسم",
+    "نظام التشغيل",
+    "كارت شاشة",
+    "كابل شبكة"
+   ],
+   "a": 1,
+   "w": "زي Windows و Linux."
+  },
+  {
+   "q": "framework = ؟",
+   "o": [
+    "إطار عمل",
+    "شاشة",
+    "ماوس",
+    "راوتر"
+   ],
+   "a": 0,
+   "w": "framework = إطار عمل للبناء عليه."
+  },
+  {
+   "q": "database = ؟",
+   "o": [
+    "قاعدة بيانات",
+    "لوحة مفاتيح",
+    "طابعة",
+    "سماعة"
+   ],
+   "a": 0,
+   "w": "database = مكان تخزين البيانات منظم."
+  },
+  {
+   "q": "update = ؟",
+   "o": [
+    "يحدّث",
+    "يوقف",
+    "يبيع",
+    "يخفي"
+   ],
+   "a": 0,
+   "w": "update = يحدّث لنسخة أحدث."
+  },
+  {
+   "q": "back up = ؟",
+   "o": [
+    "ياخد نسخة احتياطية",
+    "يحذف كل حاجة",
+    "يشغّل الفيروس",
+    "يفصل الكهربا"
+   ],
+   "a": 0,
+   "w": "back up = نسخة احتياطية."
+  },
+  {
+   "q": "إيه نطق كلمة record لما تكون فعل (يسجّل)؟",
+   "o": [
+    "/ˈrekɔːd/ — النبر على الأول",
+    "/rɪˈkɔːd/ — النبر على التاني",
+    "نفس نطق الاسم",
+    "/rekord/ بالسكون"
+   ],
+   "a": 1,
+   "w": "الفعل النبر على المقطع التاني: reCORD."
+  },
+  {
+   "q": "إيه الفرق بين full و fool؟",
+   "o": [
+    "مفيش فرق",
+    "full قصيرة /fʊl/ و fool طويلة /fuːl/",
+    "full للجمع بس",
+    "fool اسم بس"
+   ],
+   "a": 1,
+   "w": "الفرق في طول الصوت."
+  },
+  {
+   "q": "صوت الـ-s في books بيتنطق إيه؟",
+   "o": [
+    "/z/",
+    "/s/",
+    "/ɪz/",
+    "مش بيتنطق"
+   ],
+   "a": 1,
+   "w": "بعد صوت مهموس → /s/."
+  },
+  {
+   "q": "صوت الـ-s في keys بيتنطق إيه؟",
+   "o": [
+    "/s/",
+    "/z/",
+    "/ɪz/",
+    "/t/"
+   ],
+   "a": 1,
+   "w": "بعد صوت مجهور → /z/."
+  },
+  {
+   "q": "إيه الكلمة اللي النبر فيها على المقطع التاني؟",
+   "o": [
+    "TAble",
+    "aDDRESS",
+    "PICture",
+    "DOCtor"
+   ],
+   "a": 1,
+   "w": "address النبر على التاني: /əˈdres/."
+  },
+  {
+   "q": "prepositions: I’m good ____ maths.",
+   "o": [
+    "in",
+    "at",
+    "on",
+    "of"
+   ],
+   "a": 1,
+   "w": "good at."
+  },
+  {
+   "q": "prepositions: It depends ____ the data quality.",
+   "o": [
+    "of",
+    "on",
+    "in",
+    "for"
+   ],
+   "a": 1,
+   "w": "depend on."
+  },
+  {
+   "q": "indirect question: Do you know ____?",
+   "o": [
+    "what time is it",
+    "what time it is",
+    "what time does it",
+    "is what time"
+   ],
+   "a": 1,
+   "w": "ترتيب الجملة العادية بعد العبارة المؤدبة."
+  }
+ ],
+ "04": [
+  {
+   "q": "إيه الفرق بين ship و sheep؟",
+   "o": [
+    "مفيش فرق في النطق",
+    "ship قصيرة /ʃɪp/ و sheep طويلة /ʃiːp/",
+    "ship للجمع",
+    "sheep فعل"
+   ],
+   "a": 1,
+   "w": "الفرق في طول الصوت: /ɪ/ قصير و /iː/ طويل."
+  },
+  {
+   "q": "صوت الـ-s في watches بيتنطق إيه؟",
+   "o": [
+    "/s/",
+    "/z/",
+    "/ɪz/",
+    "مش بيتنطق"
+   ],
+   "a": 2,
+   "w": "بعد s, z, ch, sh, x بنضيف صوت /ɪz/."
+  },
+  {
+   "q": "record (اسم) النبر فيه على أنهي مقطع؟",
+   "o": [
+    "الأول: REcord",
+    "التاني: reCORD",
+    "الاتنين",
+    "مفيش نبر"
+   ],
+   "a": 0,
+   "w": "الأسماء غالبًا النبر على المقطع الأول."
+  },
+  {
+   "q": "إيه الصوت اللي في آخر كلمة keys؟",
+   "o": [
+    "/s/",
+    "/z/",
+    "/ɪz/",
+    "/t/"
+   ],
+   "a": 1,
+   "w": "بعد صوت مجهور زي ee بننطق /z/."
+  },
+  {
+   "q": "صوت الـ-s في books؟",
+   "o": [
+    "/z/",
+    "/s/",
+    "/ɪz/",
+    "/d/"
+   ],
+   "a": 1,
+   "w": "بعد صوت مهموس زي k بننطق /s/."
+  },
+  {
+   "q": "PRE-sent (اسم) وpre-SENT (فعل) — الفرق بينهم إيه؟",
+   "o": [
+    "التشديد بس",
+    "الحروف",
+    "المعنى واحد",
+    "النهاية"
+   ],
+   "a": 0,
+   "w": "نفس الحروف، التشديد بس هو اللي بيغيّر النوع والمعنى."
+  },
+  {
+   "q": "التشديد الغلط بيعمل إيه؟",
+   "o": [
+    "مفيش تأثير",
+    "بيخلي الكلام صعب الفهم",
+    "بيغيّر اللغة",
+    "بيبطّأ الكلام"
+   ],
+   "a": 1,
+   "w": "حتى لو الحروف صح، التشديد الغلط بيلخبط اللي بيسمع."
+  },
+  {
+   "q": "المقطع المشدد بيتنطق إزاي؟",
+   "o": [
+    "أضعف",
+    "أقوى وأطول",
+    "أسرع",
+    "بيتشال"
+   ],
+   "a": 1,
+   "w": "المقطع المشدد أعلى وأطول من الباقي."
+  },
+  {
+   "q": "كلمة RE-cord (اسم) معناها إيه؟",
+   "o": [
+    "يسجّل",
+    "تسجيل",
+    "مسجّل",
+    "تسجيلات"
+   ],
+   "a": 1,
+   "w": "الاسم REcord = تسجيل، والفعل reCORD = يسجّل."
+  },
+  {
+   "q": "أي كلمة فعل وتشديدها في آخرها؟",
+   "o": [
+    "PREsent",
+    "reCORD",
+    "REcord",
+    "RECord"
+   ],
+   "a": 1,
+   "w": "الأفعال غالبًا التشديد على المقطع التاني."
+  }
+ ],
+ "05": [
+  {
+   "q": "إيه الشكل الصح للسؤال المؤدب؟",
+   "o": [
+    "Could you tell me where is the lab?",
+    "Could you tell me where the lab is?",
+    "Could you tell me where does the lab?"
+   ],
+   "a": 1,
+   "w": "بعد العبارة المؤدبة بترتيب الجملة العادية."
+  },
+  {
+   "q": "بنستخدم إيه في السؤال غير المباشر اللي إجابته نعم/لا؟",
+   "o": [
+    "that",
+    "if / whether",
+    "what",
+    "which"
+   ],
+   "a": 1,
+   "w": "if أو whether."
+  },
+  {
+   "q": "في السؤال غير المباشر بنستخدم do/does/did؟",
+   "o": [
+    "أيوه دايمًا",
+    "لأ، بنشيلهم",
+    "بس في الماضي",
+    "بس مع he"
+   ],
+   "a": 1,
+   "w": "مفيش do/does/did جوه الجزء غير المباشر."
+  },
+  {
+   "q": "إيه الصح: Do you know ___?",
+   "o": [
+    "what time is it",
+    "what time it is",
+    "what time does it"
+   ],
+   "a": 1,
+   "w": "الفاعل قبل الفعل: what time it is."
+  },
+  {
+   "q": "إيه من دول عبارة افتتاحية مؤدبة؟",
+   "o": [
+    "Tell me now",
+    "Would you mind telling me",
+    "You must tell me",
+    "Say it"
+   ],
+   "a": 1,
+   "w": "Would you mind telling me — مؤدبة."
+  },
+  {
+   "q": "She likes coffee → السؤال الصح؟",
+   "o": [
+    "Does she like coffee?",
+    "Do she likes coffee?",
+    "She does like coffee?",
+    "Is she like coffee?"
+   ],
+   "a": 0,
+   "w": "مع she بنستخدم does والفعل يرجع للمصدر."
+  },
+  {
+   "q": "They went to Cairo → السؤال الصح؟",
+   "o": [
+    "Where they went?",
+    "Where did they go?",
+    "Where do they went?",
+    "Where did they went?"
+   ],
+   "a": 1,
+   "w": "did + الفعل في المصدر."
+  },
+  {
+   "q": "أسئلة Yes/No بتبدأ بإيه؟",
+   "o": [
+    "فعل مساعد",
+    "WH word",
+    "اسم",
+    "حرف جر"
+   ],
+   "a": 0,
+   "w": "Do/Does/Did أو am/is/are."
+  },
+  {
+   "q": "ترتيب سؤال WH الصح؟",
+   "o": [
+    "WH + مساعد + فاعل + فعل",
+    "WH + فاعل + مساعد",
+    "مساعد + WH + فاعل",
+    "WH + فعل + فاعل"
+   ],
+   "a": 0,
+   "w": "Where did they go؟"
+  },
+  {
+   "q": "____ you like some tea? (عرض مؤدب)",
+   "o": [
+    "Would",
+    "Do",
+    "Are",
+    "Did"
+   ],
+   "a": 0,
+   "w": "Would you like… عرض مؤدب."
+  }
+ ],
+ "01": [
+  {
+   "q": "Present Simple بنستخدمه لـ…",
+   "o": [
+    "حقائق وعادات متكررة",
+    "حدث بيحصل دلوقتي بالظبط",
+    "حدث انتهى",
+    "خطة مستقبلية"
+   ],
+   "a": 0,
+   "w": "روتين وحقائق: I study every day."
+  },
+  {
+   "q": "Present Continuous بيتكوّن من…",
+   "o": [
+    "am/is/are + verb-ing",
+    "do + verb",
+    "have + verb",
+    "will + verb"
+   ],
+   "a": 0,
+   "w": "بيوصف حدث شغّال دلوقتي."
+  },
+  {
+   "q": "He ___ to school every day.",
+   "o": [
+    "go",
+    "goes",
+    "going",
+    "is go"
+   ],
+   "a": 1,
+   "w": "مع he/she/it بنضيف s في المضارع البسيط."
+  },
+  {
+   "q": "كلمة like: She ___ coffee.",
+   "o": [
+    "like",
+    "likes",
+    "liking",
+    "is like"
+   ],
+   "a": 1,
+   "w": "نفس قاعدة الإضافة s."
+  },
+  {
+   "t": "short",
+   "q": "اكتب الفعل الصح: She ___ (like) coffee.",
+   "answers": [
+    "likes"
+   ],
+   "w": "مع she بنضيف s."
+  },
+  {
+   "q": "She ____ coffee every morning.",
+   "o": [
+    "drinks",
+    "is drinking",
+    "drank",
+    "drink"
+   ],
+   "a": 0,
+   "w": "عادة متكررة → مضارع بسيط، ومع she بنضيف s."
+  },
+  {
+   "q": "Listen! The phone ____.",
+   "o": [
+    "rings",
+    "is ringing",
+    "rang",
+    "ring"
+   ],
+   "a": 1,
+   "w": "حدث بيحصل دلوقتي → مضارع مستمر."
+  },
+  {
+   "q": "مع he/she/it في المضارع البسيط بنعمل إيه؟",
+   "o": [
+    "بنضيف s للفعل",
+    "بنضيف ing",
+    "بنستخدم has",
+    "مفيش تغيير"
+   ],
+   "a": 0,
+   "w": "He works / She drinks — دايما s مع he/she/it."
+  },
+  {
+   "q": "أي جملة صح؟",
+   "o": [
+    "She is drinking coffee now.",
+    "She drinking coffee now.",
+    "She is drink coffee now.",
+    "She drinks coffee now yesterday."
+   ],
+   "a": 0,
+   "w": "المستمر = am/is/are + فعل + ing."
+  },
+  {
+   "q": "I ____ for a new laptop these days.",
+   "o": [
+    "look",
+    "am looking",
+    "looked",
+    "looks"
+   ],
+   "a": 1,
+   "w": "حاجة مؤقتة بتحصل الفترة دي → مضارع مستمر."
+  }
+ ],
+ "02": [
+  {
+   "q": "Past Simple للنظامي بيتكوّن إزاي؟",
+   "o": [
+    "verb + ed",
+    "will + verb",
+    "is + ing",
+    "have + verb"
+   ],
+   "a": 0,
+   "w": "play → played، والحالات الشاذة زي go → went."
+  },
+  {
+   "q": "They ___ to the cinema yesterday.",
+   "o": [
+    "go",
+    "goes",
+    "went",
+    "going"
+   ],
+   "a": 2,
+   "w": "yesterday علامة ماضي."
+  },
+  {
+   "q": "Past Continuous بيتكوّن من…",
+   "o": [
+    "was/were + verb-ing",
+    "did + verb",
+    "has + verb",
+    "will be"
+   ],
+   "a": 0,
+   "w": "حدث كان مستمر في وقت ماضي."
+  },
+  {
+   "q": "السؤال في الماضي البسيط بيبدأ بـ…",
+   "o": [
+    "Did",
+    "Do",
+    "Is",
+    "Has"
+   ],
+   "a": 0,
+   "w": "Did + المصدر."
+  },
+  {
+   "q": "They ____ to the cinema yesterday.",
+   "o": [
+    "go",
+    "went",
+    "gone",
+    "going"
+   ],
+   "a": 1,
+   "w": "yesterday → ماضي بسيط، و go شاذة بتبقى went."
+  },
+  {
+   "q": "I ____ when he called.",
+   "o": [
+    "studied",
+    "was studying",
+    "study",
+    "have studied"
+   ],
+   "a": 1,
+   "w": "حدث كان مستمر واتقطع → ماضي مستمر."
+  },
+  {
+   "q": "الماضي البسيط للأفعال المنتظمة بيتكوّن إزاي؟",
+   "o": [
+    "بإضافة ed",
+    "بإضافة ing",
+    "بتغيير الحروف",
+    "بـ had"
+   ],
+   "a": 0,
+   "w": "work → worked، play → played."
+  },
+  {
+   "q": "أي كلمة بتدل على ماضي بسيط؟",
+   "o": [
+    "now",
+    "yesterday",
+    "tomorrow",
+    "every day"
+   ],
+   "a": 1,
+   "w": "yesterday / ago / last week — كلمات دلالة الماضي."
+  },
+  {
+   "q": "She ____ her homework two hours ago.",
+   "o": [
+    "finishes",
+    "finished",
+    "is finishing",
+    "finish"
+   ],
+   "a": 1,
+   "w": "ago → ماضي بسيط."
+  },
+  {
+   "q": "While I was walking, I ____ an old friend.",
+   "o": [
+    "see",
+    "saw",
+    "was seeing",
+    "seen"
+   ],
+   "a": 1,
+   "w": "الحدث القصير اللي قطع المستمر بيبقى ماضي بسيط."
+  }
+ ],
+ "03": [
+  {
+   "q": "اختيار الملكية الصح: the book of Ahmed",
+   "o": [
+    "Ahmed's book",
+    "Ahmed book's",
+    "Ahmeds book",
+    "book Ahmed's"
+   ],
+   "a": 0,
+   "w": "'s للأشخاص."
+  },
+  {
+   "q": "Possessive adjective مناسب: ___ name is Sara.",
+   "o": [
+    "She",
+    "Her",
+    "Hers",
+    "She's"
+   ],
+   "a": 1,
+   "w": "Her + اسم."
+  },
+  {
+   "q": "This pen is ___.",
+   "o": [
+    "my",
+    "mine",
+    "me",
+    "I"
+   ],
+   "a": 1,
+   "w": "mine ضمير ملكية مستقل."
+  },
+  {
+   "q": "جمع: the students' books معناها؟",
+   "o": [
+    "كتب طالب واحد",
+    "كتب الطلاب",
+    "كتاب الطلاب",
+    "مفيش معنى"
+   ],
+   "a": 1,
+   "w": "' بعد s للجمع."
+  },
+  {
+   "q": "اختار الصح: ____ books are on the table. (الطلاب جمع)",
+   "o": [
+    "The students'",
+    "The student's",
+    "The students",
+    "The students's"
+   ],
+   "a": 0,
+   "w": "الجمع المنتهي بـ s بياخد ' بس."
+  },
+  {
+   "q": "Her name is Sara — مش ____ name.",
+   "o": [
+    "Hers",
+    "Her's",
+    "She's",
+    "Her"
+   ],
+   "a": 0,
+   "w": "صفة الملكية قبل الاسم: Her name."
+  },
+  {
+   "q": "This book is ____.",
+   "o": [
+    "my",
+    "mine",
+    "me",
+    "I"
+   ],
+   "a": 1,
+   "w": "ضمير الملكية في آخر الجملة: mine."
+  },
+  {
+   "q": "ملكية شخص واحد: ____ car",
+   "o": [
+    "Ahmed's",
+    "Ahmeds",
+    "Ahmed",
+    "Ahmed'"
+   ],
+   "a": 0,
+   "w": "للمفرد بنضيف 's."
+  },
+  {
+   "q": "أي واحدة صفة ملكية (possessive adjective)؟",
+   "o": [
+    "yours",
+    "your",
+    "you",
+    "yourself"
+   ],
+   "a": 1,
+   "w": "your + اسم. yours ضمير ملكية."
+  },
+  {
+   "q": "These are ____ books. (بتاعهم)",
+   "o": [
+    "their",
+    "theirs",
+    "them",
+    "they"
+   ],
+   "a": 0,
+   "w": "their + اسم، theirs لوحدها."
+  }
+ ],
+ "06": [
+  {
+   "q": "We update the system regularly, but today we ____ a new program.",
+   "o": [
+    "install",
+    "are installing",
+    "installed",
+    "installs"
+   ],
+   "a": 1,
+   "w": "عادة مقابل دلوقتي → مضارع مستمر."
+  },
+  {
+   "q": "They ____ their email when the messages appeared.",
+   "o": [
+    "accessed",
+    "were accessing",
+    "access",
+    "have accessed"
+   ],
+   "a": 1,
+   "w": "حدث مستمر اتقطع بحدث قصير → ماضي مستمر."
+  },
+  {
+   "q": "We ____ a copy before the disk failed.",
+   "o": [
+    "saved",
+    "had saved",
+    "save",
+    "were saving"
+   ],
+   "a": 1,
+   "w": "حاجة خلصت قبل حدث ماضي → ماضي تام (had + التصريف التالت)."
+  },
+  {
+   "q": "الماضي التام بيتكوّن إزاي؟",
+   "o": [
+    "had + التصريف التالت",
+    "have + ing",
+    "was + التصريف التالت",
+    "did + الفعل"
+   ],
+   "a": 0,
+   "w": "had saved / had finished."
+  },
+  {
+   "q": "He ____ the server every morning.",
+   "o": [
+    "checks",
+    "is checking",
+    "checked",
+    "check"
+   ],
+   "a": 0,
+   "w": "every morning → عادة → مضارع بسيط."
+  },
+  {
+   "q": "Right now the technician ____ the network.",
+   "o": [
+    "fixes",
+    "is fixing",
+    "fixed",
+    "fix"
+   ],
+   "a": 1,
+   "w": "Right now → مضارع مستمر."
+  },
+  {
+   "q": "لو السؤال عن عادة، نستخدم:",
+   "o": [
+    "مضارع بسيط",
+    "مضارع مستمر",
+    "ماضي بسيط",
+    "ماضي تام"
+   ],
+   "a": 0,
+   "w": "العادة → مضارع بسيط."
+  },
+  {
+   "q": "While she was testing the app, the computer ____.",
+   "o": [
+    "crashes",
+    "crashed",
+    "was crashing",
+    "crash"
+   ],
+   "a": 1,
+   "w": "الحدث القصير اللي قطع المستمر → ماضي بسيط."
+  },
+  {
+   "q": "They ____ the update by 8 a.m.",
+   "o": [
+    "finished",
+    "had finished",
+    "finish",
+    "were finishing"
+   ],
+   "a": 1,
+   "w": "حاجة خلصت قبل وقت ماضي → ماضي تام."
+  },
+  {
+   "q": "I ____ for the IT team since 2020.",
+   "o": [
+    "work",
+    "am working",
+    "have worked",
+    "worked"
+   ],
+   "a": 2,
+   "w": "since 2020 → مضارع تام."
+  }
+ ],
+ "07": [
+  {
+   "q": "في الكتابة الأكاديمية: can't تبقى إيه؟",
+   "o": [
+    "cannot",
+    "can not't",
+    "can’t زي ما هي",
+    "cannot be"
+   ],
+   "a": 0,
+   "w": "الأكاديمي بيمنع الاختصارات: can’t → cannot."
+  },
+  {
+   "q": "أي واحدة ممنوعة في الكتابة الأكاديمية؟",
+   "o": [
+    "الاختصارات والأمثال",
+    "الأرقام",
+    "الأمثلة",
+    "المراجع"
+   ],
+   "a": 0,
+   "w": "ممنوع الاختصارات والأمثال و«I think that»."
+  },
+  {
+   "q": "الكتابة الأكاديمية لازم تكون:",
+   "o": [
+    "عامية",
+    "رسمية ودقيقة وموضوعية",
+    "طويلة",
+    "مليانة رأي شخصي"
+   ],
+   "a": 1,
+   "w": "رسمي، دقيق، واضح، مختصر، موضوعي، مترابط."
+  },
+  {
+   "q": "مراحل الذكاء الاصطناعي بتبدأ بإيه؟",
+   "o": [
+    "توقع",
+    "جمع البيانات",
+    "تحليل",
+    "تدريب موديل"
+   ],
+   "a": 1,
+   "w": "جمع البيانات → معالجة → تحليل/تدريب → توقع."
+  },
+  {
+   "q": "بيانات مهيكلة زي:",
+   "o": [
+    "صور",
+    "جداول",
+    "فيديو",
+    "صوت"
+   ],
+   "a": 1,
+   "w": "structured = جداول وأعمدة منظمة."
+  },
+  {
+   "q": "بيانات غير مهيكلة زي:",
+   "o": [
+    "جداول",
+    "صور وفيديو وصوت",
+    "أرقام في صفوف",
+    "قوائم منظمة"
+   ],
+   "a": 1,
+   "w": "unstructured = صور، فيديو، صوت."
+  },
+  {
+   "q": "Windows وLinux وVisual Studio دي برامج:",
+   "o": [
+    "IT",
+    "غير IT",
+    "مكتبية",
+    "ترفيه"
+   ],
+   "a": 0,
+   "w": "برامج IT للمتخصصين."
+  },
+  {
+   "q": "Word وExcel وPhotoshop دي برامج:",
+   "o": [
+    "IT",
+    "غير IT",
+    "نظام تشغيل",
+    "شبكات"
+   ],
+   "a": 1,
+   "w": "برامج غير IT بتخدم المستخدم النهائي."
+  },
+  {
+   "q": "«I think that» في الكتابة الأكاديمية:",
+   "o": [
+    "مستحبة",
+    "الأفضل تتشال وتتكتب بشكل موضوعي",
+    "إجبارية",
+    "ممنوعة في الكلام بس"
+   ],
+   "a": 1,
+   "w": "الأكاديمي موضوعي ومبيبدأش بـ«أنا بفكر إن»."
+  },
+  {
+   "q": "اختيار صيغة الملف (format) بيعتمد على:",
+   "o": [
+    "لون الملف",
+    "نوع البيانات والغرض منها",
+    "حجم الشاشة",
+    "اسم الملف"
+   ],
+   "a": 1,
+   "w": "الصيغة بتتختار على حسب نوع البيانات واستخدامها."
+  }
+ ],
+ "08": [
+  {
+   "q": "maintain computer systems = ؟",
+   "o": [
+    "تحافظ عليها شغالة",
+    "تمسحها",
+    "تبيعها",
+    "تبطّأها"
+   ],
+   "a": 0,
+   "w": "maintain = keep them working well."
+  },
+  {
+   "q": "monitor = ؟",
+   "o": [
+    "تراقب وتتابع",
+    "تصلّح",
+    "تحذف",
+    "تنسخ"
+   ],
+   "a": 0,
+   "w": "monitor = watch and check."
+  },
+  {
+   "q": "analyze = ؟",
+   "o": [
+    "تفحص بعناية",
+    "تطبع",
+    "تشغّل",
+    "تخزّن"
+   ],
+   "a": 0,
+   "w": "analyze = examine carefully."
+  },
+  {
+   "q": "end user = ؟",
+   "o": [
+    "المطوّر",
+    "المستخدم النهائي",
+    "المدير",
+    "الفني"
+   ],
+   "a": 1,
+   "w": "end user = اللي بيستخدم البرنامج في شغله."
+  },
+  {
+   "q": "operating system = ؟",
+   "o": [
+    "برنامج تشغيل وإدارة الجهاز",
+    "متصفح",
+    "ملف نصي",
+    "شبكة"
+   ],
+   "a": 0,
+   "w": "زي Windows وLinux."
+  },
+  {
+   "q": "troubleshoot = ؟",
+   "o": [
+    "تتبع المشكلة وتصلّحها",
+    "تحذف الملفات",
+    "تزوّد السرعة",
+    "تنسخ البيانات"
+   ],
+   "a": 0,
+   "w": "troubleshoot = تلقى سبب المشكلة وتحلها."
+  },
+  {
+   "q": "backup = ؟",
+   "o": [
+    "نسخة احتياطية",
+    "تحديث",
+    "تسريع",
+    "تسجيل دخول"
+   ],
+   "a": 0,
+   "w": "backup = نسخة تحفظها لو حصل عطل."
+  },
+  {
+   "q": "install software = ؟",
+   "o": [
+    "تنصّب البرنامج",
+    "تمسحه",
+    "تبيعه",
+    "تكسره"
+   ],
+   "a": 0,
+   "w": "install = تنصيب."
+  },
+  {
+   "q": "upgrade = ؟",
+   "o": [
+    "ترقية لنسخة أحدث",
+    "إلغاء تثبيت",
+    "نسخ",
+    "تصغير"
+   ],
+   "a": 0,
+   "w": "upgrade = نسخة أحدث."
+  },
+  {
+   "q": "network = ؟",
+   "o": [
+    "مجموعة أجهزة متصلة ببعض",
+    "برنامج مكتبي",
+    "ملف نصي",
+    "مستخدم"
+   ],
+   "a": 0,
+   "w": "network = أجهزة متصلة بتتبادل بيانات."
+  }
+ ]
 },
 ppcs: {
 "05": [
@@ -1263,4 +2027,5 @@ const MATH7_Q = {"math:07":[
  {q:"ضرب المصفوفات AB = BA؟",o:["دايمًا","مش بالضرورة، الترتيب بيفرق","أبدًا","لو المصفوفتين مربعتين"],a:1,w:"الضرب مش تبديلي."}
 ]};
 for(const k in MATH7_Q){const [sub,lec]=k.split(':');QUIZZES[sub]=QUIZZES[sub]||{};QUIZZES[sub][lec]=(QUIZZES[sub][lec]||[]).concat(MATH7_Q[k]);}
+
 

@@ -1329,22 +1329,8 @@ const LESSONS = {
  terms:[["scalar","قياسي"],["component","مركبة"],["dot product","ضرب قياسي"],["resultant","محصلة"]],
  check:{q:"مقدار المتجه (6, 8)؟",o:["10","14","48","2"],a:0,w:"√(36+64) = 10."}
 },
-"math:05":{
- reviewed:"2026-12-17",
- needs_input:true,
- source:{file:"files/mathematics/week-2.pdf",pages:"—"},
- summary_ar:"ورقة تمارين أسبوع 2 — محتاجة إدخال يدوي للأسئلة والحلول، الملف مش نصي.",
- summary_en:"Week 2 exercise sheet — questions and solutions need manual entry; the file is not text.",
- concepts:[],terms:[],check:null
-},
-"math:06":{
- reviewed:"2026-12-17",
- needs_input:true,
- source:{file:"files/mathematics/exercises.pdf",pages:"—"},
- summary_ar:"ورقة تمارين إضافية — محتاجة إدخال يدوي، الملف صور.",
- summary_en:"Extra exercises sheet — needs manual entry; the file is images.",
- concepts:[],terms:[],check:null
-},
+"math:05":{"reviewed":"2026-12-31","source":{"file":"files/mathematics/week-2.pdf","pages":"ورقة عمل — ٣ صفحات"},"summary_ar":"ورقة عمل أسبوع ٢: فك الأقواس (التوزيع)، ضرب قوسين، جمع الحدود المتشابهة، والتحليل. دي المهارات اللي بيتبني عليها باقي المنهج، وأغلب الغلط فيها إشارات.","summary_en":"Week 2 worksheet: expanding brackets, multiplying binomials, collecting like terms and factorising.","concepts":[{"en":"Expanding brackets","ar":"فك الأقواس","page":"Part A","body_en":"a(b + c) = ab + ac; a negative factor multiplies every term inside.","body_ar":"الضرب بيتوزع على كل حد جوه القوس. لو المعامل سالب، الإشارة بتتوزع على كل حد: −5(3m−2n+4) = −15m+10n−20.","example":"4(x+7) = 4x+28 · 6(2y−5) = 12y−30"},{"en":"Two brackets","ar":"ضرب قوسين","page":"Part A","body_en":"Multiply every term in the first bracket by every term in the second, then collect like terms.","body_ar":"كل حد في القوس الأول × كل حد في التاني، وبعدين اجمع المتشابه: (x+4)(x+3) = x²+3x+4x+12 = x²+7x+12.","example":"(2a−3)(a+5) = 2a²+10a−3a−15 = 2a²+7a−15"},{"en":"Like terms","ar":"الحدود المتشابهة","page":"Part B","body_en":"Only terms with the same variable and the same power can be combined.","body_ar":"بتجمع بس اللي ليه نفس المتغير ونفس الأس: 5a²b + 3ab² − 2a²b + 6ab² = 3a²b + 9ab². ‏a²b وab² مش متشابهين.","example":"9x−4x+7−12 = 5x−5"},{"en":"Factorising","ar":"التحليل","page":"Part B","body_en":"Take out the common factor, or use the difference of two squares, or split the middle term.","body_ar":"التحليل عكس الفك: تشيل العامل المشترك (6x²+9x = 3x(2x+3))، أو فرق مربعين (x²−9 = (x−3)(x+3))، أو تفكيك الحد الأوسط لضرب قوسين.","example":"x²+7x+12 = (x+4)(x+3)"}],"terms":[],"check":{"q":"بسّط: 7(p−3) − 2(2p+6)","o":["3p−33","3p+9","11p−9","3p−9"],"a":0,"w":"7p−21 −4p−12 = 3p−33. خد بالك من السالب على القوس التاني."},"note":"الشرح مبني على ورقة عمل أسبوع ٢ (فك الأقواس والتحليل)."},
+"math:06":{"reviewed":"2026-12-31","source":{"file":"files/mathematics/exercises.pdf","pages":"ورقة عمل — ٣ صفحات"},"summary_ar":"ورقة عمل المعادلات التربيعية: تحويل المعادلة للصيغة القياسية ax²+bx+c=0، تحديد a وb وc، والحل بالتحليل مع مبدأ الضرب الصفري، والتحقق بالتعويض.","summary_en":"Quadratic worksheet: standard form, identifying a/b/c, solving by factorisation with the zero-product principle, and checking by substitution.","concepts":[{"en":"Standard form","ar":"الصيغة القياسية","page":"Part A","body_en":"Move everything to one side so the equation reads ax² + bx + c = 0, then read a, b and c with their signs.","body_ar":"انقل كل حاجة على ناحية واحدة عشان تبقى ax²+bx+c=0، وبعدين اقرأ a وb وc بإشاراتهم. مثال: 3x²+7 = 5x → 3x²−5x+7 = 0، يعني a=3، b=−5، c=7.","example":"4x²−11x = 3 → 4x²−11x−3 = 0"},{"en":"Zero-product principle","ar":"مبدأ الضرب الصفري","page":"Part A","body_en":"If a product equals zero, at least one factor is zero — so set each factor to zero and solve.","body_ar":"لو حاصل ضرب = صفر، يبقى واحد من العوامل على الأقل صفر. فبنحلل ل قوسين ونساوي كل قوس بصفر. مثال: (2x−5)(x+3)=0 → x = 5/2 أو x = −3.","example":"6x²+9x = 0 → 3x(2x+3) = 0 → x = 0 أو x = −3/2"},{"en":"Difference of squares","ar":"فرق مربعين","page":"Part A","body_en":"x² − k² = (x−k)(x+k).","body_ar":"فرق مربعين بيتحلل على طول: x²−9 = (x−3)(x+3). ومنها 3x²−27=0 → x²=9 → x = ±3، و5x²−20=0 → x = ±2.","example":"x²−9x+20 = (x−4)(x−5) → x = 4 أو 5"},{"en":"Check by substitution","ar":"التحقق بالتعويض","page":"Part A","body_en":"Substitute each root back into the original equation to confirm it gives zero.","body_ar":"عوّض بالجذر في المعادلة الأصلية؛ لو طلع صفر يبقى الحل صح. الحل اللي مبيتحققش يبقى فيه غلطة إشارة أو تحليل ناقص.","example":"x=4 في x²−9x+20: 16−36+20 = 0 ✓"}],"terms":[],"check":{"q":"حل: x² − 9x + 20 = 0","o":["x = 4 أو x = 5","x = −4 أو x = −5","x = 2 أو x = 10","x = 1 أو x = 20"],"a":0,"w":"x²−9x+20 = (x−4)(x−5)، ومبدأ الضرب الصفري يدّي x=4 أو x=5."},"note":"الشرح مبني على ورقة عمل المعادلات التربيعية."},
 "english:01":{
  reviewed:"2026-12-17",
  note:"ملف المحاضرة سكانر (صور) — الشرح تحت مبسط من إعدادنا ومرتبط بالملف الأصلي.",
@@ -1514,5 +1500,6 @@ const LESSONS = {
 }
 
 };
+
 
 

@@ -267,3 +267,8 @@ section{padding:44px 0}
 .spk:hover{border-color:var(--accent)}
 .spk:active{transform:scale(.97)}
 .chip.mini{font-size:11.5px;padding:7px 11px}
+
+/* ===== آخر التحديثات ===== */
+.rec-list{margin:10px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:7px}
+.rec-list li{font-size:12.8px;line-height:1.75;color:var(--muted)}
+.rec-list li::marker{color:var(--accent)}

@@ -94,9 +94,15 @@ const SUBJECTS = [
       {n:"07", title:"محاضرة 7 عند الدكتور: المصفوفات (الجزء 3) — حل الأنظمة بالمقلوب", file:"files/mathematics/07-matrices-part-3.pdf", meta:"محاضرة · PDF"},
       {n:"08", title:"محاضرة 8 عند الدكتور: المصفوفات (الجزء 4) — حل الأنظمة", file:"files/mathematics/08-matrices-part-4.pdf", meta:"محاضرة · PDF"},
       {n:"09", title:"محاضرة 9 عند الدكتور: الأعداد الحقيقية والمركبة", file:"files/mathematics/09-lecture-9.pdf", meta:"محاضرة · PDF"},
-
+      {n:"10", title:"المصفوفات (١) — Lec 5 Matrices", file:"files/mathematics/lec-05-matrices.pdf", meta:"محاضرة · PDF"},
+      {n:"11", title:"المصفوفات (٢) — Lec 6 Matrices Part 2", file:"files/mathematics/lec-06-matrices-2.pdf", meta:"محاضرة · PDF"}
     ],
-    extra: []
+    extra: [
+      {title:"حل المصفوفات خطوة بخطوة (Solving Matrix)", file:"files/mathematics/solving-matrix.pdf", meta:"مراجعة · PDF"},
+      {title:"ملخص المصفوفات — د. خالد الشرقاوي", file:"files/mathematics/matrices-summary.pdf", meta:"ملخص · PDF"},
+      {title:"ورقة تمارين المصفوفات", file:"files/mathematics/matrices-task.pdf", meta:"تمارين · PDF"},
+      {title:"ملخص الرياضيات الكامل", file:"files/mathematics/math-summary.pdf", meta:"ملخص · PDF"}
+    ]
   },
   {
     id: "english", name: "الإنجليزي والصيني", en: "English & Chinese", code: "LANG",

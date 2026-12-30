@@ -72,7 +72,12 @@ const SUBJECTS = [
     ],
     extra: [
       {title:"IT وغير IT", file:"files/it-essentials/it-and-non-it.pdf", meta:"مرجع · PDF"},
-      {title:"بنك أسئلة اختيار من متعدد — شابتر 1 إلى 4", file:"files/it-essentials/mcq-exam-bank-ch1-4.pdf", meta:"تدريب · PDF"}
+      {title:"بنك أسئلة اختيار من متعدد — شابتر 1 إلى 4", file:"files/it-essentials/mcq-exam-bank-ch1-4.pdf", meta:"تدريب · PDF"},
+      {title:"محاضرة ٣ — IT Essentials (من الدرايف)", file:"files/it-essentials/lecture-03.pdf", meta:"محاضرة · PDF"},
+      {title:"محاضرة ٤ — IT Essentials (من الدرايف)", file:"files/it-essentials/lecture-04.pdf", meta:"محاضرة · PDF"},
+      {title:"محاضرة ٧ — IT Essentials (من الدرايف)", file:"files/it-essentials/lecture-07.pdf", meta:"محاضرة · PDF"},
+      {title:"Assignment 2", file:"files/it-essentials/assignment-2.pdf", meta:"تسليم · PDF"},
+      {title:"ملخص التقفيل — ام سماح (موديل أنصر)", file:"files/it-essentials/summary-ansar.pdf", meta:"ملخص · PDF"}
     ]
   },
   {

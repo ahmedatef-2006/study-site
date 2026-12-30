@@ -135,7 +135,7 @@ const SUBJECTS = [
       {title:"Task 7", file:"files/english-chinese/task-7.png", meta:"تسليم · PNG"},
       {title:"Task 8", file:"files/english-chinese/task-8.png", meta:"تسليم · PNG"},
       {title:"نطق الكلمات — نسخة DOCX", file:"files/english-chinese/word-stress.docx", meta:"سكشن · DOCX"},
-      {title:"File 3 — الوحدة ٣ (على الدرايف)", file:"https://drive.google.com/file/d/1sxCOZbpvwKLHfEpMc14HFQFxp6pLljCF/view", meta:"كتاب المادة · Drive"}
+      {title:"File 3 — الوحدة ٣ (Fasten your seat belts)", file:"files/english-chinese/file-3.pdf", meta:"كتاب المادة · PDF"}
     ]
   },
   {

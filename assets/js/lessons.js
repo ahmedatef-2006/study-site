@@ -1292,16 +1292,7 @@ const LESSONS = {
  terms:[["term","حد"],["coefficient","معامل"],["like terms","حدود متشابهة"],["distributive property","خاصية التوزيع"]],
  check:{q:"المعامل في الحد −3x؟",o:["3","−3","x","1"],a:1,w:"المعامل بيشمل الإشارة."}
 },
-"math:02":{
- reviewed:"2026-12-17",
- needs_input:true,
- source:{file:"files/mathematics/02-lecture-2.pdf",pages:"—"},
- summary_ar:"ملف المحاضرة التانية سكانر (صور) والنص مش قابل للاستخراج، فالشرح هنا محتاج إدخال يدوي.",
- summary_en:"The lecture 2 file is scanned images; text is not extractable, so the explanation needs manual entry.",
- concepts:[],
- terms:[],
- check:null
-},
+"math:02":{"reviewed":"2026-12-31","source":{"file":"files/mathematics/02-lecture-2.pdf","pages":"سلايدات المحاضرة"},"summary_ar":"المحاضرة عن تغيير أبعاد الشكل: لما بعد أو أكتر من أبعاد المستطيل أو المربع تتغير، بنعيد بناء التعبير من الأبعاد الجديدة وبسّطه — مش بنضرب التعبير القديم في معامل. وفي الآخر أهم أخطاء الجبر اللي بتضيّع الدرجات.","summary_en":"Changing dimensions of a shape: rebuild the perimeter/area expression from the new dimensions instead of scaling the old expression, plus the most common algebra mistakes.","concepts":[{"en":"Rebuild the expression","ar":"إعادة بناء التعبير","page":"—","body_en":"When one or more sides change, replace the old dimensions with the new ones and recompute — do not multiply the old expression by the change factor.","body_ar":"لو بعد أو أكتر اتغيروا، متضربش التعبير القديم في معامل التغيير. عوّض بالأبعاد الجديدة من الأول وبسّط. السبب: التغيير في بعد واحد مش بيأثر على كل الحدود بنفس الشكل.","example":"مستطيل طوله x+3 وعرضه x → المحيط 4x+6. لو العرض بقى 2x: المحيط = 2((x+3)+2x) = 6x+6، مش 2×(4x+6)."},{"en":"The four steps","ar":"خطوات إعادة البناء","page":"—","body_en":"1) identify which dimensions changed 2) replace the old values 3) recalculate perimeter/area 4) simplify.","body_ar":"١) حدد الأبعاد اللي اتغيرت. ٢) بدّل القيم القديمة بالجديدة. ٣) احسب المحيط أو المساحة من جديد. ٤) بسّط الناتج.","example":"الطول x+3 والعرض 3x → المحيط = 2((x+3)+3x) = 8x+6."},{"en":"Perimeter vs area","ar":"المحيط والمساحة","page":"—","body_en":"Perimeter is a sum of sides (linear), area is a product of two sides (quadratic).","body_ar":"المحيط مجموع الأضلاع (درجة أولى)، والمساحة حاصل ضرب بعدين (درجة تانية). لو ضاعفت بعد واحد، المحيط مش بيتضاعف بالضرورة، والمساحة بتتضاعف.","example":"مستطيل x+3 و x: المساحة = x(x+3) = x²+3x. لو العرض بقى 2x: المساحة = 2x(x+3) = 2x²+6x."},{"en":"Common algebra mistakes","ar":"أخطاء الجبر الشائعة","page":"—","body_en":"Sign errors, incomplete factoring, combining unlike terms, and missing products during multiplication.","body_ar":"أغلب الغلط في الجبر بيجي من: إشارات سالبة غلط، تحليل ناقص، جمع حدود مش متشابهة (زي 2x + 3 = 5x وده غلط)، ونسيان حد في الضرب. الحل: خطوة بخطوة ومراجعة.","example":"2x + 3 ≠ 5x · (x+2)(x+3) = x²+5x+6 مش x²+6."}],"terms":[],"check":{"q":"مستطيل طوله x+3 وعرضه x. لو العرض بقى 3x، المحيط الجديد كام؟","o":["8x+6","12x+6","4x+6","6x+6"],"a":0,"w":"المحيط = 2((x+3)+3x) = 2(4x+3) = 8x+6. مش 3×(4x+6)."},"note":"الشرح مبني على سلايدات المحاضرة التانية (تغيير الأبعاد + أخطاء الجبر)."},
 "math:03":{
  reviewed:"2026-12-17",
  source:{file:"files/mathematics/03-quadratic-equations.pdf",pages:"1–15"},
@@ -1523,4 +1514,5 @@ const LESSONS = {
 }
 
 };
+
 

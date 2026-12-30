@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المتابعة — منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
+<link rel="stylesheet" href="../assets/css/app.css?v=8">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi .n{font-size:28px;font-weight:800;letter-spacing:-1px}
+.kpi .l{color:var(--muted);font-size:12.5px;margin-top:2px}
+.rows{display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.row .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.row .nm{font-weight:800;font-size:15px}
+.row .cd{color:var(--muted);font-size:12.5px}
+.row .meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-top:8px}
+.row .meta b{color:var(--fg);font-weight:700}
+.tag{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+.tag.warn{color:#FFB020;border-color:#FFB020}
+.tag.bad{color:#FF6B6B;border-color:#FF6B6B}
+.bar{height:7px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8FB0FF,#5FE3BC)}
+.detail{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.detail.open{display:block}
+.dline{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;color:var(--muted)}
+.dline b{color:var(--fg)}
+.danger{margin-top:26px;border:1px solid #FF6B6B55;background:color-mix(in srgb,#FF6B6B 8%,transparent);border-radius:16px;padding:16px}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="plan.html">خطة النهاردة</a><a href="exams.html">المواعيد</a></nav>
+  <button class="icon-btn" id="themeBtn">◐</button>
+</div></header>
+<main class="wrap">
+  <div id="gate" style="display:none" class="panel">
+    <h3>الصفحة دي للمشرف بس</h3>
+    <p class="hint">ادخل بحسابك من صفحة الدخول وبعدين ارجع هنا.</p>
+    <a class="btn btn-primary" href="login.html">صفحة الدخول</a>
+  </div>
+
+  <div id="app" style="display:none">
+    <section class="hero" style="padding-bottom:4px">
+      <span class="eyebrow">● متابعة التيم</span>
+      <h1>مين <span class="grad">واصل لفين</span></h1>
+      <p class="lead">كل اللي سجلوا، آخر نشاطهم، وعدد المحاضرات ومتوسط درجات الكويزات. الضغط على أي حد بيوريك تفاصيله.</p>
+    </section>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="sec-head"><div><h2>الطلبة</h2><p id="sub"></p></div>
+      <button class="chip" id="reload">تحديث</button></div>
+    <div class="rows" id="rows"></div>
+
+    <div class="danger">
+      <b style="font-size:14px">امسح كل بيانات الطلبة</b>
+      <p class="hint" style="margin:6px 0 12px">بيمسح كل حسابات الطلبة وتقدمهم من قاعدة البيانات (حسابك كأدمن بيفضل). مفيش رجوع بعد المسح.</p>
+      <button class="btn btn-ghost" id="wipe" style="border-color:#FF6B6B;color:#FF6B6B">امسح الكل</button>
+    </div>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>لوحة المتابعة</span></div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../assets/js/data.js?v=9"></script>
+<script src="../assets/js/fb.js"></script>
+<script>
+(function(){
+  var SUBJ = {};
+  try { (SUBJECTS||[]).forEach(function(s){ SUBJ[s.id] = s.name; }); } catch(e){}
+
+  function fmtAgo(ts){
+    if(!ts) return 'لسه';
+    var d = ts.toDate ? ts.toDate() : new Date(ts);
+    var m = Math.round((Date.now() - d.getTime())/60000);
+    if(m < 1) return 'دلوقتي';
+    if(m < 60) return 'من ' + m + ' دقيقة';
+    var h = Math.round(m/60);
+    if(h < 24) return 'من ' + h + ' ساعة';
+    return 'من ' + Math.round(h/24) + ' يوم';
+  }
+  function avgQuiz(u){
+    var q = u.quizzesDone || {}, n = 0, sum = 0;
+    Object.keys(q).forEach(function(k){ var v = q[k]||{}; if(v.total){ sum += (v.score||0)/v.total; n++; } });
+    return n ? Math.round(sum/n*100) : null;
+  }
+  function subjectStats(u){
+    var out = {};
+    (u.lessonsOpened||[]).forEach(function(k){ var s = String(k).split(':')[0]; out[s] = out[s] || {lessons:0, scoreSum:0, scoreN:0}; out[s].lessons++; });
+    var q = u.quizzesDone || {};
+    Object.keys(q).forEach(function(k){
+      var s = String(k).split(':')[0], v = q[k]||{};
+      out[s] = out[s] || {lessons:0, scoreSum:0, scoreN:0};
+      if(v.total){ out[s].scoreSum += (v.score||0)/v.total; out[s].scoreN++; }
+    });
+    return out;
+  }
+
+  function render(users){
+    var now = Date.now();
+    var active24 = users.filter(function(u){ var d = u.lastActive && u.lastActive.toDate ? u.lastActive.toDate() : null; return d && (now - d.getTime()) < 86400000; });
+    var allScores = users.map(avgQuiz).filter(function(x){ return x !== null; });
+    var avgAll = allScores.length ? Math.round(allScores.reduce(function(a,b){return a+b;},0)/allScores.length) : 0;
+
+    document.getElementById('kpis').innerHTML =
+      '<div class="kpi"><div class="n">' + users.length + '</div><div class="l">مسجلين</div></div>' +
+      '<div class="kpi"><div class="n">' + active24.length + '</div><div class="l">نشطين آخر ٢٤ ساعة</div></div>' +
+      '<div class="kpi"><div class="n">' + avgAll + '%</div><div class="l">متوسط درجات الكويزات</div></div>';
+
+    document.getElementById('sub').textContent = users.length ? users.length + ' حساب' : 'لسه محدش سجل';
+
+    document.getElementById('rows').innerHTML = users.sort(function(a,b){
+      var da = a.lastActive && a.lastActive.toDate ? a.lastActive.toDate().getTime() : 0;
+      var db = b.lastActive && b.lastActive.toDate ? b.lastActive.toDate().getTime() : 0;
+      return db - da;
+    }).map(function(u, i){
+      var lessons = (u.lessonsOpened||[]).length;
+      var aq = avgQuiz(u);
+      var stats = subjectStats(u);
+      var worst = null;
+      Object.keys(stats).forEach(function(s){
+        var st = stats[s];
+        if(st.scoreN){ var p = st.scoreSum/st.scoreN; if(!worst || p < worst.p) worst = {s:s, p:p}; }
+      });
+      var last = u.lastActive && u.lastActive.toDate ? u.lastActive.toDate().getTime() : 0;
+      var fresh = last && (now - last) < 86400000;
+      var tagCls = !last ? 'warn' : fresh ? 'ok' : 'bad';
+      var tagTxt = !last ? 'لسه مابدأش' : fresh ? 'نشط' : 'غايب';
+      var pct = Math.min(100, Math.round(lessons/60*100));
+      var detail = Object.keys(stats).map(function(s){
+        var st = stats[s];
+        var avg = st.scoreN ? Math.round(st.scoreSum/st.scoreN*100) + '%' : '—';
+        return '<div class="dline"><span>' + (SUBJ[s]||s) + '</span><span><b>' + st.lessons + '</b> محاضرة · كويزات <b>' + avg + '</b></span></div>';
+      }).join('') || '<div class="dline">لسه مفتحش حاجة</div>';
+
+      return '<div class="row" data-i="' + i + '">' +
+        '<div class="top"><div><div class="nm">' + (u.name || 'بدون اسم') + '</div>' +
+        '<div class="cd">كود ' + (u.code || '—') + ' · آخر نشاط ' + fmtAgo(u.lastActive) + '</div></div>' +
+        '<span class="tag ' + tagCls + '">' + tagTxt + '</span></div>' +
+        '<div class="meta"><span><b>' + lessons + '</b> محاضرة</span>' +
+        '<span>كويزات: <b>' + (aq === null ? '—' : aq + '%') + '</b></span>' +
+        '<span>أضعف مادة: <b>' + (worst ? (SUBJ[worst.s]||worst.s) + ' (' + Math.round(worst.p*100) + '%)' : '—') + '</b></span></div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="detail">' + detail + '</div></div>';
+    }).join('');
+
+    document.querySelectorAll('.row').forEach(function(r){
+      r.onclick = function(){ r.querySelector('.detail').classList.toggle('open'); };
+    });
+  }
+
+  function load(){
+    document.getElementById('rows').innerHTML = '<div class="note">بنحمّل…</div>';
+    NTU.allUsers().then(render).catch(function(e){
+      document.getElementById('rows').innerHTML = '<div class="note">مش قادر أجيب البيانات: ' + (e.message||'') + '</div>';
+    });
+  }
+
+  document.getElementById('reload').onclick = load;
+  document.getElementById('wipe').onclick = function(){
+    if(!confirm('متأكد إنك عايز تمسح كل بيانات الطلبة؟ مفيش رجوع.')) return;
+    NTU.deleteStudents().then(function(n){ alert('اتمسح ' + n + ' حساب.'); load(); })
+      .catch(function(e){ alert('حصلت مشكلة: ' + e.message); });
+  };
+
+  NTU.auth.onAuthStateChanged(function(u){
+    if(u && NTU.isAdminUser(u)){
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('app').style.display = '';
+      load();
+    } else {
+      document.getElementById('gate').style.display = '';
+      document.getElementById('app').style.display = 'none';
+    }
+  });
+})();
+</script>
+</body></html>

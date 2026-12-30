@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<title>دخول — منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
+<link rel="stylesheet" href="../assets/css/app.css?v=8">
+<style>
+:root{--glow:#6E8BFF}
+body.auth-body{min-height:100dvh;margin:0;display:flex;align-items:center;justify-content:center;padding:20px 16px;
+ background:
+  radial-gradient(900px 500px at 85% -10%, rgba(110,139,255,.22), transparent 60%),
+  radial-gradient(700px 420px at 10% 110%, rgba(95,227,188,.16), transparent 60%),
+  linear-gradient(180deg,#080C18 0%,#0B1020 55%,#080C18 100%);
+ color:#E8ECF8;font-family:inherit}
+.auth-card{width:100%;max-width:400px;background:rgba(18,24,42,.82);border:1px solid rgba(255,255,255,.08);
+ border-radius:26px;padding:26px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+ backdrop-filter:blur(14px);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.auth-brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
+.auth-brand .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;
+ background:linear-gradient(140deg,#7C9BFF,#5FE3BC);color:#0B1020}
+.auth-title{text-align:center;font-size:22px;font-weight:800;margin:10px 0 4px;letter-spacing:-.3px}
+.auth-sub{text-align:center;color:#9AA6C4;font-size:13px;margin:0 0 18px;line-height:1.6}
+.auth-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.05);
+ border-radius:14px;padding:4px;margin-bottom:18px}
+.auth-tabs .pill{position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:11px;
+ background:linear-gradient(140deg,rgba(110,139,255,.9),rgba(95,227,188,.75));transition:transform .28s cubic-bezier(.2,.8,.2,1);
+ transform:translateX(0)}
+html[dir=rtl] .auth-tabs .pill{right:4px}
+html[dir=rtl] .auth-tabs[data-mode=new] .pill{transform:translateX(calc(-100% - 0px))}
+.auth-tabs button{position:relative;z-index:1;background:none;border:0;color:#9AA6C4;font-family:inherit;font-weight:800;
+ font-size:14px;padding:11px 6px;border-radius:11px;cursor:pointer;transition:color .25s}
+.auth-tabs button.on{color:#0B1020}
+.field{margin-bottom:14px;animation:fade .35s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#9AA6C4;margin-bottom:7px}
+.field input{width:100%;box-sizing:border-box;padding:14px 15px;border-radius:14px;font-family:inherit;font-size:15px;
+ color:#E8ECF8;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.09);outline:none;
+ transition:border-color .22s, box-shadow .22s, background .22s}
+.field input::placeholder{color:#5D6883}
+.field input:focus{border-color:var(--glow);box-shadow:0 0 0 4px rgba(110,139,255,.18);background:rgba(255,255,255,.07)}
+.btn-auth{width:100%;margin-top:6px;padding:15px;border-radius:14px;border:0;font-family:inherit;font-weight:800;font-size:15.5px;
+ color:#0B1020;cursor:pointer;background:linear-gradient(140deg,#8FA9FF,#5FE3BC);box-shadow:0 12px 30px rgba(110,139,255,.28);
+ display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s, box-shadow .2s, filter .2s}
+.btn-auth:active{transform:scale(.985)}
+.btn-auth[disabled]{filter:saturate(.5) brightness(.85);cursor:progress}
+.spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(11,16,32,.25);border-top-color:#0B1020;
+ animation:spin .7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-auth.loading .spinner{display:block}
+.auth-err{margin-top:12px;min-height:20px;font-size:13px;font-weight:700;color:#FF7B7B;text-align:center;transition:opacity .2s}
+.auth-note{margin-top:16px;font-size:11.5px;line-height:1.75;color:#7C87A3;text-align:center;
+ border-top:1px solid rgba(255,255,255,.07);padding-top:13px}
+.auth-ok{color:#5FE3BC}
+.auth-who{display:none;text-align:center}
+.auth-who .nm{font-size:19px;font-weight:800;margin:6px 0 2px}
+.auth-who .cd{color:#9AA6C4;font-size:13px}
+.auth-who .acts{display:grid;gap:9px;margin-top:18px}
+.auth-who a{display:block;text-decoration:none;padding:13px;border-radius:13px;font-weight:800;font-size:14px}
+.auth-who a.primary{background:linear-gradient(140deg,#8FA9FF,#5FE3BC);color:#0B1020}
+.auth-who a.ghost{border:1px solid rgba(255,255,255,.12);color:#C9D2E8}
+@media (max-width:380px){.auth-card{padding:22px 16px 18px;border-radius:22px}.auth-title{font-size:20px}}
+</style>
+</head>
+<body class="auth-body">
+<main class="auth-card">
+  <div class="auth-brand"><span class="mark">د</span></div>
+  <div id="formWrap">
+    <h1 class="auth-title">منصة الدفعة</h1>
+    <p class="auth-sub">ادخل بكودك الجامعي عشان تتابع تقدمك وتشوف فين واقف.</p>
+
+    <div class="auth-tabs" id="tabs" data-mode="in">
+      <span class="pill"></span>
+      <button data-mode="in" class="on">دخول</button>
+      <button data-mode="new">حساب جديد</button>
+    </div>
+
+    <form id="f" autocomplete="on">
+      <div class="field">
+        <label for="code">الكود الجامعي (٨ أرقام)</label>
+        <input id="code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="20260940" autocomplete="username">
+      </div>
+      <div class="field" id="nameField" style="display:none">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" placeholder="اسمك زي ما بتحب يظهر" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="pass">الباسورد</label>
+        <input id="pass" name="pass" type="password" placeholder="٦ حروف على الأقل" autocomplete="current-password">
+      </div>
+      <button class="btn-auth" id="go" type="submit"><span class="spinner"></span><span id="goText">دخول</span></button>
+      <div class="auth-err" id="err"></div>
+    </form>
+
+    <p class="auth-note">البيانات دي (الاسم والكود والتقدم) بتستخدم لمتابعة التيم بس، وبتتمسح بعد الامتحانات.</p>
+  </div>
+
+  <div class="auth-who" id="who">
+    <div class="auth-brand" style="margin-bottom:4px"><span class="mark">✓</span></div>
+    <div class="nm" id="whoName">—</div>
+    <div class="cd" id="whoCode">—</div>
+    <div class="acts">
+      <a class="primary" href="../index.html">كمّل مذاكرة</a>
+      <a class="ghost" href="team.html" id="dashLink" style="display:none">لوحة المتابعة</a>
+      <a class="ghost" href="#" id="out">خروج</a>
+    </div>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../assets/js/fb.js"></script>
+<script>
+(function(){
+  var mode = 'in';
+  var tabs = document.getElementById('tabs');
+  var nameField = document.getElementById('nameField');
+  var goText = document.getElementById('goText');
+  var go = document.getElementById('go');
+  var err = document.getElementById('err');
+  var form = document.getElementById('f');
+
+  function setMode(m){
+    mode = m;
+    tabs.dataset.mode = m;
+    tabs.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.mode === m); });
+    nameField.style.display = m === 'new' ? '' : 'none';
+    goText.textContent = m === 'new' ? 'اعمل الحساب' : 'دخول';
+    err.textContent = '';
+  }
+  tabs.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ setMode(b.dataset.mode); }; });
+
+  function showErr(msg){ err.textContent = msg; }
+  function busy(on){ go.classList.toggle('loading', on); go.disabled = on; }
+
+  function showUser(u){
+    document.getElementById('formWrap').style.display = 'none';
+    var who = document.getElementById('who');
+    who.style.display = 'block';
+    var code = NTU.codeOf(u);
+    document.getElementById('whoCode').textContent = 'كود ' + code;
+    document.getElementById('dashLink').style.display = NTU.isAdminUser(u) ? 'block' : 'none';
+    NTU.db.collection('users').doc(u.uid).get().then(function(d){
+      var data = d.exists ? d.data() : {};
+      document.getElementById('whoName').textContent = data.name || 'أهلاً';
+    }).catch(function(){
+      document.getElementById('whoName').textContent = 'أهلاً';
+    });
+  }
+
+  document.getElementById('out').onclick = function(e){
+    e.preventDefault();
+    NTU.signOut().then(function(){ location.reload(); });
+  };
+
+  form.onsubmit = function(e){
+    e.preventDefault();
+    var code = (document.getElementById('code').value || '').trim();
+    var pass = (document.getElementById('pass').value || '');
+    var name = (document.getElementById('name').value || '').trim();
+    err.textContent = '';
+
+    if(!/^[0-9]{8}$/.test(code)) return showErr('الكود لازم ٨ أرقام.');
+    if(pass.length < 6) return showErr('الباسورد لازم ٦ حروف على الأقل.');
+    if(mode === 'new' && name.length < 3) return showErr('اكتب اسمك (٣ حروف على الأقل).');
+
+    busy(true);
+    var p = mode === 'new' ? NTU.signUp(code, name, pass) : NTU.signIn(code, pass);
+    p.then(function(u){
+      busy(false);
+      showUser(u);
+    }).catch(function(e){
+      busy(false);
+      var c = (e && e.code) || '';
+      if(c.indexOf('email-already-in-use') >= 0) showErr('الكود ده عامل حساب قبل كده — دوس «دخول».');
+      else if(c.indexOf('wrong-password') >= 0 || c.indexOf('invalid-credential') >= 0) showErr('الكود أو الباسورد غلط.');
+      else if(c.indexOf('user-not-found') >= 0) showErr('مفيش حساب بالكود ده — اعمل حساب جديد.');
+      else if(c.indexOf('weak-password') >= 0) showErr('الباسورد ضعيف، خليه ٦ حروف على الأقل.');
+      else if(c.indexOf('too-many-requests') >= 0) showErr('محاولات كتير — استنى شوية وجرب تاني.');
+      else if(c.indexOf('network') >= 0) showErr('النت فصل. جرب تاني.');
+      else showErr('حصلت مشكلة: ' + (e && e.message ? e.message : 'جرب تاني'));
+    });
+  };
+
+  NTU.auth.onAuthStateChanged(function(u){ if(u) showUser(u); });
+  setMode('in');
+})();
+</script>
+</body></html>

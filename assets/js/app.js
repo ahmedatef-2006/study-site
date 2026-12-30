@@ -214,11 +214,17 @@ function renderSearch(){
   const inp=$('#searchInput'); if(!inp) return;
   const box=$('#searchResults');
   const items=[];
-  SUBJECTS.forEach(s=>s.lectures.forEach(l=>{
-    const L=(typeof LESSONS!=='undefined')?LESSONS[s.id+':'+l.n]:null;
-    const terms=(L&&L.terms?L.terms.map(t=>t[0]+' '+t[1]).join(' '):'');
-    items.push({t:l.title,s:s.name,href:`pages/lesson.html?s=${s.id}&l=${l.n}`,hay:(l.title+' '+s.name+' '+s.en+' '+(s.keywords||'')+' '+l.n+' '+terms).toLowerCase()});
-  }));
+  SUBJECTS.forEach(s=>{
+    const L0=(typeof LESSONS!=='undefined')?LESSONS:null;
+    s.lectures.forEach(l=>{
+      const L=L0?L0[s.id+':'+l.n]:null;
+      const terms=(L&&L.terms?L.terms.map(t=>Array.isArray(t)?t[0]+' '+t[1]:((t.w||'')+' '+(t.ar||''))).join(' '):'');
+      items.push({t:l.title,s:s.name,href:`pages/lesson.html?s=${s.id}&l=${l.n}`,hay:(l.title+' '+s.name+' '+s.en+' '+(s.keywords||'')+' '+l.n+' '+terms).toLowerCase()});
+    });
+    (s.extra||[]).forEach(e=>{
+      items.push({t:e.title,s:s.name+' · ملف',href:'pages/'+s.id+'.html',hay:(e.title+' '+s.name+' '+(s.keywords||'')).toLowerCase()});
+    });
+  });
   inp.oninput=()=>{
     const v=inp.value.trim().toLowerCase();
     if(!v){box.innerHTML='';return}

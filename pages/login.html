@@ -37,6 +37,14 @@ html[dir=rtl] .auth-tabs[data-mode=new] .pill{transform:translateX(calc(-100% - 
 .field{margin-bottom:14px;animation:fade .35s both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .field label{display:block;font-size:12.5px;font-weight:700;color:#9AA6C4;margin-bottom:7px}
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-inline-end:52px}
+.eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;
+ background:transparent;color:#9AA6C4;cursor:pointer;display:grid;place-items:center;border-radius:11px;
+ transition:color .2s, background .2s;-webkit-tap-highlight-color:transparent}
+.eye:active{background:rgba(255,255,255,.08)}
+.eye svg{width:21px;height:21px;pointer-events:none}
+.eye.on{color:#5FE3BC}
 .field input{width:100%;box-sizing:border-box;padding:14px 15px;border-radius:14px;font-family:inherit;font-size:15px;
  color:#E8ECF8;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.09);outline:none;
  transition:border-color .22s, box-shadow .22s, background .22s}
@@ -89,7 +97,12 @@ html[dir=rtl] .auth-tabs[data-mode=new] .pill{transform:translateX(calc(-100% - 
       </div>
       <div class="field">
         <label for="pass">الباسورد</label>
-        <input id="pass" name="pass" type="password" placeholder="٦ حروف على الأقل" autocomplete="current-password">
+        <span class="pw-wrap">
+          <input id="pass" name="pass" type="password" placeholder="٦ حروف على الأقل" autocomplete="current-password">
+          <button type="button" class="eye" id="eye" aria-label="إظهار الباسورد" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </span>
       </div>
       <button class="btn-auth" id="go" type="submit"><span class="spinner"></span><span id="goText">دخول</span></button>
       <div class="auth-err" id="err"></div>
@@ -133,6 +146,20 @@ html[dir=rtl] .auth-tabs[data-mode=new] .pill{transform:translateX(calc(-100% - 
     err.textContent = '';
   }
   tabs.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ setMode(b.dataset.mode); }; });
+
+  var passEl = document.getElementById('pass');
+  var eye = document.getElementById('eye');
+  var EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.9 9.9 0 0 1 12 6c6.4 0 10 6 10 6a17.6 17.6 0 0 1-3.3 4"/><path d="M6.6 7.6C3.8 9.4 2 12 2 12s3.6 6 10 6a10.4 10.4 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  eye.onclick = function(){
+    var show = passEl.type === 'password';
+    passEl.type = show ? 'text' : 'password';
+    eye.classList.toggle('on', show);
+    eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+    eye.setAttribute('aria-label', show ? 'إخفاء الباسورد' : 'إظهار الباسورد');
+    eye.innerHTML = show ? EYE_OFF : EYE_OPEN;
+    passEl.focus();
+  };
 
   function showErr(msg){ err.textContent = msg; }
   function busy(on){ go.classList.toggle('loading', on); go.disabled = on; }

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان تجريبي — منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
+<link rel="stylesheet" href="../assets/css/app.css?v=8">
+<style>
+.exam-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0 16px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px;
+ border:1px solid var(--line);background:var(--card);color:var(--ok)}
+.timer.warn{color:#FFB020;border-color:#FFB020}
+.timer.danger{color:#FF6B6B;border-color:#FF6B6B}
+.exam-sum{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;text-align:center}
+.exam-sum .big{font-size:64px;font-weight:800;letter-spacing:-2px;background:linear-gradient(120deg,#8FB0FF,#5FE3BC);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.lec-wrong{text-align:right;margin:14px auto 0;max-width:520px}
+.lec-wrong a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);
+ border-radius:12px;margin-bottom:8px;text-decoration:none;color:inherit;background:color-mix(in srgb,#FF6B6B 10%,transparent)}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="plan.html">خطة النهاردة</a><a href="review.html">اللي غلطت فيه</a></nav>
+  <button class="icon-btn" id="themeBtn">◐</button>
+</div></header>
+<main class="wrap">
+  <div class="quiz-shell">
+    <div style="padding-top:26px" id="head"></div>
+    <div id="quiz"><div class="note">بنحمّل الأسئلة…</div></div>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>الأسئلة من بنك أسئلة المحاضرات.</span></div></footer>
+<script src="../assets/js/data.js?v=9"></script>
+<script src="../assets/js/quizzes.js?v=10"></script>
+<script src="../assets/js/app.js?v=8"></script>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var sid = p.get('s') || 'math';
+  var want = parseInt(p.get('n') || '30', 10);
+  var subj = (window.SUBJECTS || []).find(function(x){ return x.id === sid; }) || {name: sid, lectures: [], accent: '#8FB0FF'};
+  var bank = (window.QUIZZES || {})[sid] || {};
+
+  var all = [];
+  Object.keys(bank).forEach(function(l){
+    (bank[l] || []).forEach(function(q){
+      if (q && q.q && Array.isArray(q.o) && typeof q.a === 'number') all.push({q:q.q, o:q.o, a:q.a, w:q.w, L:l});
+    });
+  });
+  all.sort(function(){ return Math.random() - 0.5; });
+  var Q = all.slice(0, Math.min(want, all.length));
+
+  document.title = 'امتحان تجريبي — ' + subj.name + ' — منصة الدفعة';
+  document.getElementById('head').innerHTML =
+    '<div class="code" style="color:' + (subj.accent||'#8FB0FF') + ';font-weight:800;font-size:12.5px">' + subj.name + ' · امتحان تجريبي</div>' +
+    '<h1 style="margin:6px 0 4px;font-size:clamp(22px,3.4vw,30px)">امتحان تجريبي — ' + Q.length + ' سؤال</h1>' +
+    '<p style="color:var(--muted);margin:0;font-size:14px">أسئلة عشوائية من كل محاضرات المادة، والمؤقّت ٤٥ دقيقة. كل سؤال بيقولك ترجع لمحاضرة كام.</p>' +
+    '<div class="exam-bar"><div class="timer" id="timer">الوقت: 45:00</div><div style="color:var(--muted);font-size:13px" id="prog"></div></div>';
+
+  var box = document.getElementById('quiz');
+  var timerEl = document.getElementById('timer'), progEl = document.getElementById('prog');
+  var i = 0, score = 0, answered = false, wrongLectures = {}, done = false;
+  var TOTAL = 45 * 60, started = Date.now(), left = TOTAL;
+
+  if (!Q.length) {
+    box.innerHTML = '<div class="panel"><h3>مفيش أسئلة للمادة دي لسه</h3><p class="hint">اختار مادة تانية من صفحة المواد.</p><a class="btn btn-primary" href="../index.html">المواد</a></div>';
+    return;
+  }
+
+  function lecTitle(n){
+    var l = (subj.lectures||[]).find(function(x){ return x.n === n; });
+    return l ? l.title : '';
+  }
+  function fmt(t){ t = Math.max(0,t); var m = Math.floor(t/60), s = t%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+  function tick(){
+    left = TOTAL - Math.round((Date.now()-started)/1000);
+    timerEl.textContent = 'الوقت: ' + fmt(left);
+    timerEl.className = 'timer' + (left<=300?' danger':left<=900?' warn':'');
+    if (left<=0 && !done) finish(true);
+  }
+  var clock = setInterval(tick, 1000); tick();
+
+  function draw(){
+    if (i >= Q.length) return finish(false);
+    answered = false;
+    var q = Q[i];
+    progEl.textContent = 'سؤال ' + (i+1) + ' من ' + Q.length;
+    box.innerHTML = '<div class="q-progress"><i style="width:' + ((i/Q.length)*100) + '%"></i></div>' +
+      '<div class="q-card"><div class="q-meta">سؤال ' + (i+1) + ' من ' + Q.length + ' · المحاضرة ' + q.L + (lecTitle(q.L)?' — '+lecTitle(q.L):'') + '</div>' +
+      '<h2>' + q.q + '</h2><div class="opts">' +
+      q.o.map(function(o,k){ return '<button class="opt" data-k="'+k+'"><span class="k">'+('أبجد'[k])+'</span><span>'+o+'</span></button>'; }).join('') +
+      '</div><div class="explain" id="ex"></div><div class="q-foot">' +
+      '<span style="color:var(--muted);font-size:13px">النتيجة: ' + score + '</span>' +
+      '<button class="btn btn-primary hidden" id="next">' + (i===Q.length-1?'شوف النتيجة':'التالي') + '</button></div></div>';
+    box.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ pick(+b.dataset.k); }; });
+    document.getElementById('next').onclick = function(){ i++; draw(); };
+  }
+
+  function pick(k){
+    if (answered || done) return; answered = true;
+    var q = Q[i], opts = box.querySelectorAll('.opt');
+    opts[q.a].classList.add('correct');
+    var ex = document.getElementById('ex'); ex.style.display = 'block';
+    var link = '<a href="lesson.html?s=' + sid + '&l=' + q.L + '" style="color:var(--brand);font-weight:700">راجع المحاضرة ' + q.L + (lecTitle(q.L)?' — '+lecTitle(q.L):'') + '</a>';
+    if (k === q.a) { score++; ex.innerHTML = '<b>صح ✓</b><br>' + (q.w||''); }
+    else {
+      opts[k].classList.add('wrong');
+      wrongLectures[q.L] = (wrongLectures[q.L]||0) + 1;
+      ex.innerHTML = '<b>الإجابة الصح: ' + q.o[q.a] + '</b><br>' + (q.w||'') + '<div style="margin-top:8px">' + link + '</div>';
+    }
+    box.querySelector('.q-foot span').textContent = 'النتيجة: ' + score;
+    document.getElementById('next').classList.remove('hidden');
+  }
+
+  function finish(byTime){
+    done = true; clearInterval(clock);
+    var pct = Math.round(score / Q.length * 100);
+    var lects = Object.keys(wrongLectures).sort();
+    var list = lects.length ? '<div class="lec-wrong"><b style="font-size:14px">المحاضرات اللي ترجع لها:</b>' +
+      lects.map(function(L){
+        return '<a href="lesson.html?s=' + sid + '&l=' + L + '"><span>المحاضرة ' + L + (lecTitle(L)?' — '+lecTitle(L):'') + '</span><span>' + wrongLectures[L] + ' غلطة</span></a>';
+      }).join('') + '</div>' : '';
+    box.innerHTML = '<div class="exam-sum"><div class="big">' + score + ' / ' + Q.length + '</div>' +
+      '<p style="color:var(--muted);margin:10px 0 6px">' + (byTime?'الوقت خلص. ':'') + (pct>=80?'جاهز للفاينل.':pct>=50?'محتاج مراجعة سريعة.':'راجع المحاضرات تاني قبل الفاينل.') + '</p>' +
+      '<p style="color:var(--muted);margin:0;font-size:13px">' + pct + '% · الوقت المستخدم ' + fmt(TOTAL-left) + ' من 45:00</p>' + list +
+      '<div class="hero-actions" style="justify-content:center;margin-top:18px">' +
+      '<button class="btn btn-primary" id="again">أعد الامتحان</button>' +
+      '<a class="btn btn-ghost" href="review.html">راجع غلطاتك</a></div></div>';
+    document.getElementById('again').onclick = function(){ location.reload(); };
+  }
+
+  draw();
+})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../assets/js/fb.js"></script>
+<script src="../assets/js/tracker.js"></script>
+</body></html>

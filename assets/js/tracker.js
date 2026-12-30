@@ -53,6 +53,7 @@
 
     if (page === 'quiz.html' && s && l) NTU.quizDone(s, l, res.score, res.total);
     else if (page.indexOf('exam-') === 0) NTU.examDone(page.replace('.html', ''), res.score, res.total);
+    else if (page === 'exam.html') NTU.examDone('exam-' + (s || 'general'), res.score, res.total);
   }
 
   var target = document.getElementById('quiz') || document.body;

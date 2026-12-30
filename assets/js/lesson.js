@@ -35,17 +35,36 @@
       <a class="chip" href="../${lec.file}" target="_blank" rel="noopener">افتح ملف الدكتور</a>
     </div>`;
   }
+  let AUD=null;
+  function slugOf(w){
+    return String(w).toLowerCase()
+      .replace(/\([^)]*\)/g,' ')
+      .replace(/[^a-z0-9]+/g,'-')
+      .replace(/^-+|-+$/g,'');
+  }
+  function playAudio(slug,kind,word,rate){
+    try{
+      if(!AUD){ AUD=new Audio(); AUD.preload='none'; }
+      AUD.pause(); AUD.currentTime=0;
+      AUD.onerror=null;
+      AUD.src='../files/audio/'+slug+'-'+kind+'.mp3';
+      AUD.onerror=function(){ speak(word,rate); };
+      var pr=AUD.play();
+      if(pr&&pr.catch) pr.catch(function(){ speak(word,rate); });
+    }catch(e){ speak(word,rate); }
+  }
   function termRow(t){
     const arr=Array.isArray(t);
     const w=arr?t[0]:t.w, ar=arr?(t[1]||''):(t.ar||'');
     const ipa=arr?t[2]:t.ipa, say=arr?t[3]:t.say;
     const u=encodeURIComponent(String(w).toLowerCase());
+    const slug=slugOf(w);
     return `<div class="term-row">
       <div class="tr-head"><b>${w}</b><span class="tr-ar">${ar}</span></div>
       ${(ipa||say)?`<div class="tr-say">${ipa?`<span class="ipa">${ipa}</span>`:''}${say?`<span class="say">${say}</span>`:''}</div>`:''}
       <div class="tr-acts">
-        <button class="spk" type="button" data-w="${String(w).replace(/"/g,'')}" data-rate="0.7">🔊 نطق بطيء</button>
-        <button class="spk" type="button" data-w="${String(w).replace(/"/g,'')}" data-rate="1">🔈 نطق عادي</button>
+        <button class="spk" type="button" data-slug="${slug}" data-kind="slow" data-w="${String(w).replace(/"/g,'')}" data-rate="0.6">🔊 نطق بطيء</button>
+        <button class="spk" type="button" data-slug="${slug}" data-kind="normal" data-w="${String(w).replace(/"/g,'')}" data-rate="1">🔈 نطق عادي</button>
         <a class="chip mini" target="_blank" rel="noopener" href="https://youglish.com/pronounce/${u}/english">YouGlish</a>
       </div></div>`;
   }
@@ -120,7 +139,7 @@
   }
   function bind(){
     root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);render()});
-    root.querySelectorAll('.spk').forEach(b=>b.onclick=()=>speak(b.dataset.w,+b.dataset.rate));
+    root.querySelectorAll('.spk').forEach(b=>b.onclick=()=>playAudio(b.dataset.slug,b.dataset.kind,b.dataset.w,+b.dataset.rate));
     const fb=document.getElementById('focusBtn');
     if(fb) fb.onclick=()=>{focus=!focus;store.set('focus',focus);document.body.classList.toggle('focus',focus);render()};
     const c=L&&L.check; if(!c) return;

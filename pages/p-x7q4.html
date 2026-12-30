@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
+<link rel="stylesheet" href="../assets/css/app.css?v=8">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="recent.html">آخر التحديثات</a></nav>
+  <button class="icon-btn" id="themeBtn">◐</button>
+</div></header>
+<main class="wrap">
+  <div id="gate" style="max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px">
+    <h2 style="margin:0 0 6px;font-size:20px">كود الدخول</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 14px">الصفحة دي للمشرف بس.</p>
+    <div class="field"><label>الكود</label><input id="gateIn" type="password" autocomplete="off" style="width:100%"></div>
+    <button class="btn btn-primary" id="gateBtn" style="margin-top:12px">دخول</button>
+    <div id="gateErr" style="color:#FF6B6B;font-size:13px;margin-top:10px"></div>
+  </div>
+  <div id="adminBody" style="display:none">
+  <section class="hero" style="padding-bottom:8px">
+    <span class="eyebrow">● لوحة الإدارة</span>
+    <h1>إنت <span class="grad">الأدمن</span> هنا</h1>
+    <p class="lead">عدّل المحاضرات والمواعيد من هنا، وبضغطة واحدة الصفحة بتتحدّث للدفعة كلها.</p>
+  </section>
+
+  <div class="admin-grid">
+    <div class="panel">
+      <h3>1. النشر على GitHub</h3>
+      <p class="hint">محتاج Token شخصي مرة واحدة بس، بيتحفظ على المتصفح ده وبس ومش بينشر مع الموقع.</p>
+      <div class="field"><label>GitHub Token (fine-grained · Contents: Read and write · repo: study-site)</label>
+        <input id="token" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="pubBtn">انشر التعديلات</button>
+        <button class="btn btn-ghost" id="saveBtn">احفظ على جهازك</button>
+        <button class="btn btn-ghost" id="dlBtn">نزّل data.js</button>
+        <button class="btn btn-ghost" id="resetBtn">رجّع زي الأول</button>
+      </div>
+      <div class="note">إزاي تجيب الـ Token: GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token ← اختار الريبو <b>study-site</b> بس ← Repository permissions ← Contents = Read and write ← Generate ← انسخه والصقه هنا. لو ضاع، اعمل واحد جديد.</div>
+    </div>
+
+    <div class="panel">
+      <h3>2. المحاضرات والملفات</h3>
+      <p class="hint">عدّل العنوان أو مسار الملف، أو ضيف محاضرة جديدة (ارفع الملف الأول في فولدر المادة جوّه <code>files/</code>).</p>
+      <div id="lectures"></div>
+    </div>
+
+    <div class="panel">
+      <h3>3. المواعيد</h3>
+      <p class="hint">أي امتحان أو كويز أو تسليم — بيتظهر في صفحة المواعيد وفي التقويم.</p>
+      <div id="deadlines"></div>
+    </div>
+  </div>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>—</span></div></footer>
+<script src="../assets/js/data.js?v=8"></script>
+<script src="../assets/js/quizzes.js?v=8"></script>
+<script src="../assets/js/lessons.js?v=8"></script>
+<script src="../assets/js/app.js?v=8"></script>
+<script src="../assets/js/admin.js?v=8"></script>
+
+<script>
+(function(){
+  var H='10eabec0015b32850c0811b2b4a9c1b2ffb1fccd177947f06b6a342dec926a08';
+  function sha(s){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+      return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function open_(){ document.getElementById('gate').style.display='none'; document.getElementById('adminBody').style.display=''; }
+  if(sessionStorage.getItem('adm')==='1') open_();
+  document.getElementById('gateBtn').onclick=function(){
+    var v=document.getElementById('gateIn').value||'';
+    sha(v.trim()).then(function(h){
+      if(h===H){ sessionStorage.setItem('adm','1'); open_(); }
+      else { document.getElementById('gateErr').textContent='الكود غلط.'; }
+    });
+  };
+  document.getElementById('gateIn').addEventListener('keydown', function(e){ if(e.key==='Enter') document.getElementById('gateBtn').click(); });
+})();
+</script>
+</body></html>
+

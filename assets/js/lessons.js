@@ -1,5 +1,126 @@
 /* ===== شرح المحاضرات — مبني على ملفات الدكاترة، والشرح المبسط من إعدادنا ===== */
 const LESSONS = {
+"ppcs:05": {
+ "reviewed": "2026-12-30",
+ "note": "محاضرة د. بثينة محمود فؤاد — التفكير الإبداعي وحل المشكلات. الملف سكانر، والشرح ده من إعدادنا على المحتوى اللي في الشرائح.",
+ "source": {
+  "file": "files/ppcs/lec-5.pdf",
+  "pages": "1-9"
+ },
+ "summary_ar": "التفكير الإبداعي مهارة بتتعلم، والإبداع تحويل أفكار جديدة لواقع، والمحاضرة بتربطه بحل المشكلات وبدراسات حالة.",
+ "summary_en": "Creative thinking is a learnable skill; creativity turns new ideas into reality and links to problem solving and case studies.",
+ "concepts": [
+  {
+   "en": "Creative thinking is a skill",
+   "ar": "التفكير الإبداعي مهارة مش موهبة",
+   "page": "4",
+   "body_en": "Edward de Bono: creative thinking is not a talent, it is a skill that can be learnt. It adds strength to natural abilities and improves teamwork, productivity and profits.",
+   "body_ar": "إدوارد دي بونو: التفكير الإبداعي مش موهبة، ده مهارة بتتعلم. وبيضيف قوة لقدراتك الطبيعية وبيحسّن العمل الجماعي والإنتاجية والأرباح.",
+   "example": "«مش موهبة… مهارة بتتعلم»"
+  },
+  {
+   "en": "What is creativity",
+   "ar": "إيه هو الإبداع",
+   "page": "6",
+   "body_en": "Turning new and imaginative ideas into reality — “building universes out of nothing”. Also: the ability to imagine or invent something new, to generate new ideas by combining, changing or reapplying existing ones, and an attitude that accepts change.",
+   "body_ar": "تحويل أفكار جديدة وخيالية لواقع — «بناء عوالم من لا شيء». وكمان: القدرة على تخيّل أو اختراع حاجة جديدة، وتوليد أفكار بدمج أو تغيير أو إعادة استخدام أفكار موجودة، واتجاه بيتقبّل التغيير.",
+   "example": "combine + change + reapply"
+  },
+  {
+   "en": "Problem solving",
+   "ar": "حل المشكلات",
+   "page": "2",
+   "body_en": "The lecture links creative thinking to problem solving and works through case studies.",
+   "body_ar": "المحاضرة بتربط التفكير الإبداعي بحل المشكلات وبتشتغل على دراسات حالة (case studies).",
+   "example": "case studies"
+  }
+ ],
+ "terms": [
+  [
+   "creative thinking",
+   "التفكير الإبداعي",
+   "/kriˈeɪtɪv ˈθɪŋkɪŋ/",
+   "كرييتِف ثينكينج"
+  ],
+  [
+   "creativity",
+   "الإبداع",
+   "/ˌkriːeɪˈtɪvəti/",
+   "كرييتيفيتي"
+  ],
+  [
+   "problem solving",
+   "حل المشكلات",
+   "/ˈprɒbləm ˈsɒlvɪŋ/",
+   "بروبلم سولفينج"
+  ],
+  [
+   "skill",
+   "مهارة",
+   "/skɪl/",
+   "سكيل"
+  ],
+  [
+   "talent",
+   "موهبة",
+   "/ˈtælənt/",
+   "تالنت"
+  ],
+  [
+   "imagine",
+   "يتخيّل",
+   "/ɪˈmædʒɪn/",
+   "إماجن"
+  ],
+  [
+   "invent",
+   "يخترع",
+   "/ɪnˈvent/",
+   "إنفنت"
+  ],
+  [
+   "attitude",
+   "اتجاه / موقف",
+   "/ˈætɪtjuːd/",
+   "أتيتيود"
+  ],
+  [
+   "flexibility",
+   "مرونة",
+   "/ˌfleksəˈbɪləti/",
+   "فليكسبيليتي"
+  ],
+  [
+   "case study",
+   "دراسة حالة",
+   "/keɪs ˈstʌdi/",
+   "كيس ستادي"
+  ],
+  [
+   "productivity",
+   "إنتاجية",
+   "/ˌprɒdʌkˈtɪvəti/",
+   "برودكتيفيتي"
+  ],
+  [
+   "teamwork",
+   "عمل جماعي",
+   "/ˈtiːmwɜːk/",
+   "تيم وورك"
+  ]
+ ],
+ "check": {
+  "q": "حسب دي بونو في المحاضرة، التفكير الإبداعي إيه؟",
+  "o": [
+   "موهبة فطرية",
+   "مهارة يمكن تعلّمها",
+   "حظ",
+   "وراثة"
+  ],
+  "a": 1,
+  "w": "قال بالحرف: not a talent, it is a skill that can be learnt."
+ }
+},
 "english:07": {
  "reviewed": "2026-12-30",
  "note": "الملخص الكامل: جرامر + كلمات + نطق + كتابة أكاديمية + قراءات IT. ده أهم ملف قبل الفاينل.",

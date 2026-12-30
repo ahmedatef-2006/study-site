@@ -41,8 +41,10 @@
   var p = new URLSearchParams(location.search);
   var sid = p.get('s') || 'math';
   var want = parseInt(p.get('n') || '30', 10);
-  var subj = (window.SUBJECTS || []).find(function(x){ return x.id === sid; }) || {name: sid, lectures: [], accent: '#8FB0FF'};
-  var bank = (window.QUIZZES || {})[sid] || {};
+  var SUBJ_ARR = (typeof SUBJECTS !== 'undefined') ? SUBJECTS : [];
+  var subj = SUBJ_ARR.find(function(x){ return x.id === sid; }) || {name: sid, lectures: [], accent: '#8FB0FF'};
+  var ALLQ = (typeof QUIZZES !== 'undefined') ? QUIZZES : {};
+  var bank = ALLQ[sid] || {};
 
   var all = [];
   Object.keys(bank).forEach(function(l){

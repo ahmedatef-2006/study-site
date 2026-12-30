@@ -112,16 +112,16 @@ const SUBJECTS = [
   }
 ];
 
-/* مواعيد الأسبوع — من جروب الدفعة على واتساب وإعلانات الكلاس روم */
-const UPDATED = "2026-12-17";
+/* جدول الفاينلز — من جدول الدفعة */
+const UPDATED = "2026-12-30";
 
 const DEADLINES = [
-  {date:"2026-12-19", time:"09:00", type:"quiz", subject:"data", title:"كويز أساسيات البيانات (AID125)", note:"شامل المنهج كله مع م. إبراهيم — اختيار من متعدد + حسابات + كود + Case Study", source:"إعلان الكلاس روم (13 ديسمبر) + جروب الدفعة"},
-  {date:"2026-12-19", time:"", type:"due", subject:"ppcs", title:"تسليم ومناقشة أسايمنت Communication", note:"آخر محاضرة: Creative Thinking & Problem Solving — والمناقشة يوم السبت", source:"جروب الدفعة — Weekly tasks"},
-  {date:"2026-12-20", time:"", type:"exam", subject:"math", title:"امتحان الرياضيات", note:"من المحاضرة الخامسة (Matrices) لحد آخر محاضرة", source:"جروب الدفعة — Weekly tasks"},
-  {date:"2026-12-21", time:"", type:"exam", subject:"it", title:"امتحان IT Essentials", note:"المحاضرة 5 + 13 + آخر محاضرة اتأخذت", source:"جروب الدفعة — Weekly tasks"},
-  {date:"2026-12-21", time:"", type:"exam", subject:"english", title:"امتحان الإنجليزي", note:"كل اللي بعد الميدتيرم + الجرامر", source:"جروب الدفعة — Weekly tasks"},
-  {date:"2026-12-22", time:"", type:"disc", subject:"programming", title:"مناقشة مشروع البرمجة", note:"ورق مطبوع: الأسايمنت + شيت الملاحظات + الإجابات، واللابتوب شغال والكود جاهز", source:"إعلان الكلاس روم (6 ديسمبر) + جروب الدفعة"}
+  {date:"2027-01-02", time:"10:00", end:"12:00", room:"A(102)", type:"exam", subject:"english", title:"Technical English I", note:"", source:"جدول الفاينلز — الدفعة"},
+  {date:"2027-01-04", time:"10:00", end:"12:00", room:"A(102)", type:"exam", subject:"programming", title:"Programming", note:"", source:"جدول الفاينلز — الدفعة"},
+  {date:"2027-01-09", time:"10:00", end:"12:00", room:"A(102)", type:"exam", subject:"it", title:"Intro. to Computing Systems", note:"", source:"جدول الفاينلز — الدفعة"},
+  {date:"2027-01-12", time:"13:00", end:"15:00", room:"C(204)", type:"exam", subject:"math", title:"Technical Mathematics I", note:"", source:"جدول الفاينلز — الدفعة"},
+  {date:"2027-01-14", time:"13:00", end:"15:00", room:"C(204)", type:"exam", subject:"data", title:"Data Fundamentals", note:"", source:"جدول الفاينلز — الدفعة"},
+  {date:"2027-01-17", time:"13:00", end:"15:00", room:"C(204)", type:"exam", subject:"ppcs", title:"Professional Practice & Communication", note:"", source:"جدول الفاينلز — الدفعة"}
 ];
 
 /* ملفات المراجعة السريعة */
@@ -133,3 +133,4 @@ const REVIEW = [
   {title:"بنك أسئلة الرياضيات", sub:"الرياضيات", file:"files/review/math-question-bank.pdf", meta:"PDF"},
   {title:"شيت فك الأقواس والتحليل", sub:"الرياضيات", file:"files/review/expanding-and-factoring-sheet.pdf", meta:"PDF"}
 ];
+

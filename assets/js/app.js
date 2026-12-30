@@ -25,6 +25,17 @@ function markDone(sub,lec){const p=progress();(p[sub]=p[sub]||{})[lec]=1;store.s
 function subjById(id){return SUBJECTS.find(s=>s.id===id)}
 function fmtDate(iso){const d=new Date(iso+'T00:00:00');return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}
 function daysTo(iso){const d=new Date(iso+'T00:00:00');const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
+/* ===== الفاينلز ===== */
+const TZ="+02:00";
+function examStart(d){return new Date(d.date+'T'+(d.time||'09:00')+':00'+TZ)}
+function examEnd(d){return new Date(d.date+'T'+(d.end||d.time||'10:00')+':00'+TZ)}
+function upcomingExams(){const n=Date.now();return DEADLINES.filter(d=>examStart(d).getTime()>n).sort((a,b)=>examStart(a)-examStart(b))}
+function fmtTime(d){return d.end?d.time+' – '+d.end:(d.time||'')}
+function cdParts(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000);return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+function clockHTML(ms){const p=cdParts(ms);
+  return [['يوم',p.d],['ساعة',p.h],['دقيقة',p.m],['ثانية',p.s]]
+    .map(([l,v])=>`<span class="cd-unit"><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`).join('')}
+function pageBase(){return location.pathname.indexOf('/pages/')>-1?'':'pages/'}
 
 function subjectCard(s){
   const n=s.lectures.length, qs=Object.values(QUIZZES[s.id]||{}).length;
@@ -42,9 +53,9 @@ function renderHome(){
   const lec=SUBJECTS.reduce((a,s)=>a+s.lectures.length,0);
   let q=0; for(const k in QUIZZES) for(const l in QUIZZES[k]) q+=QUIZZES[k][l].length;
   const st=$('#stats');
-  if(st) st.innerHTML=[['#',SUBJECTS.length,'مواد'],['#',lec,'ملف ومحاضرة'],['#',q,'سؤال اختبار'],['#',DEADLINES.length,'موعد هذا الأسبوع']]
+  const finals=upcomingExams().length;
+  if(st) st.innerHTML=[['#',SUBJECTS.length,'مواد'],['#',lec,'ملف ومحاضرة'],['#',q,'سؤال اختبار'],['#',finals,'امتحان فاينل جاي']]
     .map(([_,v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
-  renderNext($('#next'));
 }
 function renderNext(el){
   if(!el)return;
@@ -92,22 +103,73 @@ function renderSubject(){
 }
 function renderExams(){
   const box=$('#timeline'); if(!box)return;
+  const LABEL={exam:'فاينل',quiz:'كويز',due:'تسليم',disc:'مناقشة'};
   const groups={};
   DEADLINES.forEach(d=>{(groups[d.date]=groups[d.date]||[]).push(d)});
   box.innerHTML=Object.keys(groups).sort().map(date=>{
     const items=groups[date].map(d=>{
       const s=subjById(d.subject);
+      const when=[fmtTime(d),d.room?'قاعة '+d.room:''].filter(Boolean).join(' · ');
       return `<div class="item" style="--accent:${s?s.accent:'#888'}"><span class="dot"></span>
-        <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${d.time?' · '+d.time:''} — ${d.note}${d.source?' · <span style="color:var(--muted-2)">المصدر: '+d.source+'</span>':''}</span></div>
+        <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${when?' · '+when:''}${d.note?' — '+d.note:''}</span></div>
         <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
-        <span class="tag ${d.type}">${{exam:'امتحان',quiz:'كويز',due:'تسليم',disc:'مناقشة'}[d.type]||d.type}</span>
+        <span class="tag ${d.type}">${LABEL[d.type]||d.type}</span>
         ${s?`<a class="chip" style="font-size:11.5px;padding:5px 10px" href="${s.id}.html">ملفات المراجعة</a>`:''}</div></div>`}).join('');
-    const dd=daysTo(date);
+    const dd=daysTo(date), over=examEnd(groups[date][0]).getTime()<Date.now();
     return `<div class="day-group"><div class="day-head"><b>${fmtDate(date)}</b>
-      <span class="cd">${dd===0?'النهارده':dd===1?'بكرة':dd>0?'بعد '+dd+' يوم':'عدّى'}</span></div>${items}</div>`}).join('');
+      <span class="cd">${over?'عدّى':dd===0?'النهارده':dd===1?'بكرة':'بعد '+dd+' يوم'}</span></div>${items}</div>`}).join('');
   const btn=$('#icsBtn'); if(btn) btn.onclick=downloadICS;
   const st=$('#stamp');
   if(st) st.innerHTML=`آخر تحديث للمواعيد: <b>${typeof UPDATED!=='undefined'?UPDATED:'—'}</b> · المصدر مكتوب تحت كل موعد.`;
+}
+
+/* ===== العداد التنازلي + جدول الفاينلز ===== */
+function finalCard(d){
+  const s=subjById(d.subject)||{name:'',accent:'var(--brand)',id:d.subject};
+  const until=examStart(d).toISOString();
+  return `<div class="final" style="--accent:${s.accent}">
+    <div class="final-top"><span class="final-sub">${s.name||d.title}</span><span class="tag exam">فاينل</span></div>
+    <h3>${d.title}</h3>
+    <div class="final-rows">
+      <div class="final-row"><span class="k">اليوم</span><span class="v">${fmtDate(d.date)}</span></div>
+      <div class="final-row"><span class="k">الوقت</span><span class="v">${fmtTime(d)}</span></div>
+      <div class="final-row"><span class="k">القاعة</span><span class="v">${d.room||'—'}</span></div>
+    </div>
+    <div class="final-foot"><span class="mini" data-until="${until}">—</span>
+      <a class="chip" href="${pageBase()}${s.id}.html">المراجعة ←</a></div>
+  </div>`;
+}
+function renderCountdown(){
+  const box=$('#countdown'); if(!box) return;
+  const list=upcomingExams(), nx=list[0];
+  if(!nx){ box.innerHTML='<div class="note">خلصت الفاينلز كلها — بالتوفيق في النتيجة.</div>'; return }
+  const s=subjById(nx.subject)||{name:'',accent:'var(--brand)',code:''};
+  box.innerHTML=`<div class="cd" id="cd" style="--accent:${s.accent}">
+    <button class="cd-card" id="cdToggle" aria-expanded="false" aria-controls="cdPanel" type="button">
+      <div class="cd-top"><span class="cd-eyebrow">⏳ الفاينل الجاي</span><span class="cd-code">${s.code||''}</span></div>
+      <h2 class="cd-title">${nx.title}</h2>
+      <p class="cd-when">${fmtDate(nx.date)} · ${fmtTime(nx)}${nx.room?' · قاعة '+nx.room:''}</p>
+      <div class="cd-clock" id="cdClock">${clockHTML(examStart(nx)-Date.now())}</div>
+      <div class="cd-cta"><span id="cdCta">دوس تشوف جدول الفاينلز كامل</span><span class="cd-caret">▾</span></div>
+    </button>
+    <div class="cd-panel" id="cdPanel">
+      <div class="final-grid">${list.map(finalCard).join('')}</div>
+      <p class="cd-foot">${list.length} امتحان فاينل · المواعيد من جدول الدفعة · القاعات زي ما هي مكتوبة</p>
+    </div>
+  </div>`;
+  const cd=$('#cd'), tg=$('#cdToggle');
+  tg.onclick=()=>{const open=cd.classList.toggle('open');tg.setAttribute('aria-expanded',open?'true':'false');$('#cdCta').textContent=open?'اقفل الجدول':'دوس تشوف جدول الفاينلز كامل'};
+  const tick=()=>{
+    const el=$('#cdClock'); if(!el) return;
+    const left=examStart(nx)-Date.now();
+    if(left<=0){renderCountdown();return}
+    el.innerHTML=clockHTML(left);
+    $$('.mini').forEach(m=>{const t=new Date(m.dataset.until)-Date.now();
+      if(t<=0){m.textContent='جاي';return}
+      const p=cdParts(t);
+      m.textContent=p.d>0?`بعد ${p.d} يوم و ${p.h} ساعة`:`بعد ${p.h} ساعة و ${p.m} دقيقة`});
+  };
+  tick(); clearInterval(window.__cdTimer); window.__cdTimer=setInterval(tick,1000);
 }
 function downloadICS(){
   const pad=n=>String(n).padStart(2,'0');
@@ -173,4 +235,5 @@ function renderReview(){
     <div class="body"><b>${r.title}</b><span>${r.sub} · ${r.meta}</span></div>
     <div class="acts"><a class="chip" href="${r.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
 }
-document.addEventListener('DOMContentLoaded',()=>{themeInit();renderHome();renderSubject();renderExams();renderReview();renderNow();renderSearch()});
+document.addEventListener('DOMContentLoaded',()=>{themeInit();renderHome();renderSubject();renderExams();renderReview();renderNow();renderSearch();renderCountdown()});
+

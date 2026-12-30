@@ -1,5 +1,523 @@
 /* ===== شرح المحاضرات — مبني على ملفات الدكاترة، والشرح المبسط من إعدادنا ===== */
 const LESSONS = {
+"english:04": {
+ "reviewed": "2026-12-30",
+ "note": "تمرين نطق فعلي: أزواج متشابهة، النبر، والـ-s في آخر الكلمة. دوس على أي كلمة تسمعها.",
+ "source": {
+  "file": "files/english-chinese/word-stress.docx",
+  "pages": "—"
+ },
+ "summary_ar": "النطق: الفرق بين الحروف القصيرة والطويلة (ship/sheep)، ونبر الكلمة، وصوت الـ-s في الآخر، ووصل الكلام.",
+ "summary_en": "Pronunciation: short vs long vowels, word stress, final -s sounds and linking.",
+ "concepts": [
+  {
+   "en": "Short vs long vowels",
+   "ar": "حرف متحرك قصير مقابل طويل",
+   "page": "—",
+   "body_en": "/ɪ/ is short (ship), /iː/ is long (sheep). Long vowels are held about twice as long.",
+   "body_ar": "في الإنجليزي فرق بين صوت قصير وصوت طويل، والفرق بيغيّر معنى الكلمة. ship «شيب» قصيرة، sheep «شييب» ممدودة. نفس الحكاية في full/fool وcot/caught.",
+   "example": "ship /ʃɪp/ — sheep /ʃiːp/"
+  },
+  {
+   "en": "Word stress",
+   "ar": "نبر الكلمة",
+   "page": "—",
+   "body_en": "One syllable is stronger. In two-syllable nouns the stress is usually on the first syllable; in verbs, on the second.",
+   "body_ar": "كل كلمة إنجليزي فيها مقطع أقوى بنضغط عليه. الأسماء غالبًا النبر على أول مقطع (REcord)، والأفعال على التاني (reCORD).",
+   "example": "REcord (اسم) / reCORD (فعل)"
+  },
+  {
+   "en": "Final -s",
+   "ar": "صوت الـ-s في الآخر",
+   "page": "—",
+   "body_en": "Three sounds: /s/ after voiceless sounds (books), /z/ after voiced sounds (keys), /ɪz/ after s, z, ch, sh, x (watches).",
+   "body_ar": "الـ-s في آخر الجمع مش دايمًا «س». بعد صوت مهموس تبقى /s/ زي books، وبعد صوت مجهور تبقى /z/ زي keys، وبعد s أو ch أو sh بتبقى /ɪz/ زي watches.",
+   "example": "books /s/ · keys /z/ · watches /ɪz/"
+  }
+ ],
+ "terms": [
+  [
+   "ship",
+   "سفينة",
+   "/ʃɪp/",
+   "شيب — قصيرة وسريعة"
+  ],
+  [
+   "sheep",
+   "خروف",
+   "/ʃiːp/",
+   "شيييب — ممدودة"
+  ],
+  [
+   "full",
+   "مليان",
+   "/fʊl/",
+   "فُل — قصيرة"
+  ],
+  [
+   "fool",
+   "أهبل / يخدع",
+   "/fuːl/",
+   "فووول — ممدودة"
+  ],
+  [
+   "clock",
+   "ساعة حيطة",
+   "/klɒk/",
+   "كلوك — الـo من ورا"
+  ],
+  [
+   "horse",
+   "حصان",
+   "/hɔːs/",
+   "هورس — الـo ممدودة"
+  ],
+  [
+   "record (noun)",
+   "تسجيل / رقم قياسي",
+   "/ˈrekɔːd/",
+   "رِكورد — النبر على الأول"
+  ],
+  [
+   "record (verb)",
+   "يسجّل",
+   "/rɪˈkɔːd/",
+   "رِكورد — النبر على التاني"
+  ],
+  [
+   "present (noun)",
+   "هدية / الحاضر",
+   "/ˈpreznt/",
+   "بريزنت — النبر على الأول"
+  ],
+  [
+   "present (verb)",
+   "يقدّم",
+   "/prɪˈzent/",
+   "بريزنت — النبر على التاني"
+  ],
+  [
+   "address",
+   "عنوان",
+   "/əˈdres/",
+   "أدريس — النبر على التاني"
+  ],
+  [
+   "object",
+   "شيء / يعترض",
+   "/ˈɒbdʒɪkt/",
+   "أوبجكت — النبر على الأول"
+  ],
+  [
+   "watches",
+   "ساعات",
+   "/ˈwɒtʃɪz/",
+   "واتشِز — الـ-s بتتنطق إز"
+  ],
+  [
+   "keys",
+   "مفاتيح",
+   "/kiːz/",
+   "كييز — الـ-s بتتنطق ز"
+  ],
+  [
+   "books",
+   "كتب",
+   "/bʊks/",
+   "بوكس — الـ-s بتتنطق س"
+  ],
+  [
+   "linking",
+   "وصل الكلام",
+   "/ˈlɪŋkɪŋ/",
+   "لينكينج"
+  ]
+ ],
+ "check": {
+  "q": "إيه الفرق بين ship و sheep؟",
+  "o": [
+   "مفيش فرق، نفس الكلمة",
+   "ship قصيرة و sheep ممدودة",
+   "ship للجمع بس",
+   "sheep اسم و ship فعل"
+  ],
+  "a": 1,
+  "w": "ship /ʃɪp/ صوت قصير، و sheep /ʃiːp/ صوت طويل ممدود — والفرق ده بيغيّر المعنى."
+ }
+},
+"english:05": {
+ "reviewed": "2026-12-30",
+ "note": "تكوين السؤال: سؤال مباشر وسؤال مؤدب غير مباشر — الترتيب هو اللي بيفرق.",
+ "source": {
+  "file": "files/english-chinese/question-formation.docx",
+  "pages": "—"
+ },
+ "summary_ar": "السؤال المؤدب: Could you tell me + كلمة السؤال + الفاعل + الفعل، ومن غير do/does/did.",
+ "summary_en": "Indirect questions use statement word order: opener + question word + subject + verb.",
+ "concepts": [
+  {
+   "en": "Direct question",
+   "ar": "سؤال مباشر",
+   "page": "—",
+   "body_en": "Auxiliary before subject: Where can I find a bank?",
+   "body_ar": "في السؤال المباشر بنقدّم الفعل المساعد على الفاعل: Where can I find a bank?",
+   "example": "What time is it?"
+  },
+  {
+   "en": "Indirect question",
+   "ar": "سؤال غير مباشر مؤدب",
+   "page": "—",
+   "body_en": "Opener + question word + subject + verb, no do/does/did: Could you tell me what time it is?",
+   "body_ar": "بنبدأ بعبارة مؤدبة وبعدها كلمة السؤال وبعدها الفاعل والفعل بترتيب الجملة العادية، ومن غير do/does/did: Could you tell me what time it is?",
+   "example": "Do you know where I can find a bank?"
+  },
+  {
+   "en": "Yes/No indirect",
+   "ar": "سؤال غير مباشر بإجابة نعم/لا",
+   "page": "—",
+   "body_en": "Use if or whether: Do you know if he’ll be here soon?",
+   "body_ar": "لو السؤال إجابته نعم/لا، بنستخدم if أو whether: Do you know if he’ll be here soon?",
+   "example": "Would you mind telling me whether the shop is open?"
+  }
+ ],
+ "terms": [
+  [
+   "question",
+   "سؤال",
+   "/ˈkwestʃən/",
+   "كويستشن"
+  ],
+  [
+   "auxiliary",
+   "فعل مساعد",
+   "/ɔːɡˈzɪliəri/",
+   "أوجزيلياري"
+  ],
+  [
+   "word order",
+   "ترتيب الكلمات",
+   "/wɜːd ˈɔːdə/",
+   "وورد أوردا"
+  ],
+  [
+   "indirect",
+   "غير مباشر",
+   "/ˌɪndəˈrekt/",
+   "إنديركت"
+  ],
+  [
+   "polite",
+   "مؤدب",
+   "/pəˈlaɪt/",
+   "بولايت"
+  ],
+  [
+   "whether",
+   "إذا / سواء",
+   "/ˈweðə/",
+   "ويذا"
+  ],
+  [
+   "subject",
+   "الفاعل",
+   "/ˈsʌbdʒɪkt/",
+   "سابجكت"
+  ],
+  [
+   "verb",
+   "فعل",
+   "/vɜːb/",
+   "فيرب"
+  ],
+  [
+   "opener",
+   "عبارة البداية",
+   "/ˈəʊpnə/",
+   "أوبنا"
+  ],
+  [
+   "statement",
+   "جملة خبرية",
+   "/ˈsteɪtmənt/",
+   "ستيتمنت"
+  ]
+ ],
+ "check": {
+  "q": "إيه الشكل الصح للسؤال المؤدب؟",
+  "o": [
+   "Could you tell me where is the bank?",
+   "Could you tell me where the bank is?",
+   "Could you tell me where does the bank is?",
+   "Do you know where is the bank?"
+  ],
+  "a": 1,
+  "w": "بعد العبارة المؤدبة بنرجع لترتيب الجملة العادية: فاعل ثم فعل، ومن غير is/does مقدّمة."
+ }
+},
+"english:06": {
+ "reviewed": "2026-12-30",
+ "note": "حوارات فيها فراغات أزمنة — زي اللي في الامتحان. اقرأ الحوار وجاوب بصوت عالي الأول.",
+ "source": {
+  "file": "files/english-chinese/conversations.pdf",
+  "pages": "1-2"
+ },
+ "summary_ar": "خمس حوارات في بيئة IT، كل واحدة فيها ٨ فراغات أزمنة: حاضر بسيط ومستمر، ماضي بسيط ومستمر، وماضي تام.",
+ "summary_en": "Five IT workplace dialogues with eight tense gaps each: present simple/continuous, past simple/continuous and past perfect.",
+ "concepts": [
+  {
+   "en": "Routine vs now",
+   "ar": "عادة مقابل دلوقتي",
+   "page": "—",
+   "body_en": "How often does your team update...? We update it regularly, but we are installing a new program at the moment.",
+   "body_ar": "سؤال عن عادة → مضارع بسيط. حاجة بتحصل دلوقتي → مضارع مستمر (are installing).",
+   "example": "We update it regularly, but we are installing a new program at the moment."
+  },
+  {
+   "en": "Interrupted past",
+   "ar": "ماضي اتقطع بحدث",
+   "page": "—",
+   "body_en": "Past continuous for the action in progress, past simple for the shorter event: while they were accessing their email, unusual messages appeared.",
+   "body_ar": "الماضي المستمر للحدث اللي كان شغال، والماضي البسيط للحدث القصير اللي قطعه.",
+   "example": "They were accessing their email when the messages appeared."
+  },
+  {
+   "en": "Past perfect",
+   "ar": "الماضي التام",
+   "page": "—",
+   "body_en": "For something finished before another past action: Had you checked the settings before you contacted IT?",
+   "body_ar": "لحاجة خلصت قبل حدث ماضي تاني: had + التصريف التالت.",
+   "example": "We had saved a copy before the disk failed."
+  }
+ ],
+ "terms": [
+  [
+   "update",
+   "يحدّث",
+   "/ʌpˈdeɪt/",
+   "أبديت"
+  ],
+  [
+   "install",
+   "ينصّب / يثبّت",
+   "/ɪnˈstɔːl/",
+   "إنستول"
+  ],
+  [
+   "monitor",
+   "يراقب / يتابع",
+   "/ˈmɒnɪtə/",
+   "مونيتا"
+  ],
+  [
+   "access",
+   "يدخل على / يوصل لـ",
+   "/ˈækses/",
+   "أكسِس"
+  ],
+  [
+   "back up",
+   "ياخد نسخة احتياطية",
+   "/bæk ʌp/",
+   "باك أب"
+  ],
+  [
+   "recover",
+   "يستعيد",
+   "/rɪˈkʌvə/",
+   "ريكافا"
+  ],
+  [
+   "identify",
+   "يحدد / يتعرف على",
+   "/aɪˈdentɪfaɪ/",
+   "أيدنتيفاي"
+  ],
+  [
+   "cause",
+   "سبب / يسبب",
+   "/kɔːz/",
+   "كوز"
+  ],
+  [
+   "error",
+   "خطأ",
+   "/ˈerə/",
+   "إيرا"
+  ],
+  [
+   "replace",
+   "يستبدل",
+   "/rɪˈpleɪs/",
+   "ريبليس"
+  ],
+  [
+   "transfer",
+   "ينقل",
+   "/trænsˈfɜː/",
+   "ترانسفير"
+  ],
+  [
+   "inspect",
+   "يفحص",
+   "/ɪnˈspekt/",
+   "إنسبكت"
+  ],
+  [
+   "operate",
+   "يشغّل",
+   "/ˈɒpəreɪt/",
+   "أوبريت"
+  ],
+  [
+   "security",
+   "أمان / حماية",
+   "/sɪˈkjʊərəti/",
+   "سيكيوريتي"
+  ],
+  [
+   "network",
+   "شبكة",
+   "/ˈnetwɜːk/",
+   "نتوورك"
+  ]
+ ],
+ "check": {
+  "q": "Several employees reported unusual messages while they ___ their email.",
+  "o": [
+   "access",
+   "accessed",
+   "were accessing",
+   "had accessed"
+  ],
+  "a": 2,
+  "w": "الحدث كان مستمر وقت ما الرسائل ظهرت → ماضي مستمر: were accessing."
+ }
+},
+"english:08": {
+ "reviewed": "2026-12-30",
+ "note": "مراجعة MCQ على شكل الامتحان: «اختار المعنى» لمصطلحات IT و Non-IT software.",
+ "source": {
+  "file": "files/english-chinese/mcq-revision.pdf",
+  "pages": "1-3"
+ },
+ "summary_ar": "أسئلة اختيار من متعدد كلها «إيه معنى الكلمة دي؟» في سياق IT: maintain, monitor, analyze, end user, operating system.",
+ "summary_en": "Multiple-choice vocabulary: maintain, monitor, analyze, end user, operating system, framework.",
+ "concepts": [
+  {
+   "en": "IT software vs non-IT software",
+   "ar": "برامج IT مقابل برامج غير IT",
+   "page": "—",
+   "body_en": "IT software develops and manages systems, networks and databases (Windows, Linux, Visual Studio). Non-IT software serves end users in daily work (Word, Excel, Photoshop).",
+   "body_ar": "برامج IT بتُستخدم لتطوير وإدارة الأنظمة والشبكات وقواعد البيانات. برامج غير IT بتخدم المستخدم النهائي في شغله اليومي.",
+   "example": "Windows = IT · Excel = non-IT"
+  },
+  {
+   "en": "Meaning questions",
+   "ar": "أسئلة المعنى",
+   "page": "—",
+   "body_en": "The exam asks what a word means in context: maintain = keep working well; monitor = watch and check; analyze = examine carefully.",
+   "body_ar": "الامتحان بيسأل عن معنى الكلمة في السياق: maintain = تحافظ عليها شغالة، monitor = تراقب وتتابع، analyze = تفحص بعناية.",
+   "example": "IT professionals maintain computer systems = keep them working well."
+  }
+ ],
+ "terms": [
+  [
+   "maintain",
+   "يحافظ على / يصون",
+   "/meɪnˈteɪn/",
+   "مينتين"
+  ],
+  [
+   "monitor",
+   "يراقب",
+   "/ˈmɒnɪtə/",
+   "مونيتا"
+  ],
+  [
+   "analyze",
+   "يحلل / يفحص",
+   "/ˈænəlaɪz/",
+   "أنالايز"
+  ],
+  [
+   "end user",
+   "المستخدم النهائي",
+   "/end ˈjuːzə/",
+   "إند يوزا"
+  ],
+  [
+   "operating system",
+   "نظام التشغيل",
+   "/ˈɒpəreɪtɪŋ ˈsɪstəm/",
+   "أوبريتينج سيستم"
+  ],
+  [
+   "application",
+   "تطبيق / برنامج",
+   "/ˌæplɪˈkeɪʃn/",
+   "أبليكيشِن"
+  ],
+  [
+   "framework",
+   "إطار عمل",
+   "/ˈfreɪmwɜːk/",
+   "فريم وورك"
+  ],
+  [
+   "purpose",
+   "غرض / هدف",
+   "/ˈpɜːpəs/",
+   "بيربس"
+  ],
+  [
+   "related",
+   "مرتبط",
+   "/rɪˈleɪtɪd/",
+   "ريليتد"
+  ],
+  [
+   "accurately",
+   "بدقة",
+   "/ˈækjərətli/",
+   "أكيوراتلي"
+  ],
+  [
+   "divide",
+   "يقسّم",
+   "/dɪˈvaɪd/",
+   "ديفايد"
+  ],
+  [
+   "major",
+   "أساسي / كبير",
+   "/ˈmeɪdʒə/",
+   "ميجا"
+  ],
+  [
+   "database",
+   "قاعدة بيانات",
+   "/ˈdeɪtəbeɪs/",
+   "داتابيس"
+  ],
+  [
+   "administrator",
+   "مسؤول النظام",
+   "/ədˈmɪnɪstreɪtə/",
+   "أدمينستريتا"
+  ]
+ ],
+ "check": {
+  "q": "Network monitoring tools help administrators ___ computer networks.",
+  "o": [
+   "watch and check",
+   "design and paint",
+   "buy and sell",
+   "turn off permanently"
+  ],
+  "a": 0,
+  "w": "monitor = يراقب ويتابع، يعني watch and check."
+ }
+},
 "programming:01":{
  reviewed:"2026-12-17",
  source:{file:"files/programming/01-problem-solving-algorithms.pdf",pages:"1–40"},
@@ -733,3 +1251,4 @@ const LESSONS = {
 }
 
 };
+

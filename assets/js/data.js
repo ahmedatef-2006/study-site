@@ -98,7 +98,8 @@ const SUBJECTS = [
       {n:"08", title:"مراجعة MCQ — IT و Non-IT Software", file:"files/english-chinese/mcq-revision.pdf", meta:"تدريب · PDF"},
       {n:"09", title:"ورقة تدريب ١ (Exercises 1)", file:"files/english-chinese/exercises-1.pdf", meta:"تدريب · PDF"},
       {n:"10", title:"أسبوع ١ — ورقة عمل", file:"files/english-chinese/week-1.pdf", meta:"تدريب · PDF"},
-      {n:"11", title:"أسبوع ٢ — ورقة عمل", file:"files/english-chinese/week-2.pdf", meta:"تدريب · PDF"}
+      {n:"11", title:"أسبوع ٢ — ورقة عمل", file:"files/english-chinese/week-2.pdf", meta:"تدريب · PDF"},
+      {n:"12", title:"امتحان تجريبي على شكل الفاينل — ٦٠ سؤال", file:"files/english-chinese/mcq-revision.pdf", meta:"امتحان · ٦٠ سؤال"}
     ],
     extra: [
       {title:"حروف الجر (Prepositions)", file:"files/english-chinese/prepositions.png", meta:"صورة · PNG"},

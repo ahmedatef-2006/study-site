@@ -1,0 +1,97 @@
+/* ===== قسم الإنجليزي (scoped: .enx) — متعارضش مع app.css ===== */
+.enx{--en-acc:#7C5CFF;--en-ok:#22C39B;--en-bad:#FF6B6B;--en-warn:#FFA93C;--en-line:var(--line,#2a3342)}
+.enx [dir="ltr"],.enx .en{direction:ltr;unicode-bidi:isolate;text-align:left;display:inline-block}
+.enx .ipa{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif;color:var(--muted);font-size:13px}
+.enx .sec-nav{position:sticky;top:56px;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--en-line);margin:0 -16px 14px;padding:8px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.enx .sec-nav a{display:inline-block;font-size:12.5px;padding:5px 10px;margin-inline-end:6px;border-radius:999px;
+  border:1px solid var(--en-line);color:var(--text);text-decoration:none;background:var(--card)}
+.enx .sec-nav a:hover{border-color:var(--en-acc)}
+.enx .sec-nav a.on{border-color:var(--en-acc);color:var(--en-acc)}
+.enx .card{scroll-margin-top:110px}
+.enx .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid var(--en-line);vertical-align:middle}
+.enx .badge.official{color:var(--en-ok);border-color:color-mix(in srgb,var(--en-ok) 55%,var(--en-line))}
+.enx .badge.practice{color:var(--en-acc);border-color:color-mix(in srgb,var(--en-acc) 55%,var(--en-line))}
+.enx .badge.need{color:var(--en-warn);border-color:color-mix(in srgb,var(--en-warn) 55%,var(--en-line))}
+.enx .skill{font-size:10.5px;color:var(--muted);border:1px dashed var(--en-line);border-radius:999px;padding:1px 7px}
+.enx .q{border:1px solid var(--en-line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.enx .qh{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap}
+.enx .qn{flex:0 0 26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--en-acc) 22%,transparent);color:#d7ccff;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800}
+.enx .opts{display:grid;gap:8px}
+.enx .opt{font-family:inherit;text-align:start;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:11px;
+  border:1px solid var(--en-line);background:var(--bg-soft,var(--card));color:var(--text);cursor:pointer;font-size:13.8px;line-height:1.7}
+.enx .opt:hover{border-color:var(--en-acc)}
+.enx .opt .k{flex:0 0 22px;height:22px;border-radius:7px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800}
+.enx .opt.right{border-color:var(--en-ok);background:color-mix(in srgb,var(--en-ok) 12%,transparent)}
+.enx .opt.wrong{border-color:var(--en-bad);background:color-mix(in srgb,var(--en-bad) 12%,transparent)}
+.enx .explain{display:block;margin-top:10px;font-size:13.2px;line-height:1.9;color:#B9C4DE;border-top:1px dashed var(--en-line);padding-top:9px}
+.enx .explain[hidden]{display:none!important}
+.enx .explain .why-bad{margin-top:6px;color:var(--muted)}
+.enx .say{font-family:inherit;font-size:12px;padding:2px 7px;border-radius:7px;border:1px solid var(--en-line);background:var(--bg-soft,var(--card));color:var(--muted);cursor:pointer}
+.enx .say:hover{border-color:var(--en-acc);color:var(--text)}
+.enx table{width:100%;border-collapse:collapse;font-size:13.4px}
+.enx th,.enx td{text-align:start;padding:8px;border-bottom:1px solid var(--en-line);vertical-align:top;line-height:1.75}
+.enx th{color:var(--muted);font-size:12.5px;font-weight:800}
+.enx .note{font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:8px}
+.enx .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.enx .grid2{grid-template-columns:1fr}}
+/* تصحيح الحوار */
+.enx .fix{border:1px solid var(--en-line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.enx .fix .orig,.enx .fix .corr{padding:9px 12px;border-radius:10px;margin:6px 0;font-size:14px;line-height:1.7}
+.enx .fix .orig{background:color-mix(in srgb,var(--en-bad) 10%,transparent);border:1px solid color-mix(in srgb,var(--en-bad) 35%,var(--en-line))}
+.enx .fix .corr{background:color-mix(in srgb,var(--en-ok) 10%,transparent);border:1px solid color-mix(in srgb,var(--en-ok) 35%,var(--en-line))}
+.enx .fix .lbl{font-size:11.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:2px}
+.enx .rule{font-size:13px;line-height:1.8}
+.enx .rule b{color:var(--en-acc)}
+/* القراءة: split view */
+.enx .reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.enx .reading{grid-template-columns:1fr}}
+.enx .passage{position:sticky;top:110px;max-height:calc(100vh - 140px);overflow:auto;background:var(--card);border:1px solid var(--en-line);border-radius:14px;padding:14px;direction:ltr;text-align:left;line-height:1.9;font-size:14px}
+@media(max-width:900px){.enx .passage{position:fixed;inset:auto 8px 8px 8px;max-height:52vh;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
+ .enx .passage.open{display:block}}
+.enx .passage h4{margin:0 0 8px;font-size:14.5px}
+.enx .passage p{margin:0 0 10px}
+.enx .passage .tgt{background:color-mix(in srgb,var(--en-warn) 28%,transparent);border-radius:4px;padding:0 2px}
+.enx .passage .tgt.pron{background:color-mix(in srgb,var(--en-acc) 28%,transparent)}
+.enx .passage .tgt.on{outline:2px solid var(--en-warn)}
+.enx .ptoggle{display:none}
+@media(max-width:900px){.enx .ptoggle{display:inline-block}}
+.enx .mini{font-size:12px;color:var(--muted)}
+/* ورقة الإجابة */
+.enx .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-top:8px}
+.enx .bub{font-family:inherit;border:1px solid var(--en-line);background:var(--card);border-radius:9px;padding:6px 4px;font-size:11.5px;color:var(--muted);cursor:pointer;text-align:center;line-height:1.35}
+.enx .bub.done{background:color-mix(in srgb,var(--en-ok) 16%,transparent);border-color:color-mix(in srgb,var(--en-ok) 50%,var(--en-line));color:var(--text)}
+.enx .bub.flag{border-color:var(--en-warn);color:var(--en-warn)}
+.enx .bub.cur{outline:2px solid var(--en-acc)}
+.enx .exam-bar{position:sticky;top:112px;z-index:25;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--en-line);border-radius:12px;padding:8px 10px;margin:10px 0}
+.enx .timer{font-variant-numeric:tabular-nums;font-weight:800;direction:ltr}
+.enx .timer.low{color:var(--en-bad)}
+.enx .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.enx .res div{border:1px solid var(--en-line);border-radius:10px;padding:8px 10px;font-size:12.5px}
+.enx .res b{display:block;font-size:18px;color:var(--en-acc)}
+.enx .path{display:grid;gap:10px}
+.enx .lvl{border:1px solid var(--en-line);border-radius:12px;padding:12px;background:var(--card)}
+.enx .lvl .bar{height:7px;border-radius:999px;background:var(--bg-soft,var(--card));overflow:hidden;margin-top:8px}
+.enx .lvl .bar i{display:block;height:100%;background:var(--en-acc)}
+.enx .hidden{display:none!important}
+.enx .tag{font-size:11px;color:var(--muted);border:1px solid var(--en-line);border-radius:6px;padding:0 5px}
+@media print{.enx .sec-nav,.enx .exam-bar,.enx .ptoggle{display:none!important}}
+/* منع الفيض الأفقي على الموبايل */
+.enx table{table-layout:fixed;width:100%}
+.enx th,.enx td{overflow-wrap:anywhere;word-break:break-word}
+.enx .card{overflow-x:auto}
+.enx .passage p{overflow-wrap:anywhere}
+@media(max-width:520px){
+  .enx .hero h1{font-size:26px}
+  .enx .res{grid-template-columns:1fr 1fr}
+  .enx .sheet{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+}
+
+/* أزرار النطق (بطيء/عادي) + YouGlish */
+.enx .say-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.enx .say-row .spk{font-family:inherit;font-size:11px;font-weight:700;padding:5px 8px;border-radius:8px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--en-acc) 34%,transparent);
+  background:color-mix(in srgb,var(--en-acc) 12%,transparent);color:var(--text)}
+.enx .say-row .spk:active{transform:scale(.96)}
+.enx .say-row .yg{font-size:11px;padding:5px 8px;border-radius:8px;text-decoration:none;
+  border:1px solid var(--en-line);background:var(--bg-soft,var(--card));color:var(--muted)}

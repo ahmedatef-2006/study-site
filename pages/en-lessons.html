@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دروس الإنجليزي ٠٩–١٥ — منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%237C5CFF'/><text x='50' y='68' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif'>EN</text></svg>">
+<link rel="stylesheet" href="../assets/css/app.css?v=9">
+<link rel="stylesheet" href="../assets/css/en.css?v=1">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="last-lecture-en.html">آخر محاضرة</a><a href="english.html">الإنجليزي</a><a href="review.html">اللي غلطت فيه</a><a href="login.html">دخول</a></nav>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">◐</button>
+</div></header>
+<main class="wrap enx">
+  <section class="hero" style="padding-bottom:8px">
+    <span class="eyebrow">● إنجليزي — دروس ٠٩ إلى ١٥</span>
+    <h1>شرح دروس الإنجليزي <span class="grad">٠٩–١٥</span></h1>
+    <p class="lead">كل درس: ملخص، شرح بالمصري والإنجليزي، أمثلة محلولة من ملف الدكتور، تمارين وإجاباتها، كلمات ونطق، واختبار قصير. أي جزء مش له مصدر أصلي متوسم <span class="badge need">مستني المصدر</span>.</p>
+  </section>
+  <div id="enlessons"><div class="card"><p class="note">بنجهّز الدروس…</p></div></div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>الشرح من إعدادنا، وملفات المادة هي المرجع.</span></div></footer>
+<script src="../assets/js/data.js?v=10"></script>
+<script src="../assets/js/app.js?v=9"></script>
+<script src="../assets/js/en/data-lessons.js?v=1"></script>
+<script>
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function L(t){ return '<span dir="ltr" class="en">'+esc(t)+'</span>'; }
+  function badge(s){ return s==='official'?'<span class="badge official">مؤكد من الملف</span>':(s==='need'?'<span class="badge need">مستني المصدر</span>':'<span class="badge practice">تدريب أصلي</span>'); }
+  var box=document.getElementById('enlessons');
+  var h='';
+  EN.lessons.forEach(function(l){
+    h+='<div class="card" id="enL'+l.n+'"><h2>الدرس '+l.n+' — '+esc(l.title)+' '+badge(l.source)+'</h2>';
+    h+='<p class="mini">المصدر: '+L(esc((l.file||'').split('/').pop()))+' · الصفحات '+esc(l.pages||'—')+'</p>';
+    h+='<p>'+esc(l.summary_ar)+'</p>';
+    if(l.summary_en) h+='<p class="mini">'+L(esc(l.summary_en))+'</p>';
+    if(l.explain_ar&&l.explain_ar.length){
+      h+='<h3>الشرح</h3><ul>';
+      l.explain_ar.forEach(function(p){ h+='<li>'+esc(p)+'</li>'; });
+      h+='</ul>';
+    }
+    if(l.examples&&l.examples.length){
+      h+='<h3>أمثلة محلولة</h3><table><thead><tr><th>الأصل</th><th>الأكاديمي</th><th>ليه</th></tr></thead><tbody>';
+      l.examples.forEach(function(e){ h+='<tr><td>'+L(esc(e.orig))+'</td><td>'+L(esc(e.corr))+'</td><td>'+esc(e.why)+'</td></tr>'; });
+      h+='</tbody></table>';
+    }
+    if(l.answers&&l.answers.length){
+      h+='<details><summary>تمارين وإجاباتها ('+l.answers.length+')</summary><ol>';
+      l.answers.forEach(function(a){ h+='<li>'+esc(a)+'</li>'; });
+      h+='</ol>'+(l.answers_note?'<p class="note">'+esc(l.answers_note)+'</p>':'')+'</details>';
+    }
+    if(l.words&&l.words.length){
+      h+='<h3>كلمات ونطق</h3><table><thead><tr><th>الكلمة</th><th>IPA</th><th>المعنى</th></tr></thead><tbody>';
+      l.words.forEach(function(w){ h+='<tr><td><b>'+L(esc(w[0]))+'</b> <button class="say" data-w="'+esc(w[0])+'">🔊</button></td><td class="ipa">'+esc(w[1])+'</td><td>'+esc(w[2])+'</td></tr>'; });
+      h+='</tbody></table>';
+    }
+    if(l.quiz&&l.quiz.length){
+      h+='<h3>اختبر نفسك</h3>';
+      l.quiz.forEach(function(q,qi){
+        h+='<div class="q"><div class="qh"><span class="qn">'+(qi+1)+'</span><div>'+L(esc(q.q))+'</div></div><div class="opts">';
+        q.o.forEach(function(o,k){ h+='<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[k]+'</span><span>'+L(esc(o))+'</span></button>'; });
+        h+='</div><div class="explain" hidden>'+esc(q.w)+'</div></div>';
+      });
+    }
+    if(l.link) h+='<p><a class="chip" href="'+esc(l.link)+'">افتح البنك كامل / المحاكاة</a></p>';
+    if(l.source==='need') h+='<p class="note">محتاج: صور واضحة أو نص من الكتاب، وبعدها يتحول لصفحة شرح كاملة بنفس القالب.</p>';
+    h+='</div>';
+  });
+  box.innerHTML=h;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('.opt'); if(!b) return;
+    var q=b.closest('.q'); if(q.dataset.done) return; q.dataset.done='1';
+    var a=+q.querySelector('.opt').getAttribute('data-a'), k=+b.getAttribute('data-k');
+    q.querySelectorAll('.opt').forEach(function(o){ if(+o.getAttribute('data-k')===a) o.classList.add('right'); else if(+o.getAttribute('data-k')===k) o.classList.add('wrong'); });
+    q.querySelector('.explain').hidden=false;
+  });
+  box.addEventListener('click',function(e){
+    var s=e.target.closest('.say[data-w]'); if(!s||!('speechSynthesis' in window)) return;
+    try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(s.getAttribute('data-w')); u.lang='en-US'; u.rate=.9; speechSynthesis.speak(u); }catch(err){}
+  });
+})();
+</script>
+</body></html>

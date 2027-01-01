@@ -860,9 +860,9 @@ window.CONTENT_INDEX = {
     "guideMcq": 0,
     "guideWritten": 0,
     "pdfBank": 0,
-    "englishBank": 123,
+    "englishBank": 138,
     "mathBank": 0,
-    "uniqueMcq": 223,
+    "uniqueMcq": 238,
     "uniqueTf": 25,
     "uniqueWritten": 1,
     "uniqueShort": 1,
@@ -875,7 +875,7 @@ window.CONTENT_INDEX = {
       "qa": 0
      },
      "english": {
-      "mcq": 89,
+      "mcq": 104,
       "tf": 25,
       "written": 0,
       "qa": 0
@@ -883,8 +883,8 @@ window.CONTENT_INDEX = {
     }
    },
    "questions": {
-    "total": 249,
-    "mcq": 223,
+    "total": 264,
+    "mcq": 238,
     "tf": 25,
     "written": 1,
     "short": 1,
@@ -1028,9 +1028,9 @@ window.CONTENT_INDEX = {
   "guideMcq": 690,
   "guideWritten": 115,
   "pdfBank": 120,
-  "englishBank": 123,
+  "englishBank": 138,
   "mathBank": 157,
-  "uniqueMcq": 1382,
+  "uniqueMcq": 1397,
   "uniqueTf": 30,
   "uniqueWritten": 118,
   "uniqueQa": 157,
@@ -1061,13 +1061,13 @@ window.CONTENT_INDEX = {
     "qa": 157
    },
    "english": {
-    "mcq": 89,
+    "mcq": 104,
     "tf": 25,
     "written": 0,
     "qa": 0
    }
   },
-  "questions": 1687,
+  "questions": 1702,
   "typeConflicts": 0,
   "duplicates": 17,
   "duplicatesExact": 6

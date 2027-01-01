@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دروس الإنجليزي ٠٩–١٥ — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%237C5CFF'/><text x='50' y='68' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif'>EN</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=9">
+<link rel="stylesheet" href="../assets/css/app.css?v=10">
 <link rel="stylesheet" href="../assets/css/en.css?v=1">
 </head>
 <body>
@@ -29,9 +29,28 @@
 <script>
 (function(){
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  /* ترتيب عرض ثابت لكل سؤال: مش دايماً الإجابة الأولانية، والإجابة مربوطة بنص الخيار */
+  function orderOf(q, salt){
+    var keys=q.o.map(function(_,k){return k;});
+    var src=String(q.q||'')+'|'+(salt||''), h=2166136261;
+    for(var j=0;j<src.length;j++){ h^=src.charCodeAt(j); h=Math.imul(h,16777619)>>>0; }
+    function rnd(){ h=(Math.imul(h,1664525)+1013904223)>>>0; return h/4294967296; }
+    for(var k=keys.length-1;k>0;k--){ var r=Math.floor(rnd()*(k+1)), t=keys[k]; keys[k]=keys[r]; keys[r]=t; }
+    return keys;
+  }
+  /* تسجيل الخطأ في «اللي غلطت فيه» بنفس شكل en/app.js (review.html بيقرا en.rev) */
+  function addError(item){
+    var rev={};
+    try{ rev=JSON.parse(localStorage.getItem('en.rev')||'{}')||{}; }catch(e){ rev={}; }
+    var cur=rev[item.id]||{ id:item.id, skill:item.skill, q:item.q, correct:item.correct, w:item.w, right:0, t:Date.now() };
+    cur.right=0; cur.t=Date.now();
+    rev[item.id]=cur;
+    try{ localStorage.setItem('en.rev', JSON.stringify(rev)); }catch(e){}
+  }
   function L(t){ return '<span dir="ltr" class="en">'+esc(t)+'</span>'; }
   function badge(s){ return s==='official'?'<span class="badge official">مؤكد من الملف</span>':(s==='need'?'<span class="badge need">مستني المصدر</span>':'<span class="badge practice">تدريب أصلي</span>'); }
   var box=document.getElementById('enlessons');
+  var QREF={};
   var h='';
   EN.lessons.forEach(function(l){
     h+='<div class="card" id="enL'+l.n+'"><h2>الدرس '+l.n+' — '+esc(l.title)+' '+badge(l.source)+'</h2>';
@@ -61,8 +80,9 @@
     if(l.quiz&&l.quiz.length){
       h+='<h3>اختبر نفسك</h3>';
       l.quiz.forEach(function(q,qi){
-        h+='<div class="q"><div class="qh"><span class="qn">'+(qi+1)+'</span><div>'+L(esc(q.q))+'</div></div><div class="opts">';
-        q.o.forEach(function(o,k){ h+='<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[k]+'</span><span>'+L(esc(o))+'</span></button>'; });
+        var key='en-l'+l.n+':'+qi; QREF[key]=q;
+        h+='<div class="q" data-key="'+key+'" data-ln="'+l.n+'"><div class="qh"><span class="qn">'+(qi+1)+'</span><div>'+L(esc(q.q))+'</div></div><div class="opts">';
+        orderOf(q,'en-l'+l.n+':'+qi).forEach(function(k,pos){ h+='<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[pos]+'</span><span>'+L(esc(q.o[k]))+'</span></button>'; });
         h+='</div><div class="explain" hidden>'+esc(q.w)+'</div></div>';
       });
     }
@@ -77,6 +97,11 @@
     var a=+q.querySelector('.opt').getAttribute('data-a'), k=+b.getAttribute('data-k');
     q.querySelectorAll('.opt').forEach(function(o){ if(+o.getAttribute('data-k')===a) o.classList.add('right'); else if(+o.getAttribute('data-k')===k) o.classList.add('wrong'); });
     q.querySelector('.explain').hidden=false;
+    var ref=QREF[q.getAttribute('data-key')];
+    if(ref && k!==a){
+      addError({ id:q.getAttribute('data-key'), skill:'Lesson '+q.getAttribute('data-ln'),
+        q:ref.q, correct:ref.o[ref.a], w:ref.w||'' });
+    }
   });
   box.addEventListener('click',function(e){
     var s=e.target.closest('.say[data-w]'); if(!s||!('speechSynthesis' in window)) return;

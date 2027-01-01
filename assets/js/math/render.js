@@ -125,13 +125,13 @@
   /* ---------- الأسئلة ---------- */
   /* ترتيب عشوائي ثابت لكل سؤال: نفس السؤال بنفس الترتيب كل مرة، لكن مش دايماً الإجابة الأولانية */
   function order(q,i){
-    var keys = q.o.map(function(o,k){
-      var s = (q.q||'') + '|' + i + '|' + k, h = 0;
-      for(var j=0;j<s.length;j++){ h = (h*31 + s.charCodeAt(j)) % 100003; }
-      return {k:k, h:h};
-    });
-    keys.sort(function(a,b){ return a.h - b.h || a.k - b.k; });
-    return keys.map(function(x){ return x.k; });
+    /* FNV-1a + LCG: الترتيب ثابت لكل سؤال (عشان الإجابات المحفوظة) لكن مش مرتبط بترتيب البيانات */
+    var a = q.o.map(function(o,k){ return k; });
+    var src = String(q.q||'') + '|' + i, s = 2166136261;
+    for(var j=0;j<src.length;j++){ s ^= src.charCodeAt(j); s = Math.imul(s, 16777619) >>> 0; }
+    function rnd(){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }
+    for(var k=a.length-1;k>0;k--){ var r = Math.floor(rnd()*(k+1)), t=a[k]; a[k]=a[r]; a[r]=t; }
+    return a;
   }
   function mcq(){
     if(!L.mcq || !L.mcq.length) return '';

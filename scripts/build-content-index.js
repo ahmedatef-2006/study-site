@@ -1,0 +1,293 @@
+#!/usr/bin/env node
+/* ===== مولّد فهرس المحتوى =====
+   بيقرا ملفات المحتوى الحقيقية (data.js · quizzes.js · lessons.js · بنوك الشرح · بنك ملف IT)
+   ويطلع assets/js/content-index.js: كل رقم معروض على الموقع بيتحسب من هنا.
+   التشغيل:  node scripts/build-content-index.js
+   الفحص:    node scripts/check-content.js   (بيفشل لو الملف قديم أو الأرقام متعارضة) */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const exists = (p) => fs.existsSync(path.join(ROOT, p));
+
+/* ---------- تحميل بيانات الموقع في بيئة معزولة ---------- */
+function loadSite() {
+  const files = ['assets/js/data.js', 'assets/js/quizzes.js', 'assets/js/lessons.js', 'assets/js/it/bank.js'];
+  for (const f of fs.readdirSync(path.join(ROOT, 'assets/js/en')).sort()) {
+    if (/\.js$/.test(f) && f !== 'app.js') files.push('assets/js/en/' + f);
+  }
+  for (const dir of ['prog', 'data', 'it']) {
+    for (const f of fs.readdirSync(path.join(ROOT, 'assets/js', dir)).sort()) {
+      if (/^lec-.*\.js$/.test(f)) files.push('assets/js/' + dir + '/' + f);
+    }
+  }
+  const src = 'var window = globalThis;\n' + files.map(read).join('\n;\n');
+  const ctx = { console };
+  vm.createContext(ctx);
+  vm.runInNewContext(src + `
+    ;globalThis.__SITE = {
+      SUBJECTS: SUBJECTS, QUIZZES: QUIZZES, LESSONS: LESSONS, DEADLINES: DEADLINES,
+      PROG: window.PROG || {}, DATA: window.DATA || {}, IT: window.IT || {},
+      IT_BANK: window.IT_BANK || [], EN: window.EN || {}
+    };`, ctx);
+  return ctx.__SITE;
+}
+
+/* ---------- توحيد نص السؤال للمقارنة ---------- */
+function norm(t) {
+  return String(t == null ? '' : t)
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[^\u0621-\u064A0-9a-zA-Z ]/g, ' ')
+    .replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+/* ---------- تصنيف نوع السؤال ---------- */
+function typeOf(q) {
+  if (!q) return null;
+  var t = String(q.t || q.type || '').toLowerCase();
+  if (t === 'short') return 'short';
+  if (t === 'written') return 'written';
+  if (/true|false|tf|صح|غلط/.test(t)) return 'tf';
+  if (Array.isArray(q.answers) && !Array.isArray(q.o)) return 'written';
+  if (Array.isArray(q.o) && q.o.length === 2) {
+    var opts = q.o.map(function (x) { return String(x).trim().toLowerCase(); });
+    if (opts.indexOf('true') > -1 && opts.indexOf('false') > -1) return 'tf';
+  }
+  if (Array.isArray(q.o) && q.o.length > 1) return 'mcq';
+  return 'written';
+}
+
+/* ---------- خريطة الترقيم الرسمي ----------
+   data.js بيرقّم الملفات (وفيهم توتوريال ولاب)، والدليل بيرقّم الوحدات.
+   الجدول ده بيوصل الاتنين: مفتاح = n في data.js، القيمة = رقم الوحدة في الدليل. */
+const UNIT_MAP = {
+  data: { '01': 1, '02': 2, '04': 3, '05': 4, '06': 5, '06b': 6, '07': 7 },
+  it: { '01': 1, '02': 2, '05': 5, '06': 6, '07': 8 },
+  programming: { '01': 1, '02': 2, '03': 3, '04': 4, '05': 5, '06': 6, '07': 7, '08': 8 }
+};
+const GUIDE_PREFIX = { data: 'data', it: 'it', programming: 'prog' };
+
+const KIND_OF = [
+  ['توتوريال', 'tutorial'], ['سكشن', 'section'], ['لاب', 'lab'], ['تمارين', 'sheet'],
+  ['ملخص', 'summary'], ['مراجعة', 'summary'], ['كويز', 'quiz'], ['امتحان', 'mock'],
+  ['تسليم', 'assignment'], ['داتا سيت', 'dataset'], ['مرجع', 'reference'],
+  ['كتاب', 'book'], ['تدريب', 'drill'], ['محاضرة', 'lecture']
+];
+function kindOf(meta) {
+  const m = String(meta || '');
+  for (const [ar, en] of KIND_OF) if (m.indexOf(ar) > -1) return en;
+  return 'lecture';
+}
+
+/* ---------- بناء الفهرس ---------- */
+function build() {
+  const S = loadSite();
+  const guideBanks = { programming: S.PROG, data: S.DATA, it: S.IT };
+  const guideIndex = { programming: S.PROG_INDEX, data: S.DATA_INDEX, it: S.IT_INDEX };
+  const out = { subjects: {}, totals: {}, duplicates: [] };
+  const seenQ = new Map();
+  out.typeConflicts = out.typeConflicts || [];
+  out.duplicatesExact = out.duplicatesExact || [];          // نسخة مطابقة: نفس النص + نفس الإجابة
+  const totals = {
+    subjects: 0, files: 0, lectures: 0, tutorials: 0, labs: 0, sheets: 0, summaries: 0, other: 0,
+    explanations: 0, guideUnits: 0, quizBanks: 0, quizMcq: 0, quizWritten: 0,
+    guideMcq: 0, guideWritten: 0, pdfBank: 0, englishBank: 0, uniqueMcq: 0, uniqueTf: 0, uniqueWritten: 0
+  };
+
+  /* قاعدة التكرار المعتمدة:
+     - بصمة السؤال = نص مطبّع + المادة (subject) — نفس النص في مادتين مختلفتين مش تكرار.
+     - كل سؤالين بنفس النص المطبّع في نفس المادة بيتحسبوا مرة واحدة (عشان الطالب مياخدهمش مرتين).
+     - duplicates = نفس النص بخيارات أو إجابة مختلفة (١٧ حالة) — دي اللي بتتحسب "مكرر" في التقرير.
+     - duplicatesExact = نفس النص + نفس الإجابة + نفس عدد الخيارات (٦ حالات) — نسخة مطابقة. */
+  const optSig = (q) => {
+    if (!q || !Array.isArray(q.o)) return '';
+    const opts = q.o.map((x) => String(x == null ? '' : x).trim().toLowerCase()).sort().join('|');
+    const ans = typeof q.a === 'number' && q.o[q.a] != null ? norm(q.o[q.a]) : '';
+    return opts + '#' + ans + '#' + (typeof q.a === 'number' ? 'choice' : 'text') + '#' + q.o.length;
+  };
+  const addQuestion = (subject, where, text, kind, bucket, src, q) => {
+    const k = subject + '\u0001' + norm(text);
+    if (!norm(text)) return false;
+    const sig = optSig(q);
+    if (seenQ.has(k)) {
+      const prev = seenQ.get(k);
+      /* نفس السؤال بنوعين مختلفين = عدّ مزدوج محتمل — بنسجّله ونحسبه مرة واحدة بالنوع الأول */
+      if (prev.kind !== kind) {
+        out.typeConflicts.push({ subject, text: String(text).slice(0, 90), first: prev.where, firstKind: prev.kind, again: where, againKind: kind });
+        return false;
+      }
+      const pa = prev.sig.split('#'), pb = sig.split('#');
+      const sameOpts = pa[0] === pb[0], sameAns = pa[1] === pb[1] && pa[1] !== '', sameCount = pa[3] === pb[3];
+      const rec = { subject, first: prev.where, again: where, kind, sameOpts, sameAns, sameCount, text: String(text).slice(0, 90) };
+      /* duplicates = نفس النص بخيارات/إجابة مختلفة (بيتحسب مرة واحدة)
+         duplicatesExact = نفس النص + نفس الإجابة + نفس عدد الخيارات (نسخة مطابقة) */
+      if (sameAns && sameCount) out.duplicatesExact.push(rec); else out.duplicates.push(rec);
+      return false;
+    }
+    seenQ.set(k, { where, kind, sig });
+    if (bucket) {
+      const t = kind === 'tf' ? 'tf' : (kind === 'written' || kind === 'short') ? 'written' : 'mcq';
+      if (t === 'tf') bucket.uniqueTf++;
+      else if (t === 'written') bucket.uniqueWritten++;
+      else bucket.uniqueMcq++;
+      if (kind === 'short') bucket.uniqueShort++;
+      const bySrc = bucket.sources[src || 'other'] = bucket.sources[src || 'other'] || { mcq: 0, tf: 0, written: 0 };
+      bySrc[t]++;
+    }
+    return true;
+  };
+
+  for (const s of S.SUBJECTS) {
+    const sub = { id: s.id, name: s.name, units: [], guideOnly: [], counts: {}, questions: {} };
+    const c = {
+      files: 0, lectures: 0, tutorials: 0, labs: 0, sheets: 0, summaries: 0, other: 0,
+      explanations: 0, guideUnits: 0, quizBanks: 0, quizMcq: 0, quizWritten: 0,
+      guideMcq: 0, guideWritten: 0, pdfBank: 0, englishBank: 0,
+      uniqueMcq: 0, uniqueTf: 0, uniqueWritten: 0, uniqueShort: 0, sources: {}
+    };
+    const map = UNIT_MAP[s.id] || {};
+    const prefix = GUIDE_PREFIX[s.id] || null;
+
+    /* ملفات المادة من data.js */
+    s.lectures.forEach((l) => {
+      const kind = kindOf(l.meta);
+      const L = S.LESSONS[s.id + ':' + l.n];
+      const hasLesson = !!(L && !L.needs_input && (L.concepts || []).length);
+      const bank = (S.QUIZZES[s.id] || {})[l.n] || [];
+      const quizMcq = bank.filter((q) => q.t !== 'short').length;
+      const quizWritten = bank.filter((q) => q.t === 'short').length;
+      const unit = map[l.n] || null;
+      const guideHref = (prefix && unit) ? 'pages/' + prefix + '-' + String(unit).padStart(2, '0') + '.html' : null;
+      c.files++;
+      if (kind === 'lecture') c.lectures++;
+      else if (kind === 'tutorial') c.tutorials++;
+      else if (kind === 'lab') c.labs++;
+      else if (kind === 'sheet' || kind === 'drill') c.sheets++;
+      else if (kind === 'summary') c.summaries++;
+      else c.other++;
+      if (hasLesson) c.explanations++;
+      if (bank.length) c.quizBanks++;
+      c.quizMcq += quizMcq; c.quizWritten += quizWritten;
+      bank.forEach((q, i) => {
+        addQuestion(s.id, s.id + '/' + l.n + '#' + i, q.q, typeOf(q), c, 'quizzes', q);
+      });
+      sub.units.push({
+        n: l.n, unit, title: l.title, kind, file: l.file,
+        guide: guideHref && exists(guideHref) ? guideHref : null,
+        lesson: hasLesson, quiz: bank.length, quizMcq, quizWritten
+      });
+    });
+    (s.extra || []).forEach((e) => {
+      const kind = kindOf(e.meta);
+      c.files++;
+      if (kind === 'summary') c.summaries++; else c.other++;
+    });
+
+    /* بنك صفحات الشرح + الوحدات اللي ملهاش ملف في data.js */
+    const bank = guideBanks[s.id];
+    if (bank) {
+      const unitsWithFile = new Set(sub.units.map((u) => u.unit).filter(Boolean));
+      Object.keys(bank).sort().forEach((n) => {
+        const L = bank[n];
+        c.guideUnits++;
+        (L.mcq || []).forEach((q, i) => {
+          addQuestion(s.id, s.id + '/guide-' + n + '#' + i, q.q, typeOf(q), c, 'guide', q);
+          c.guideMcq++;
+        });
+        (L.written || []).forEach((w, i) => {
+          const text = w.q || w.title || w.prompt || '';
+          addQuestion(s.id, s.id + '/guide-' + n + '/w' + i, text, 'written', c, 'guide', w);
+          c.guideWritten++;
+        });
+        const unitNo = +n;
+        if (!unitsWithFile.has(unitNo)) {
+          const href = 'pages/' + (GUIDE_PREFIX[s.id] || s.id) + '-' + n + '.html';
+          sub.guideOnly.push({ unit: unitNo, title: L.title || '', href: exists(href) ? href : null, mcq: (L.mcq || []).length });
+        }
+      });
+    }
+
+    /* بنك ملف IT (١٢٠ سؤال من ملف الدكتور) */
+    if (s.id === 'it' && Array.isArray(S.IT_BANK) && S.IT_BANK.length) {
+      c.pdfBank = S.IT_BANK.length;
+      S.IT_BANK.forEach((q, i) => {
+        addQuestion('it', 'it/pdf-bank#' + i, q.q, typeOf(q), c, 'pdf', q);
+      });
+    }
+
+    /* بنك قسم الإنجليزي (assets/js/en): امتحان + ١٥ سؤال + قطع قراءة + كويزات الدروس */
+    if (s.id === 'english' && S.EN) {
+      const E = S.EN;
+      const enSub = { uniqueMcq: 0, uniqueTf: 0, uniqueWritten: 0 };
+      let before = 0;
+      const push = (where, q, i) => {
+        if (!q || !q.q) return;
+        before++;
+        addQuestion('english', where + '#' + i, q.q, typeOf(q), c, 'english', q);
+      };
+      (E.examBank || []).forEach((q, i) => push('english/exam-bank', q, i));
+      (E.q15 || []).forEach((q, i) => push('english/review-15', q, i));
+      (E.reading || []).forEach((r) => (r.qs || []).forEach((q, i) => push('english/reading-' + r.id, q, i)));
+      (E.lessons || []).forEach((l) => (l.quiz || []).forEach((q, i) => push('english/lesson-' + l.n, q, i)));
+      c.englishBank = before;
+    }
+
+    sub.counts = c;
+    sub.questions = {
+      total: c.uniqueMcq + c.uniqueTf + c.uniqueWritten,
+      mcq: c.uniqueMcq,
+      tf: c.uniqueTf,
+      written: c.uniqueWritten,
+      short: c.uniqueShort || 0
+    };
+    out.subjects[s.id] = sub;
+    totals.subjects++;
+    for (const k of Object.keys(c)) if (k in totals) totals[k] += c[k];
+  }
+
+  totals.uniqueMcq = 0; totals.uniqueTf = 0; totals.uniqueWritten = 0; totals.uniqueShort = 0; totals.sources = {};
+  Object.values(out.subjects).forEach((s) => {
+    totals.uniqueMcq += s.questions.mcq; totals.uniqueTf += s.questions.tf; totals.uniqueWritten += s.questions.written;
+    totals.uniqueShort += (s.questions.short || 0);
+    Object.entries(s.counts.sources || {}).forEach(([src, m]) => {
+      const agg = totals.sources[src] = totals.sources[src] || { mcq: 0, tf: 0, written: 0 };
+      agg.mcq += m.mcq || 0; agg.tf += m.tf || 0; agg.written += m.written || 0;
+    });
+  });
+  totals.questions = totals.uniqueMcq + totals.uniqueTf + totals.uniqueWritten;
+  totals.typeConflicts = (out.typeConflicts || []).length;
+  totals.duplicates = (out.duplicates || []).length;
+  totals.duplicatesExact = (out.duplicatesExact || []).length;
+  out.totals = totals;
+  return out;
+}
+
+function render(index) {
+  return '/* ملف مولّد من scripts/build-content-index.js — متعدّلش بإيد. */\n' +
+    'window.CONTENT_INDEX = ' + JSON.stringify(index, null, 1) + ';\n';
+}
+
+if (require.main === module) {
+  const index = build();
+  const body = render(index);
+  const target = path.join(ROOT, 'assets/js/content-index.js');
+  if (process.argv.includes('--print')) {
+    process.stdout.write(body);
+  } else {
+    fs.writeFileSync(target, body);
+    const t = index.totals;
+    console.log('wrote assets/js/content-index.js');
+    console.log('subjects', t.subjects, '| files', t.files, '| lectures', t.lectures, '| tutorials', t.tutorials, '| labs', t.labs);
+    console.log('explanations', t.explanations, '| guide units', t.guideUnits);
+    console.log('questions unique', t.questions, '(mcq', t.uniqueMcq, '+ tf', t.uniqueTf, '+ written', t.uniqueWritten, 'منها إجابة قصيرة', t.uniqueShort, ')');
+  console.log('by source', JSON.stringify(t.sources));
+  console.log('type conflicts', t.typeConflicts);
+    console.log('duplicates found', index.duplicates.length);
+  }
+}
+
+module.exports = { build, norm, render };

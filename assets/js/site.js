@@ -137,7 +137,7 @@
     dataset: 'داتا سيت', reference: 'مرجع', book: 'كتاب المادة', drill: 'تدريب'
   };
   var KIND_MIN = { lecture: 20, tutorial: 15, section: 15, lab: 25, sheet: 10, summary: 12, drill: 10, quiz: 8, mock: 30, assignment: 20, dataset: 10, reference: 8, book: 20 };
-  var CORE_KINDS = { lecture: 1, tutorial: 1 };
+  var CORE_KINDS = { lecture: 1 };
 
   function kindOf(meta) {
     var m = String(meta || '');
@@ -171,36 +171,51 @@
   function quizHref(sid, n) { return (IN_PAGES ? '' : 'pages/') + 'quiz.html?s=' + sid + '&l=' + n; }
   function subjectHref(sid) { return (IN_PAGES ? '' : 'pages/') + sid + '.html'; }
   function examHref(sid) { return (IN_PAGES ? '' : 'pages/') + 'exam.html?s=' + sid; }
+  /* صفحات المحاكاة المخصصة (إنجليزي/برمجة) وإلا المحاكاة العامة */
+  var SIM_PAGE = { english: 'exam-english.html', programming: 'exam-programming.html' };
+  function simHref(sid) { return (IN_PAGES ? '' : 'pages/') + (SIM_PAGE[sid] || ('exam.html?s=' + sid)); }
 
   /* صفحات ليلة الامتحان الجاهزة (بتتضاف هنا لما الصفحة تتنشر) */
   var NIGHT = { data: 'pages/data-exam.html' };
 
+  /* صفحات الدليل المتخصص لكل مادة (لو موجودة) */
+  var GUIDE_HUB = { programming: 'pages/prog.html', it: 'pages/it-guide.html', data: 'pages/data-guide.html' };
+  var PDF_BANK = { it: 'pages/it-bank.html' };
+  function contentIndex() { return (typeof window.CONTENT_INDEX !== 'undefined') ? window.CONTENT_INDEX : null; }
+
   var _cache = null;
   function build() {
     if (_cache) return _cache;
-    var out = { subjects: [], totals: { files: 0, lectures: 0, lessons: 0, quizzes: 0, questions: 0, written: 0, explainedLectures: 0, minutes: 0 } };
+    var idx = contentIndex();
+    var out = {
+      subjects: [],
+      totals: { files: 0, lectures: 0, tutorials: 0, labs: 0, lessons: 0, quizzes: 0, questions: 0, mcq: 0, tf: 0, written: 0, minutes: 0, guideUnits: 0 }
+    };
     subjects().forEach(function (s) {
       var qz = quizzes()[s.id] || {};
+      var ic = idx && idx.subjects[s.id] ? idx.subjects[s.id] : null;
+      var unitOf = {}, guideOf = {};
+      if (ic) ic.units.forEach(function (u) { unitOf[u.n] = u.unit; guideOf[u.n] = u.guide; });
       var items = [], lec = 0, les = 0, lesCore = 0, qcount = 0, written = 0, mins = 0, files = 0;
       s.lectures.forEach(function (l) {
         var L = lessonFor(s.id, l.n);
         var Q = quizFor(s.id, l.n);
         var item = {
-          sid: s.id, n: l.n, title: l.title, file: l.file, meta: l.meta || '',
+          sid: s.id, n: l.n, unit: unitOf[l.n] || null, title: l.title, file: l.file, meta: l.meta || '',
           kind: l.kind || kindOf(l.meta),
           pages: (L && L.source && L.source.pages) || '',
-          guide: l.guide || null,
+          guide: l.guide || guideOf[l.n] || null,
           lesson: !!L, quiz: Q ? Q.length : 0,
           reviewed: (L && L.reviewed) || '',
           summary: (L && L.summary_ar) || ''
         };
         item.core = !!CORE_KINDS[item.kind];
-        item.state = item.lesson && item.quiz ? 'full' : (item.lesson || item.quiz ? 'partial' : 'file-only');
+        item.state = (item.lesson || item.guide) && item.quiz ? 'full' : ((item.lesson || item.guide) || item.quiz ? 'partial' : 'file-only');
         item.minutes = minutesFor(item);
         items.push(item);
         files++; mins += item.minutes;
         if (item.core) lec++;
-        if (L) { les++; out.totals.explainedLectures++; if (item.core) lesCore++; }
+        if (L || item.guide) { les++; if (item.core) lesCore++; }
         if (Q) { qcount += Q.length; Q.forEach(function (q) { if (q.t === 'short') written++; }); }
       });
       (s.extra || []).forEach(function (e) {
@@ -212,27 +227,61 @@
         items.push(item); files++; mins += item.minutes;
       });
       var exam = examFor(s.id);
-      var mockAvailable = Object.keys(qz).length > 0;
+      var c = ic ? ic.counts : null;
+      var counts = {
+        files: c ? c.files : files,
+        lectures: c ? c.lectures : lec,
+        tutorials: c ? c.tutorials : 0,
+        labs: c ? c.labs : 0,
+        sheets: c ? c.sheets : 0,
+        summaries: c ? c.summaries : 0,
+        explanations: c ? (c.guideUnits || c.explanations) : les,
+        lessonPages: c ? c.explanations : les,
+        guideUnits: c ? c.guideUnits : 0,
+        quizBanks: c ? c.quizBanks : Object.keys(qz).filter(function (k) { return qz[k] && qz[k].length; }).length,
+        quizMcq: c ? c.quizMcq : (qcount - written),
+        quizWritten: c ? c.quizWritten : written,
+        guideMcq: c ? c.guideMcq : 0,
+        guideWritten: c ? c.guideWritten : 0,
+        pdfBank: c ? c.pdfBank : 0,
+        englishBank: c ? (c.englishBank || 0) : 0,
+        mcq: c ? c.uniqueMcq : (qcount - written),
+        tf: c ? (c.uniqueTf || 0) : 0,
+        written: c ? c.uniqueWritten : written,
+        questions: c ? (c.uniqueMcq + (c.uniqueTf || 0) + c.uniqueWritten) : qcount
+      };
       var sub = {
         id: s.id, name: s.name, en: s.en, code: s.code, accent: s.accent, icon: s.icon,
         blurb: s.blurb, keywords: s.keywords || '', exam: exam, items: items,
         lectures: items.filter(function (i) { return i.core; }),
         files: items.filter(function (i) { return !i.core; }),
-        quizLectures: Object.keys(qz).filter(function (k) { return qz[k] && qz[k].length; }).length,
-        mock: mockAvailable ? { questions: Object.keys(qz).reduce(function (a, k) { return a + (qz[k] || []).length; }, 0) } : null,
+        quizLectures: counts.quizBanks,
+        guideOnly: ic ? (ic.guideOnly || []) : [],
+        guideHub: GUIDE_HUB[s.id] || null,
+        pdfBankHref: PDF_BANK[s.id] || null,
+        mock: counts.quizBanks ? { questions: counts.quizMcq + counts.quizWritten } : null,
         night: NIGHT[s.id] || null,
         extras: {
           lastHour: s.id === 'english' || s.id === 'programming',
           lastLecture: s.id === 'english',
           nightBefore: !!NIGHT[s.id],
-          guide: items.filter(function (i) { return i.guide; }).length > 0 || s.id === 'programming' || s.id === 'it'
+          guide: !!GUIDE_HUB[s.id]
         },
-        totals: { files: files, lectures: lec, lessons: les, lessonsCore: lesCore, questions: qcount, written: written, minutes: mins }
+        counts: counts,
+        totals: {
+          files: counts.files, lectures: counts.lectures, lessons: counts.explanations, lessonsCore: lesCore,
+          questions: counts.questions, mcq: counts.mcq, tf: counts.tf, written: counts.written,
+          quizMcq: counts.quizMcq, quizWritten: counts.quizWritten, guideMcq: counts.guideMcq, guideWritten: counts.guideWritten,
+          quizzes: counts.quizBanks, minutes: mins
+        }
       };
-      sub.totals.quizzes = sub.quizLectures;
       out.subjects.push(sub);
-      out.totals.files += files; out.totals.lectures += lec; out.totals.lessons += les;
-      out.totals.questions += qcount; out.totals.written += written; out.totals.minutes += mins;
+      out.totals.files += counts.files; out.totals.lectures += counts.lectures;
+      out.totals.tutorials += counts.tutorials; out.totals.labs += counts.labs;
+      out.totals.lessons += counts.explanations; out.totals.questions += counts.questions;
+      out.totals.mcq += counts.mcq; out.totals.tf += counts.tf; out.totals.written += counts.written;
+      out.totals.guideUnits += counts.guideUnits; out.totals.minutes += mins;
+      out.totals.quizzes += counts.quizBanks;
     });
     _cache = out;
     return out;
@@ -351,7 +400,7 @@
             title: KIND_LABEL[l.kind] + ' ' + l.n + ': ' + l.title,
             sub: s.name + ' · فاضل ' + days + ' يوم على الامتحان · ≈' + l.minutes + ' دقيقة',
             minutes: l.minutes,
-            href: l.lesson ? lessonHref(s.id, l.n) : fileUrl(s.id, l.file),
+            href: l.guide || (l.lesson ? lessonHref(s.id, l.n) : fileUrl(s.id, l.file)),
             quizHref: l.quiz ? quizHref(s.id, l.n) : null,
             cta: l.lesson ? 'افتح الشرح' : 'افتح الملف'
           });
@@ -373,7 +422,7 @@
         tasks.push({
           id: s.id + '|' + l.n, kind: 'lecture', accent: s.accent,
           title: KIND_LABEL[l.kind] + ' ' + l.n + ': ' + l.title, sub: s.name + ' · ابدأ من هنا · ≈' + l.minutes + ' دقيقة',
-          minutes: l.minutes, href: l.lesson ? lessonHref(s.id, l.n) : fileUrl(s.id, l.file),
+          minutes: l.minutes, href: l.guide || (l.lesson ? lessonHref(s.id, l.n) : fileUrl(s.id, l.file)),
           quizHref: l.quiz ? quizHref(s.id, l.n) : null, cta: 'ابدأ'
         });
       });
@@ -397,13 +446,45 @@
     var c = checkMap(); c[sid + ':' + n] = 1; LS.set('check', c);
   }
 
+  /* فحص الأعداد المعروضة مقابل المحسوبة — بيرجّع {ok, mismatches} */
+  function verify() {
+    var bad = [];
+    var idx = contentIndex();
+    var b = build();
+    if (!idx) return { ok: false, mismatches: ['content-index.js مش محمّل'] };
+    var t = idx.totals;
+    if (b.totals.files !== t.files) bad.push('الملفات: معروض ' + b.totals.files + ' · محسوب ' + t.files);
+    if (b.totals.questions !== t.questions) bad.push('الأسئلة: معروض ' + b.totals.questions + ' · محسوب ' + t.questions);
+    if (b.totals.lessons !== t.explanations) bad.push('الشروحات: معروض ' + b.totals.lessons + ' · محسوب ' + t.explanations);
+    if (b.subjects.length !== t.subjects) bad.push('المواد: معروض ' + b.subjects.length + ' · محسوب ' + t.subjects);
+    var st = document.getElementById('stats');
+    if (st) {
+      var txt = st.textContent.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+      [t.subjects, t.files, t.questions, t.explanations].forEach(function (n) {
+        if (txt.indexOf(String(n)) === -1) bad.push('الرئيسية: الرقم ' + n + ' مش ظاهر في شريط الأعداد');
+      });
+    }
+    var root = document.getElementById('subject');
+    if (root) {
+      var sub = b.subjects.filter(function (x) { return x.id === root.dataset.subject; })[0];
+      var pills = [].map.call(document.querySelectorAll('.sh-meta .pill'), function (x) { return x.textContent; }).join(' ');
+      if (sub) {
+        var c = sub.counts;
+        if (pills.indexOf(String(c.files)) === -1) bad.push('صفحة المادة: عدد الملفات ' + c.files + ' مش ظاهر');
+        if (pills.indexOf(String(sub.totals.questions)) === -1) bad.push('صفحة المادة: عدد الأسئلة ' + sub.totals.questions + ' مش ظاهر');
+      }
+    }
+    return { ok: !bad.length, mismatches: bad };
+  }
+
   window.HUB = {
+    verify: verify,
     LS: LS, NAV: NAV, NAV_MORE: NAV_MORE, renderNav: renderNav, currentId: currentId,
     href: hrefOf, inPages: IN_PAGES,
     subjById: subjById, examFor: examFor, nextExam: nextExam, examStart: examStart, examEnd: examEnd,
     daysTo: daysTo, fmtDate: fmtDate, fmtTime: fmtTime, humanLeft: humanLeft,
     build: build, updates: updates,
-    subjectHref: subjectHref, lessonHref: lessonHref, quizHref: quizHref, examHref: examHref, fileUrl: fileUrl,
+    subjectHref: subjectHref, lessonHref: lessonHref, quizHref: quizHref, examHref: examHref, simHref: simHref, fileUrl: fileUrl,
     KIND_LABEL: KIND_LABEL,
     study: {
       stateOf: stateOf, quizResult: quizResult, readAt: readAt, reviewCount: reviewCount,

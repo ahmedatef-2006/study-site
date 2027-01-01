@@ -1,4 +1,9 @@
 /* ===== بنك الأسئلة ===== */
+/* المصدر والموضوع لكل سؤال:
+   src  = "page"  رقم الصفحة في p (وحدات المحاضرات) · "bank" السؤال تابع لبنك ملف ref · "official" مرجع مؤكد في بنك الإنجليزي · "needs-source" مفيش مصدر
+   ref  = الملف المرجعي (أو null)
+   topic= مصفوفة مواضيع من قائمة موحّدة لكل مادة. "needs-review" معناها إن الموضوع لسه محتاج تصنيف يدوي
+   ملاحظة: مفيش رقم صفحة اتكتب بالتخمين — الصفحة موجودة في p للسؤال الأصلي بس. */
 const QUIZZES = {
  "programming": {
   "01": [
@@ -11,7 +16,12 @@ const QUIZZES = {
      "جهاز كمبيوتر"
     ],
     "a": 0,
-    "w": "الخوارزمية خطوات واضحة، منتهية، ومنطقية — مش شرط تكون كود."
+    "w": "الخوارزمية خطوات واضحة، منتهية، ومنطقية — مش شرط تكون كود.",
+    "topic": [
+     "خوارزمية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    },
    {
     "q": "أول خطوة في حل مشكلة برمجية؟",
@@ -22,7 +32,12 @@ const QUIZZES = {
      "تسمية المتغيرات"
     ],
     "a": 1,
-    "w": "الفهم والتحليل قبل أي كود."
+    "w": "الفهم والتحليل قبل أي كود.",
+    "topic": [
+     "تعليق"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    },
    {
     "q": "الـ Flowchart بيستخدم إيه؟",
@@ -33,7 +48,12 @@ const QUIZZES = {
      "جداول"
     ],
     "a": 1,
-    "w": "معيّن للقرار، مستطيل للعملية، متوازي للمدخل/المخرج."
+    "w": "معيّن للقرار، مستطيل للعملية، متوازي للمدخل/المخرج.",
+    "topic": [
+     "مخطط انسيابي"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    },
    {
     "q": "أي خاصية مش من خصائص الخوارزمية؟",
@@ -44,7 +64,12 @@ const QUIZZES = {
      "الفاعلية"
     ],
     "a": 2,
-    "w": "الغموض عكس المطلوب في أي خوارزمية."
+    "w": "الغموض عكس المطلوب في أي خوارزمية.",
+    "topic": [
+     "خوارزمية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    },
    {
     "q": "خطوات الخوارزمية لازم تكون…",
@@ -55,7 +80,12 @@ const QUIZZES = {
      "طويلة"
     ],
     "a": 0,
-    "w": "الوضوح والتحديد والترتيب من خصائص الخوارزمية."
+    "w": "الوضوح والتحديد والترتيب من خصائص الخوارزمية.",
+    "topic": [
+     "خوارزمية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    },
    {
     "q": "الـ Pseudocode بيشبه إيه؟",
@@ -66,7 +96,12 @@ const QUIZZES = {
      "كود بايثون جاهز"
     ],
     "a": 0,
-    "w": "Pseudocode خطوات مكتوبة بلغة عادية قبل ما تكتب الكود."
+    "w": "Pseudocode خطوات مكتوبة بلغة عادية قبل ما تكتب الكود.",
+    "topic": [
+     "دالة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    },
    {
     "q": "شكل القرار (condition) في الـ Flowchart؟",
@@ -77,7 +112,12 @@ const QUIZZES = {
      "بيضاوي"
     ],
     "a": 0,
-    "w": "المعيّن للقرار، والمستطيل للعملية، والمتوازي أضلاع للمدخل والمخرج."
+    "w": "المعيّن للقرار، والمستطيل للعملية، والمتوازي أضلاع للمدخل والمخرج.",
+    "topic": [
+     "مخطط انسيابي"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    },
    {
     "q": "طريقة الـ 5 Whys بتستخدم في إيه؟",
@@ -88,7 +128,12 @@ const QUIZZES = {
      "قياس سرعة الكود"
     ],
     "a": 0,
-    "w": "بتسأل «ليه» خمس مرات لحد ما توصل للسبب الحقيقي."
+    "w": "بتسأل «ليه» خمس مرات لحد ما توصل للسبب الحقيقي.",
+    "topic": [
+     "تعليق"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    },
    {
     "q": "الـ Sequence في الحل معناه إيه؟",
@@ -99,7 +144,12 @@ const QUIZZES = {
      "تجاهل الخطوات"
     ],
     "a": 0,
-    "w": "الترتيب الطبيعي: كل خطوة بعد اللي قبلها."
+    "w": "الترتيب الطبيعي: كل خطوة بعد اللي قبلها.",
+    "topic": [
+     "الجمل الشرطية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/01-problem-solving-algorithms.pdf"
    }
   ],
   "02": [
@@ -112,7 +162,13 @@ const QUIZZES = {
      "تعمل ملف"
     ],
     "a": 1,
-    "w": "input() للقراءة وprint() للطباعة."
+    "w": "input() للقراءة وprint() للطباعة.",
+    "topic": [
+     "متغير",
+     "تعليق"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "المتغير في بايثون؟",
@@ -123,7 +179,13 @@ const QUIZZES = {
      "ملف"
     ],
     "a": 0,
-    "w": "المتغير اسم مربوط بقيمة قابلة للتغيير."
+    "w": "المتغير اسم مربوط بقيمة قابلة للتغيير.",
+    "topic": [
+     "متغير",
+     "تعليق"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "إزاي بنكتب تعليق؟",
@@ -134,7 +196,13 @@ const QUIZZES = {
      "/* */"
     ],
     "a": 2,
-    "w": "بايثون بتستخدم # للتعليق. التلات علامات \u0027\u0027\u0027 بتعمل نص (docstring) مش تعليق."
+    "w": "بايثون بتستخدم # للتعليق. التلات علامات ''' بتعمل نص (docstring) مش تعليق.",
+    "topic": [
+     "متغير",
+     "تعليق"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "أي اسم متغير صالح؟",
@@ -145,7 +213,12 @@ const QUIZZES = {
      "class"
     ],
     "a": 2,
-    "w": "مايبدأش برقم، ممنوع الشرطة، ومش كلمة محجوزة."
+    "w": "مايبدأش برقم، ممنوع الشرطة، ومش كلمة محجوزة.",
+    "topic": [
+     "متغير"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "بايثون بتتنفذ عن طريق إيه؟",
@@ -156,7 +229,12 @@ const QUIZZES = {
      "Linker"
     ],
     "a": 0,
-    "w": "بايثون مفسّرة (interpreter) مش بتترجم الملف كله قبل التنفيذ."
+    "w": "بايثون مفسّرة (interpreter) مش بتترجم الملف كله قبل التنفيذ.",
+    "topic": [
+     "تعليق"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "أي نوع من دول Low-level language؟",
@@ -167,7 +245,12 @@ const QUIZZES = {
      "JavaScript"
     ],
     "a": 0,
-    "w": "لغة الآلة قريبة من الهاردوير، وبايثون وجافا High-level."
+    "w": "لغة الآلة قريبة من الهاردوير، وبايثون وجافا High-level.",
+    "topic": [
+     "الإزاحة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "input() بترجّع النوع إيه؟",
@@ -178,7 +261,12 @@ const QUIZZES = {
      "bool"
     ],
     "a": 0,
-    "w": "دايمًا بترجع نص، ولو عايز رقم لازم int() أو float()."
+    "w": "دايمًا بترجع نص، ولو عايز رقم لازم int() أو float().",
+    "topic": [
+     "نوع البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "اسم المتغير ينفع يبدأ بإيه؟",
@@ -189,7 +277,12 @@ const QUIZZES = {
      "علامة @"
     ],
     "a": 0,
-    "w": "مينفعش يبدأ برقم، وباقي الاسم حروف وأرقام و_ بس."
+    "w": "مينفعش يبدأ برقم، وباقي الاسم حروف وأرقام و_ بس.",
+    "topic": [
+     "متغير"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "del x بتعمل إيه؟",
@@ -200,7 +293,13 @@ const QUIZZES = {
      "تحوّله لنص"
     ],
     "a": 0,
-    "w": "بعد del مينفعش تستخدم x تاني."
+    "w": "بعد del مينفعش تستخدم x تاني.",
+    "topic": [
+     "متغير",
+     "تعليق"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    },
    {
     "q": "بايثون بتعرف نوع المتغير إمتى؟",
@@ -211,7 +310,12 @@ const QUIZZES = {
      "مبتعرفوش خالص"
     ],
     "a": 0,
-    "w": "Dynamically typed: النوع بيتحدد من القيمة وقت التشغيل."
+    "w": "Dynamically typed: النوع بيتحدد من القيمة وقت التشغيل.",
+    "topic": [
+     "متغير"
+    ],
+    "src": "bank",
+    "ref": "files/programming/02-intro-to-python.pdf"
    }
   ],
   "03": [
@@ -224,7 +328,12 @@ const QUIZZES = {
      "bool"
     ],
     "a": 1,
-    "w": "أي كسر عشري float."
+    "w": "أي كسر عشري float.",
+    "topic": [
+     "نوع البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "q": "نتيجة \"5\" + \"3\"؟",
@@ -235,7 +344,13 @@ const QUIZZES = {
      "5 3"
     ],
     "a": 1,
-    "w": "الاتنين نص فبيتدمجوا."
+    "w": "الاتنين نص فبيتدمجوا.",
+    "topic": [
+     "نوع البيانات",
+     "أولوية المعاملات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "q": "المعامل // بيعمل إيه؟",
@@ -246,7 +361,13 @@ const QUIZZES = {
      "الأس"
     ],
     "a": 1,
-    "w": "// قسمة صحيحة و% باقي و** أس."
+    "w": "// قسمة صحيحة و% باقي و** أس.",
+    "topic": [
+     "نوع البيانات",
+     "أولوية المعاملات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "q": "ناتج 2 ** 3؟",
@@ -257,7 +378,13 @@ const QUIZZES = {
      "9"
     ],
     "a": 1,
-    "w": "** هي الأس: 2×2×2=8."
+    "w": "** هي الأس: 2×2×2=8.",
+    "topic": [
+     "نوع البيانات",
+     "أولوية المعاملات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "t": "tf",
@@ -267,7 +394,13 @@ const QUIZZES = {
      "خطأ"
     ],
     "a": 0,
-    "w": "الجملة صح: نص + رقم = TypeError، لازم تحويل النوع الأول (زي int(\"5\") + 3)."
+    "w": "الجملة صح: نص + رقم = TypeError، لازم تحويل النوع الأول (زي int(\"5\") + 3).",
+    "topic": [
+     "نوع البيانات",
+     "أولوية المعاملات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "t": "short",
@@ -275,7 +408,13 @@ const QUIZZES = {
     "answers": [
      "%"
     ],
-    "w": "% باقي القسمة، و// القسمة الصحيحة."
+    "w": "% باقي القسمة، و// القسمة الصحيحة.",
+    "topic": [
+     "نوع البيانات",
+     "أولوية المعاملات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "q": "أي نوع من دول Immutable؟",
@@ -286,7 +425,12 @@ const QUIZZES = {
      "Dictionary"
     ],
     "a": 0,
-    "w": "Tuple وstr وint ثابتة، والقوائم والمجموعات والديكشنري بتتعدل."
+    "w": "Tuple وstr وint ثابتة، والقوائم والمجموعات والديكشنري بتتعدل.",
+    "topic": [
+     "نوع البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "q": "ناتج 2 + 3 * 4؟",
@@ -297,7 +441,12 @@ const QUIZZES = {
      "9"
     ],
     "a": 0,
-    "w": "الضرب قبل الجمع في ترتيب العمليات."
+    "w": "الضرب قبل الجمع في ترتيب العمليات.",
+    "topic": [
+     "أولوية المعاملات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "q": "أي مقارنة بترجّع True؟",
@@ -308,7 +457,12 @@ const QUIZZES = {
      "3 > 7"
     ],
     "a": 0,
-    "w": ">= بتقبل التساوي."
+    "w": ">= بتقبل التساوي.",
+    "topic": [
+     "نوع البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    },
    {
     "q": "الـ f-string بيتكتب إزاي؟",
@@ -319,7 +473,12 @@ const QUIZZES = {
      "\"{total}\"f"
     ],
     "a": 0,
-    "w": "حرف f قبل علامة التنصيص والقيم بين {}."
+    "w": "حرف f قبل علامة التنصيص والقيم بين {}.",
+    "topic": [
+     "مراكم"
+    ],
+    "src": "bank",
+    "ref": "files/programming/03-data-types-expressions-operators.pdf"
    }
   ],
   "04": [
@@ -332,7 +491,13 @@ const QUIZZES = {
      "الاتنين إسناد"
     ],
     "a": 1,
-    "w": "== بترجع True/False."
+    "w": "== بترجع True/False.",
+    "topic": [
+     "الجمل الشرطية",
+     "الإزاحة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "ناتج 5 > 3 and 2 > 7؟",
@@ -343,7 +508,12 @@ const QUIZZES = {
      "None"
     ],
     "a": 1,
-    "w": "and محتاجة الشرطين صح."
+    "w": "and محتاجة الشرطين صح.",
+    "topic": [
+     "نوع البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "إمتى نستخدم elif؟",
@@ -354,7 +524,12 @@ const QUIZZES = {
      "للطباعة"
     ],
     "a": 0,
-    "w": "elif بتجرّب شرط تاني بعد if."
+    "w": "elif بتجرّب شرط تاني بعد if.",
+    "topic": [
+     "الجمل الشرطية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "الإزاحة بعد if في بايثون؟",
@@ -365,7 +540,13 @@ const QUIZZES = {
      "بالأقواس"
     ],
     "a": 1,
-    "w": "بايثون بتعتمد على الإزاحة مش الأقواس."
+    "w": "بايثون بتعتمد على الإزاحة مش الأقواس.",
+    "topic": [
+     "الجمل الشرطية",
+     "الإزاحة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "في سلسلة if/elif، لو أكتر من شرط True؟",
@@ -376,7 +557,12 @@ const QUIZZES = {
      "else بيتنفذ"
     ],
     "a": 0,
-    "w": "أول True يكسب والباقي بيتخطى."
+    "w": "أول True يكسب والباقي بيتخطى.",
+    "topic": [
+     "الجمل الشرطية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "إزاي بنكتب if قصيرة في سطر واحد (ternary)؟",
@@ -387,7 +573,12 @@ const QUIZZES = {
      "if: grade = \"ناجح\""
     ],
     "a": 0,
-    "w": "Ternary: القيمة لو صح if الشرط else القيمة لو غلط."
+    "w": "Ternary: القيمة لو صح if الشرط else القيمة لو غلط.",
+    "topic": [
+     "الجمل الشرطية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "خطأ ترتيب الشروط بيحصل لما…",
@@ -398,7 +589,12 @@ const QUIZZES = {
      "تستخدم >="
     ],
     "a": 0,
-    "w": "الأخص الأول: score >= 90 قبل score >= 60."
+    "w": "الأخص الأول: score >= 90 قبل score >= 60.",
+    "topic": [
+     "الجمل الشرطية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "الإزاحة (indentation) المتفق عليها في بايثون كام مسافة؟",
@@ -409,7 +605,13 @@ const QUIZZES = {
      "مسافة واحدة"
     ],
     "a": 0,
-    "w": "4 مسافات لكل مستوى، ولازم تكون ثابتة في نفس الكتلة."
+    "w": "4 مسافات لكل مستوى، ولازم تكون ثابتة في نفس الكتلة.",
+    "topic": [
+     "الجمل الشرطية",
+     "الإزاحة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "عايز تقارن قيمة واحدة بحالات كتير (زي يوم الأسبوع)؟",
@@ -420,7 +622,12 @@ const QUIZZES = {
      "def"
     ],
     "a": 0,
-    "w": "match-case زي switch في لغات تانية."
+    "w": "match-case زي switch في لغات تانية.",
+    "topic": [
+     "دالة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    },
    {
     "q": "الـ else في if-else بيتنفذ إمتى؟",
@@ -431,7 +638,12 @@ const QUIZZES = {
      "لما الشرط فيه خطأ كتابة"
     ],
     "a": 0,
-    "w": "else مالوش شرط، بيتنفذ لما كل اللي قبله False."
+    "w": "else مالوش شرط، بيتنفذ لما كل اللي قبله False.",
+    "topic": [
+     "الجمل الشرطية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/04-condition-statements.pdf"
    }
   ],
   "05": [
@@ -444,7 +656,12 @@ const QUIZZES = {
      "أرقام عشوائية"
     ],
     "a": 1,
-    "w": "بتقف قبل stop."
+    "w": "بتقف قبل stop.",
+    "topic": [
+     "حلقة for"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "for i in range(3) كام تكرار؟",
@@ -455,7 +672,12 @@ const QUIZZES = {
      "1"
     ],
     "a": 1,
-    "w": "0,1,2 يعني 3 مرات."
+    "w": "0,1,2 يعني 3 مرات.",
+    "topic": [
+     "حلقة for"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "break بتعمل إيه؟",
@@ -466,7 +688,13 @@ const QUIZZES = {
      "توقف البرنامج"
     ],
     "a": 0,
-    "w": "continue هي اللي بتتخطى التكرار الحالي."
+    "w": "continue هي اللي بتتخطى التكرار الحالي.",
+    "topic": [
+     "حلقة for",
+     "مراكم"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "الحلقة while بتستمر طول ما…",
@@ -477,7 +705,12 @@ const QUIZZES = {
      "في break"
     ],
     "a": 0,
-    "w": "بتقف لما الشرط يبقى False."
+    "w": "بتقف لما الشرط يبقى False.",
+    "topic": [
+     "الجمل الشرطية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "range(2, 11, 2) بتولّد؟",
@@ -488,7 +721,12 @@ const QUIZZES = {
      "0,2,4,...,10"
     ],
     "a": 0,
-    "w": "الـ step = 2، والـ stop مش بيتضمن."
+    "w": "الـ step = 2، والـ stop مش بيتضمن.",
+    "topic": [
+     "تقطيع"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "range(10, 0) من غير step بتولّد إيه؟",
@@ -499,7 +737,13 @@ const QUIZZES = {
      "10 لـ0"
     ],
     "a": 0,
-    "w": "الـ step الافتراضي +1، فمش هيتحرك ناحية الصفر."
+    "w": "الـ step الافتراضي +1، فمش هيتحرك ناحية الصفر.",
+    "topic": [
+     "حلقة for",
+     "مراكم"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "الـ Counter معناه إيه؟",
@@ -510,7 +754,12 @@ const QUIZZES = {
      "شرط في الحلقة"
     ],
     "a": 0,
-    "w": "Counter بيعدّ التكرارات، والـ Accumulator بيجمع القيم."
+    "w": "Counter بيعدّ التكرارات، والـ Accumulator بيجمع القيم.",
+    "topic": [
+     "مراكم"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "عايز تلف على قائمة بفهرس كل عنصر؟",
@@ -521,7 +770,12 @@ const QUIZZES = {
      "for i in len(lst)"
     ],
     "a": 0,
-    "w": "range(len(lst)) بتديك الفهرس، وlst لوحدها بتديك العناصر."
+    "w": "range(len(lst)) بتديك الفهرس، وlst لوحدها بتديك العناصر.",
+    "topic": [
+     "قائمة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "حلقة جوه حلقة بتتسمى إيه؟",
@@ -532,7 +786,12 @@ const QUIZZES = {
      "Break"
     ],
     "a": 0,
-    "w": "الحلقة الداخلية بتتنفذ كاملة مع كل تكرار للخارجية."
+    "w": "الحلقة الداخلية بتتنفذ كاملة مع كل تكرار للخارجية.",
+    "topic": [
+     "حلقة for"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    },
    {
     "q": "continue بتعمل إيه؟",
@@ -543,7 +802,13 @@ const QUIZZES = {
      "تعيد الحلقة من الأول"
     ],
     "a": 0,
-    "w": "break تخرج من الحلقة، continue تتخطى التكرار الحالي بس."
+    "w": "break تخرج من الحلقة، continue تتخطى التكرار الحالي بس.",
+    "topic": [
+     "حلقة for",
+     "مراكم"
+    ],
+    "src": "bank",
+    "ref": "files/programming/05-loops-and-control-structures.pdf"
    }
   ],
   "06": [
@@ -556,7 +821,12 @@ const QUIZZES = {
      "fun name()"
     ],
     "a": 1,
-    "w": "def ثم الاسم ثم أقواس ونقطتين."
+    "w": "def ثم الاسم ثم أقواس ونقطتين.",
+    "topic": [
+     "دالة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "return بتعمل إيه؟",
@@ -567,7 +837,12 @@ const QUIZZES = {
      "تعرف متغير"
     ],
     "a": 1,
-    "w": "return بترجّع النتيجة."
+    "w": "return بترجّع النتيجة.",
+    "topic": [
+     "دالة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "الـ Parameter هو…",
@@ -578,7 +853,12 @@ const QUIZZES = {
      "اسم الدالة"
     ],
     "a": 1,
-    "w": "الباراميتر في التعريف والأرجيومنت وقت النداء."
+    "w": "الباراميتر في التعريف والأرجيومنت وقت النداء.",
+    "topic": [
+     "نطاق المتغير"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "أهم فايدة للدوال؟",
@@ -589,7 +869,13 @@ const QUIZZES = {
      "تقليل الملفات"
     ],
     "a": 1,
-    "w": "كود قابل لإعادة الاستخدام وأسهل في الصيانة."
+    "w": "كود قابل لإعادة الاستخدام وأسهل في الصيانة.",
+    "topic": [
+     "دالة",
+     "نطاق المتغير"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "الـ Argument هو…",
@@ -600,7 +886,12 @@ const QUIZZES = {
      "اسم الدالة"
     ],
     "a": 0,
-    "w": "Parameter في التعريف، Argument وقت النداء."
+    "w": "Parameter في التعريف، Argument وقت النداء.",
+    "topic": [
+     "نطاق المتغير"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "دالة من غير return بترجّع إيه؟",
@@ -611,7 +902,12 @@ const QUIZZES = {
      "خطأ"
     ],
     "a": 0,
-    "w": "مفيش return يعني القيمة None."
+    "w": "مفيش return يعني القيمة None.",
+    "topic": [
+     "دالة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "def greet(name=\"Student\") — ده إيه؟",
@@ -622,7 +918,12 @@ const QUIZZES = {
      "Syntax error"
     ],
     "a": 0,
-    "w": "قيمة افتراضية بتستخدم لو مبعتتش الوسيط."
+    "w": "قيمة افتراضية بتستخدم لو مبعتتش الوسيط.",
+    "topic": [
+     "متغير"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "الفرق بين print و return؟",
@@ -633,7 +934,12 @@ const QUIZZES = {
      "print بترجّع قيمة"
     ],
     "a": 0,
-    "w": "print للمخرجات على الشاشة، return للقيمة اللي هتستخدمها."
+    "w": "print للمخرجات على الشاشة، return للقيمة اللي هتستخدمها.",
+    "topic": [
+     "دالة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "لو استدعيت الدالة قبل تعريفها في الكود؟",
@@ -644,7 +950,12 @@ const QUIZZES = {
      "IndentationError"
     ],
     "a": 0,
-    "w": "def لازم تكون قبل أول استخدام للدالة."
+    "w": "def لازم تكون قبل أول استخدام للدالة.",
+    "topic": [
+     "دالة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    },
    {
     "q": "المتغير اللي بيتعرّف جوه الدالة بيكون…",
@@ -655,7 +966,12 @@ const QUIZZES = {
      "مشترك بين كل الدوال"
     ],
     "a": 0,
-    "w": "المتغير المحلي موجود جوه الدالة بس."
+    "w": "المتغير المحلي موجود جوه الدالة بس.",
+    "topic": [
+     "نطاق المتغير"
+    ],
+    "src": "bank",
+    "ref": "files/programming/06-functions-and-modular-programming.pdf"
    }
   ],
   "07": [
@@ -668,7 +984,12 @@ const QUIZZES = {
      "file(\"f.txt\")"
     ],
     "a": 0,
-    "w": "r قراءة وw كتابة وa إضافة."
+    "w": "r قراءة وw كتابة وa إضافة.",
+    "topic": [
+     "الفتح الآمن"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    },
    {
     "q": "الوضع \"w\" لو الملف موجود؟",
@@ -679,7 +1000,12 @@ const QUIZZES = {
      "بيمنع الكتابة"
     ],
     "a": 1,
-    "w": "w بيمسح المحتوى القديم."
+    "w": "w بيمسح المحتوى القديم.",
+    "topic": [
+     "نمط فتح الملف"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    },
    {
     "q": "ليه with open؟",
@@ -690,7 +1016,12 @@ const QUIZZES = {
      "بيضغط"
     ],
     "a": 1,
-    "w": "بيضمن الإغلاق حتى لو حصل خطأ."
+    "w": "بيضمن الإغلاق حتى لو حصل خطأ.",
+    "topic": [
+     "الفتح الآمن"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    },
    {
     "q": "readlines() بترجّع؟",
@@ -701,7 +1032,12 @@ const QUIZZES = {
      "أول سطر"
     ],
     "a": 1,
-    "w": "list كل عنصر سطر."
+    "w": "list كل عنصر سطر.",
+    "topic": [
+     "قائمة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    },
    {
     "q": "الوضع \"a\" بيعمل إيه؟",
@@ -712,7 +1048,12 @@ const QUIZZES = {
      "يعمل ملف جديد دايمًا"
     ],
     "a": 0,
-    "w": "append بيضيف، والوضع w بيمسح ويكتب من الأول."
+    "w": "append بيضيف، والوضع w بيمسح ويكتب من الأول.",
+    "topic": [
+     "نمط فتح الملف"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    },
    {
     "q": "read() بترجّع إيه؟",
@@ -723,7 +1064,13 @@ const QUIZZES = {
      "عدد الأسطر"
     ],
     "a": 0,
-    "w": "readlines() هي اللي بترجع قائمة بالأسطر."
+    "w": "readlines() هي اللي بترجع قائمة بالأسطر.",
+    "topic": [
+     "نمط فتح الملف",
+     "الفتح الآمن"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    },
    {
     "q": "ليه بنستخدم strip() مع كل سطر؟",
@@ -734,7 +1081,12 @@ const QUIZZES = {
      "تقفل الملف"
     ],
     "a": 0,
-    "w": "كل سطر جاي في آخره \\n، وprint بتضيف سطر جديد كمان."
+    "w": "كل سطر جاي في آخره \\n، وprint بتضيف سطر جديد كمان.",
+    "topic": [
+     "الإزاحة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    },
    {
     "q": "writelines() بتضيف \\n لوحدها؟",
@@ -745,7 +1097,13 @@ const QUIZZES = {
      "بس في ملفات CSV"
     ],
     "a": 0,
-    "w": "writelines بتكتب النصوص زي ما هي من غير ما تضيف سطر جديد."
+    "w": "writelines بتكتب النصوص زي ما هي من غير ما تضيف سطر جديد.",
+    "topic": [
+     "نمط فتح الملف",
+     "الفتح الآمن"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    },
    {
     "q": "لقراءة ملف CSV في بايثون بنستخدم؟",
@@ -756,7 +1114,12 @@ const QUIZZES = {
      "مفيش، read() بس"
     ],
     "a": 0,
-    "w": "مكتبة csv جاهزة جوه بايثون."
+    "w": "مكتبة csv جاهزة جوه بايثون.",
+    "topic": [
+     "الفتح الآمن"
+    ],
+    "src": "bank",
+    "ref": "files/programming/07-file-handling.pdf"
    }
   ],
   "08": [
@@ -769,7 +1132,12 @@ const QUIZZES = {
      "حسب القائمة"
     ],
     "a": 1,
-    "w": "الفهرسة بتبدأ من 0."
+    "w": "الفهرسة بتبدأ من 0.",
+    "topic": [
+     "قائمة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "append() بتعمل إيه؟",
@@ -780,7 +1148,12 @@ const QUIZZES = {
      "تقلب"
     ],
     "a": 0,
-    "w": "insert بتضيف في مكان محدد."
+    "w": "insert بتضيف في مكان محدد.",
+    "topic": [
+     "نمط فتح الملف"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "ناتج lst[1:3]؟",
@@ -791,7 +1164,12 @@ const QUIZZES = {
      "خطأ"
     ],
     "a": 1,
-    "w": "الـ slicing بيقف قبل النهاية."
+    "w": "الـ slicing بيقف قبل النهاية.",
+    "topic": [
+     "تقطيع"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "القوائم في بايثون…",
@@ -802,7 +1180,12 @@ const QUIZZES = {
      "مفيهاش ترتيب"
     ],
     "a": 1,
-    "w": "mutable: تضيف وتحذف وتعدّل."
+    "w": "mutable: تضيف وتحذف وتعدّل.",
+    "topic": [
+     "قائمة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "a.append([4, 5]) على قائمة فيها [1, 2] بتعمل إيه؟",
@@ -813,7 +1196,12 @@ const QUIZZES = {
      "ترمي خطأ"
     ],
     "a": 0,
-    "w": "extend هي اللي بتضيف العناصر واحد واحد."
+    "w": "extend هي اللي بتضيف العناصر واحد واحد.",
+    "topic": [
+     "قائمة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "الفرق بين remove و pop؟",
@@ -824,7 +1212,13 @@ const QUIZZES = {
      "pop بتشيل كل العناصر"
     ],
     "a": 0,
-    "w": "pop كمان بترجع العنصر اللي شالته."
+    "w": "pop كمان بترجع العنصر اللي شالته.",
+    "topic": [
+     "قائمة",
+     "تقطيع"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "lst[-1] بتجيب إيه؟",
@@ -835,7 +1229,12 @@ const QUIZZES = {
      "العنصر اللي قبل الأخير"
     ],
     "a": 0,
-    "w": "الفهرس السالب بيعد من آخر القائمة."
+    "w": "الفهرس السالب بيعد من آخر القائمة.",
+    "topic": [
+     "تقطيع"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "pop() من غير فهرس بتشيل؟",
@@ -846,7 +1245,13 @@ const QUIZZES = {
      "عنصر عشوائي"
     ],
     "a": 0,
-    "w": "الافتراضي إنها تشيل آخر عنصر."
+    "w": "الافتراضي إنها تشيل آخر عنصر.",
+    "topic": [
+     "قائمة",
+     "تقطيع"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "عايز ترتب القائمة نفسها؟",
@@ -857,7 +1262,12 @@ const QUIZZES = {
      "sort(lst)"
     ],
     "a": 0,
-    "w": "sort بتعدل القائمة نفسها، وsorted بترجع قائمة جديدة."
+    "w": "sort بتعدل القائمة نفسها، وsorted بترجع قائمة جديدة.",
+    "topic": [
+     "قائمة"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    },
    {
     "q": "إزاي تتأكد إن عنصر موجود في القائمة؟",
@@ -868,7 +1278,12 @@ const QUIZZES = {
      "if item = lst"
     ],
     "a": 0,
-    "w": "in بترجع True أو False."
+    "w": "in بترجع True أو False.",
+    "topic": [
+     "الجمل الشرطية"
+    ],
+    "src": "bank",
+    "ref": "files/programming/08-lists-manipulations.pdf"
    }
   ]
  },
@@ -883,7 +1298,12 @@ const QUIZZES = {
      "البيانات أصدق"
     ],
     "a": 1,
-    "w": "درجات خام = بيانات؛ متوسط وأعلى درجة = معلومات."
+    "w": "درجات خام = بيانات؛ متوسط وأعلى درجة = معلومات.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    },
    {
     "q": "كم مرحلة في دورة حياة البيانات؟",
@@ -894,7 +1314,12 @@ const QUIZZES = {
      "9"
     ],
     "a": 2,
-    "w": "جمع، تخزين، معالجة، تحليل، مشاركة، أرشفة، حذف."
+    "w": "جمع، تخزين، معالجة، تحليل، مشاركة، أرشفة، حذف.",
+    "topic": [
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    },
    {
     "q": "أول مرحلة في الدورة؟",
@@ -905,7 +1330,13 @@ const QUIZZES = {
      "المشاركة"
     ],
     "a": 1,
-    "w": "الرحلة بتبدأ بالجمع."
+    "w": "الرحلة بتبدأ بالجمع.",
+    "topic": [
+     "بيانات ومعلومات",
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    },
    {
     "q": "آخر مرحلة؟",
@@ -916,7 +1347,13 @@ const QUIZZES = {
      "التخزين"
     ],
     "a": 2,
-    "w": "بعد انتهاء الفايدة بتتأرشف أو تتحذف بأمان."
+    "w": "بعد انتهاء الفايدة بتتأرشف أو تتحذف بأمان.",
+    "topic": [
+     "بيانات ومعلومات",
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    },
    {
     "q": "مرحلة المعالجة في دورة حياة البيانات بتشمل إيه؟",
@@ -927,7 +1364,12 @@ const QUIZZES = {
      "حذف البيانات"
     ],
     "a": 0,
-    "w": "المعالجة بعد الجمع وقبل التحليل: تنظيف وتحويل وتجهيز."
+    "w": "المعالجة بعد الجمع وقبل التحليل: تنظيف وتحويل وتجهيز.",
+    "topic": [
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    },
    {
     "q": "ليه بنوثّق خطوات معالجة البيانات؟",
@@ -938,7 +1380,12 @@ const QUIZZES = {
      "مش مهمة"
     ],
     "a": 0,
-    "w": "التوثيق بيخلي أي حد يقدر يعيد نفس الخطوات ويتحقق من النتيجة."
+    "w": "التوثيق بيخلي أي حد يقدر يعيد نفس الخطوات ويتحقق من النتيجة.",
+    "topic": [
+     "قرار موثّق"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    },
    {
     "q": "التحليل في دورة الحياة معناه؟",
@@ -949,7 +1396,12 @@ const QUIZZES = {
      "ضغط الملفات"
     ],
     "a": 0,
-    "w": "التحليل بيحوّل البيانات لمعلومات تدعم القرار."
+    "w": "التحليل بيحوّل البيانات لمعلومات تدعم القرار.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    },
    {
     "q": "التخزين في دورة الحياة بيضمن إيه؟",
@@ -960,7 +1412,12 @@ const QUIZZES = {
      "تحويل الصيغ بس"
     ],
     "a": 0,
-    "w": "التخزين بيحفظ البيانات للاستخدام والرجوع بعدين."
+    "w": "التخزين بيحفظ البيانات للاستخدام والرجوع بعدين.",
+    "topic": [
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    },
    {
     "q": "لو دورة حياة البيانات اتخطّت مرحلة الجودة؟",
@@ -971,7 +1428,12 @@ const QUIZZES = {
      "التخزين بيبوظ"
     ],
     "a": 0,
-    "w": "جودة البيانات بتحدد جودة أي تحليل بعدها."
+    "w": "جودة البيانات بتحدد جودة أي تحليل بعدها.",
+    "topic": [
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/01-introduction-to-data-lifecycle.pdf"
    }
   ],
   "02": [
@@ -984,7 +1446,12 @@ const QUIZZES = {
      "تسجيلات صوتية"
     ],
     "a": 1,
-    "w": "صفوف وأعمدة منظمة."
+    "w": "صفوف وأعمدة منظمة.",
+    "topic": [
+     "بيانات مهيكلة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    },
    {
     "q": "JSON بتعتبر بيانات…",
@@ -995,7 +1462,12 @@ const QUIZZES = {
      "نص عادي"
     ],
     "a": 1,
-    "w": "فيها مفاتيح ووسوم لكن مش جدول صارم."
+    "w": "فيها مفاتيح ووسوم لكن مش جدول صارم.",
+    "topic": [
+     "شبه مهيكلة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    },
    {
     "q": "أي نوع كمّي (Numerical)؟",
@@ -1006,7 +1478,13 @@ const QUIZZES = {
      "اللون"
     ],
     "a": 1,
-    "w": "الأرقام اللي بنحسب عليها."
+    "w": "الأرقام اللي بنحسب عليها.",
+    "topic": [
+     "بيانات مهيكلة",
+     "شبه مهيكلة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    },
    {
     "q": "CSV بيخزّن إزاي؟",
@@ -1017,7 +1495,12 @@ const QUIZZES = {
      "ملف صوتي"
     ],
     "a": 0,
-    "w": "سطر لكل سجل وقيم مفصولة بفواصل."
+    "w": "سطر لكل سجل وقيم مفصولة بفواصل.",
+    "topic": [
+     "اختيار الصيغة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    },
    {
     "q": "الصور والفيديوهات بتعتبر بيانات…",
@@ -1028,7 +1511,12 @@ const QUIZZES = {
      "رقمية بس"
     ],
     "a": 0,
-    "w": "مالهاش شكل جدولي منظم زي الجداول."
+    "w": "مالهاش شكل جدولي منظم زي الجداول.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    },
    {
     "q": "XML بيتشبه بـJSON في إيه؟",
@@ -1039,7 +1527,12 @@ const QUIZZES = {
      "كلاهما صورة"
     ],
     "a": 0,
-    "w": "XML وJSON شبه مهيكلين وبيوصفوا البيانات بشكل هرمي."
+    "w": "XML وJSON شبه مهيكلين وبيوصفوا البيانات بشكل هرمي.",
+    "topic": [
+     "شبه مهيكلة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    },
    {
     "q": "البيانات النوعية (Qualitative) مثالها؟",
@@ -1050,7 +1543,12 @@ const QUIZZES = {
      "عدد الطلاب"
     ],
     "a": 0,
-    "w": "النوعية وصفية، والكمية أرقام قابلة للقياس."
+    "w": "النوعية وصفية، والكمية أرقام قابلة للقياس.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    },
    {
     "q": "أي صيغة دي مناسبة أكتر لجداول بسيطة؟",
@@ -1061,7 +1559,12 @@ const QUIZZES = {
      "DOCX"
     ],
     "a": 0,
-    "w": "CSV صفوف وقيم مفصولة بفواصل."
+    "w": "CSV صفوف وقيم مفصولة بفواصل.",
+    "topic": [
+     "اختيار الصيغة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    },
    {
     "q": "البيانات المهيكلة بتنفع مع التحليل ليه؟",
@@ -1072,7 +1575,12 @@ const QUIZZES = {
      "لأنها مش محتاجة تنظيف"
     ],
     "a": 0,
-    "w": "الشكل الجدولي بيسهّل الاستعلام والتحليل."
+    "w": "الشكل الجدولي بيسهّل الاستعلام والتحليل.",
+    "topic": [
+     "بيانات مهيكلة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-data-types-and-formats.pdf"
    }
   ],
   "03": [
@@ -1085,7 +1593,12 @@ const QUIZZES = {
      "قرار"
     ],
     "a": 1,
-    "w": "من غير سياق تفضل بيانات."
+    "w": "من غير سياق تفضل بيانات.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    },
    {
     "q": "متوسط 86.25 ده…",
@@ -1096,7 +1609,12 @@ const QUIZZES = {
      "نوع بيانات"
     ],
     "a": 1,
-    "w": "الحساب حوّل البيانات لمعلومة."
+    "w": "الحساب حوّل البيانات لمعلومة.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    },
    {
     "q": "المعالجة بتشمل؟",
@@ -1107,7 +1625,13 @@ const QUIZZES = {
      "شراء سيرفرات"
     ],
     "a": 0,
-    "w": "تنظيف وتنظيم وتحويل."
+    "w": "تنظيف وتنظيم وتحويل.",
+    "topic": [
+     "السياق",
+     "اختيار الصيغة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    },
    {
     "q": "إيه اللي بيميز البيانات الجيدة؟",
@@ -1118,7 +1642,12 @@ const QUIZZES = {
      "عدد ملفاتها"
     ],
     "a": 1,
-    "w": "الجودة مش الحجم."
+    "w": "الجودة مش الحجم.",
+    "topic": [
+     "أبعاد الجودة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    },
    {
     "q": "إيه الفرق بين البيانات والمعلومات في المثال؟",
@@ -1129,7 +1658,13 @@ const QUIZZES = {
      "الأرقام معلومات"
     ],
     "a": 0,
-    "w": "المعالجة هي اللي بتحوّل البيانات لمعلومات ليها معنى."
+    "w": "المعالجة هي اللي بتحوّل البيانات لمعلومات ليها معنى.",
+    "topic": [
+     "بيانات ومعلومات",
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    },
    {
     "q": "لما نجمع بيانات عن طلاب ونحسب متوسط الدرجات، ده…",
@@ -1140,7 +1675,12 @@ const QUIZZES = {
      "حذف"
     ],
     "a": 0,
-    "w": "حساب المتوسط خطوة معالجة."
+    "w": "حساب المتوسط خطوة معالجة.",
+    "topic": [
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    },
    {
     "q": "البيانات الكاملة والدقيقة والمتسقة توصف بأنها…",
@@ -1151,7 +1691,12 @@ const QUIZZES = {
      "بيانات ضخمة"
     ],
     "a": 0,
-    "w": "أبعاد الجودة: الدقة والاكتمال والاتساق والتفرد."
+    "w": "أبعاد الجودة: الدقة والاكتمال والاتساق والتفرد.",
+    "topic": [
+     "أبعاد الجودة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    },
    {
     "q": "لو نفس الطالب متسجل مرتين في الجدول؟",
@@ -1162,7 +1707,13 @@ const QUIZZES = {
      "بيانات مهيكلة"
     ],
     "a": 0,
-    "w": "التكرار بيخلي التحليل غلط، وبيتحل بـdrop_duplicates."
+    "w": "التكرار بيخلي التحليل غلط، وبيتحل بـdrop_duplicates.",
+    "topic": [
+     "بيانات مهيكلة",
+     "قرار موثّق"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    },
    {
     "q": "بيانات فيها عمود فاضي لنص الصفوف؟",
@@ -1173,7 +1724,12 @@ const QUIZZES = {
      "مش مشكلة"
     ],
     "a": 0,
-    "w": "النقص بيأثر على الاكتمال وجودة التحليل."
+    "w": "النقص بيأثر على الاكتمال وجودة التحليل.",
+    "topic": [
+     "أبعاد الجودة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/02-tutorial-data-types-and-formats.pdf"
    }
   ],
   "04": [
@@ -1186,7 +1742,12 @@ const QUIZZES = {
      "غير مفهومة"
     ],
     "a": 0,
-    "w": "الأولية مباشرة، والثانوية موجودة بالفعل."
+    "w": "الأولية مباشرة، والثانوية موجودة بالفعل.",
+    "topic": [
+     "بيانات أولية وثانوية"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    },
    {
     "q": "أي واحدة مش طريقة جمع بيانات؟",
@@ -1197,7 +1758,12 @@ const QUIZZES = {
      "حذف الملفات"
     ],
     "a": 3,
-    "w": "طرق الجمع: استبيان، مقابلة، ملاحظة، حساسات، API، سحب ويب."
+    "w": "طرق الجمع: استبيان، مقابلة، ملاحظة، حساسات، API، سحب ويب.",
+    "topic": [
+     "اختيار الصيغة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    },
    {
     "q": "الـ Sampling معناه؟",
@@ -1208,7 +1774,12 @@ const QUIZZES = {
      "ضغط الملفات"
     ],
     "a": 1,
-    "w": "عينة ممثلة تستنتج منها عن الكل."
+    "w": "عينة ممثلة تستنتج منها عن الكل.",
+    "topic": [
+     "أخذ العينات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    },
    {
     "q": "قبل جمع البيانات لازم تحدد…",
@@ -1219,7 +1790,13 @@ const QUIZZES = {
      "عدد الصفحات"
     ],
     "a": 1,
-    "w": "التخطيط قبل الجمع."
+    "w": "التخطيط قبل الجمع.",
+    "topic": [
+     "بيانات أولية وثانوية",
+     "أخذ العينات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    },
    {
     "q": "المقابلة (Interview) تعتبر طريقة جمع…",
@@ -1230,7 +1807,12 @@ const QUIZZES = {
      "أرشفة"
     ],
     "a": 0,
-    "w": "المقابلة بجمعها إنت بنفسك لغرضك، فبتكون أولية."
+    "w": "المقابلة بجمعها إنت بنفسك لغرضك، فبتكون أولية.",
+    "topic": [
+     "بيانات أولية وثانوية"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    },
    {
     "q": "البيانات الثانوية هي اللي…",
@@ -1241,7 +1823,12 @@ const QUIZZES = {
      "مش موثوقة دايمًا"
     ],
     "a": 0,
-    "w": "زي التقارير والإحصائيات الجاهزة من مصادر تانية."
+    "w": "زي التقارير والإحصائيات الجاهزة من مصادر تانية.",
+    "topic": [
+     "بيانات أولية وثانوية"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    },
    {
     "q": "لو العينة مش ممثّلة للمجتمع؟",
@@ -1252,7 +1839,12 @@ const QUIZZES = {
      "البيانات بتزيد"
     ],
     "a": 0,
-    "w": "العينة لازم تكون ممثلة عشان النتائج تبقى صحيحة."
+    "w": "العينة لازم تكون ممثلة عشان النتائج تبقى صحيحة.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    },
    {
     "q": "أداة الاستبيان (Questionnaire) بتفيد لما…",
@@ -1263,7 +1855,12 @@ const QUIZZES = {
      "مش عارف هدفك"
     ],
     "a": 0,
-    "w": "الاستبيان بيوصل لعدد كبير بتكلفة أقل."
+    "w": "الاستبيان بيوصل لعدد كبير بتكلفة أقل.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    },
    {
     "q": "أهم شرط قبل جمع البيانات؟",
@@ -1274,7 +1871,12 @@ const QUIZZES = {
      "كتابة الكود الأول"
     ],
     "a": 0,
-    "w": "الهدف هو اللي بيحدد المصدر والطريقة."
+    "w": "الهدف هو اللي بيحدد المصدر والطريقة.",
+    "topic": [
+     "الاستكشاف"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/03-data-collection-methods.pdf"
    }
   ],
   "05": [
@@ -1287,7 +1889,12 @@ const QUIZZES = {
      "السرعة"
     ],
     "a": 0,
-    "w": "دقة، اكتمال، اتساق، حداثة، صلاحية، تفرد."
+    "w": "دقة، اكتمال، اتساق، حداثة، صلاحية، تفرد.",
+    "topic": [
+     "أبعاد الجودة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "q": "القيمة الناقصة بتأثر على…",
@@ -1298,7 +1905,12 @@ const QUIZZES = {
      "اسم الملف"
     ],
     "a": 1,
-    "w": "النقص بيخلّي الصورة مش كاملة."
+    "w": "النقص بيخلّي الصورة مش كاملة.",
+    "topic": [
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "q": "التكرار معناه؟",
@@ -1309,7 +1921,12 @@ const QUIZZES = {
      "عمود ناقص"
     ],
     "a": 0,
-    "w": "بيضخّم النتائج ويحتاج إزالة."
+    "w": "بيضخّم النتائج ويحتاج إزالة.",
+    "topic": [
+     "القيم الناقصة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "q": "الـ Outlier هو…",
@@ -1320,7 +1937,12 @@ const QUIZZES = {
      "خطأ إملائي"
     ],
     "a": 0,
-    "w": "لازم مراجعة: غلط ولا حالة حقيقية."
+    "w": "لازم مراجعة: غلط ولا حالة حقيقية.",
+    "topic": [
+     "قيمة شاذة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "t": "tf",
@@ -1330,7 +1952,12 @@ const QUIZZES = {
      "خطأ"
     ],
     "a": 1,
-    "w": "مش دايمًا: لازم تتحقق، ممكن تكون حالة حقيقية مهمة."
+    "w": "مش دايمًا: لازم تتحقق، ممكن تكون حالة حقيقية مهمة.",
+    "topic": [
+     "قيمة شاذة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "t": "short",
@@ -1340,7 +1967,13 @@ const QUIZZES = {
      "uniqueness",
      "unique"
     ],
-    "w": "التفرد (uniqueness)."
+    "w": "التفرد (uniqueness).",
+    "topic": [
+     "أبعاد الجودة",
+     "قيمة شاذة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "q": "الدقة (Accuracy) في البيانات معناها؟",
@@ -1351,7 +1984,12 @@ const QUIZZES = {
      "القيمة جديدة"
     ],
     "a": 0,
-    "w": "الدقة غير الاكتمال والتفرد؛ كل بُعد مختلف."
+    "w": "الدقة غير الاكتمال والتفرد؛ كل بُعد مختلف.",
+    "topic": [
+     "أبعاد الجودة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "q": "بيانات فيها تاريخ ميلاد 1890 لطالب؟",
@@ -1362,7 +2000,12 @@ const QUIZZES = {
      "تكرار"
     ],
     "a": 0,
-    "w": "مستحيلة منطقيًا، فبنتحقق منها قبل أي قرار."
+    "w": "مستحيلة منطقيًا، فبنتحقق منها قبل أي قرار.",
+    "topic": [
+     "قيمة شاذة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "q": "أي بُعد بيقيس إن البيانات محدّثة؟",
@@ -1373,7 +2016,12 @@ const QUIZZES = {
      "الاكتمال"
     ],
     "a": 0,
-    "w": "بيانات قديمة بتقلل قيمتها حتى لو صح."
+    "w": "بيانات قديمة بتقلل قيمتها حتى لو صح.",
+    "topic": [
+     "أبعاد الجودة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "q": "الاتساق (Consistency) معناه؟",
@@ -1384,7 +2032,12 @@ const QUIZZES = {
      "البيانات محدثة"
     ],
     "a": 0,
-    "w": "تعارض التنسيقات (12/1/2026 و2026-01-12) مشكلة اتساق."
+    "w": "تعارض التنسيقات (12/1/2026 و2026-01-12) مشكلة اتساق.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    },
    {
     "q": "قبل ما تحذف صف فيه قيمة ناقصة، تعمل إيه؟",
@@ -1395,7 +2048,12 @@ const QUIZZES = {
      "تسيبه ومتقولش لحد"
     ],
     "a": 0,
-    "w": "القرار لازم يكون مبني على السبب وموثّق."
+    "w": "القرار لازم يكون مبني على السبب وموثّق.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/04-data-quality-problems.pdf"
    }
   ],
   "06": [
@@ -1408,7 +2066,12 @@ const QUIZZES = {
      "حفظ الملف"
     ],
     "a": 1,
-    "w": "الفهم قبل التعديل."
+    "w": "الفهم قبل التعديل.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    },
    {
     "q": "info() بتوريك؟",
@@ -1419,7 +2082,12 @@ const QUIZZES = {
      "المتوسط"
     ],
     "a": 0,
-    "w": "ملخص سريع للأنواع والنقص."
+    "w": "ملخص سريع للأنواع والنقص.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    },
    {
     "q": "بديل النقص في عمود رقمي فيه قيم شاذة؟",
@@ -1430,7 +2098,12 @@ const QUIZZES = {
      "أقصى قيمة"
     ],
     "a": 1,
-    "w": "المتوسط بيتأثر بالشواذ، الوسيط أأمن."
+    "w": "المتوسط بيتأثر بالشواذ، الوسيط أأمن.",
+    "topic": [
+     "القيم الناقصة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    },
    {
     "q": "إزاي نشيل المكرر؟",
@@ -1441,7 +2114,13 @@ const QUIZZES = {
      "del_rows()"
     ],
     "a": 0,
-    "w": "duplicated() تكشف وdrop_duplicates() تشيل."
+    "w": "duplicated() تكشف وdrop_duplicates() تشيل.",
+    "topic": [
+     "الفحص قبل التعديل",
+     "القيم الناقصة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    },
    {
     "q": "fillna() بتعمل إيه؟",
@@ -1452,7 +2131,12 @@ const QUIZZES = {
      "بتشيل التكرار"
     ],
     "a": 0,
-    "w": "fillna بتعوّض، وdropna بتحذف."
+    "w": "fillna بتعوّض، وdropna بتحذف.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    },
    {
     "q": "dropna() بتعمل إيه؟",
@@ -1463,7 +2147,12 @@ const QUIZZES = {
      "بتحوّل النوع"
     ],
     "a": 0,
-    "w": "الحذف حل لما النقص قليل ومش مؤثر."
+    "w": "الحذف حل لما النقص قليل ومش مؤثر.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    },
    {
     "q": "في عمود نصي فيه نقص، نكمّل بإيه غالبًا؟",
@@ -1474,7 +2163,12 @@ const QUIZZES = {
      "تاريخ النهاردة"
     ],
     "a": 0,
-    "w": "الـmode مناسب للنصوص، والوسيط للأرقام اللي فيها شواذ."
+    "w": "الـmode مناسب للنصوص، والوسيط للأرقام اللي فيها شواذ.",
+    "topic": [
+     "القيم الناقصة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    },
    {
     "q": "describe() بتوريك إيه؟",
@@ -1485,7 +2179,12 @@ const QUIZZES = {
      "كود التنظيف"
     ],
     "a": 0,
-    "w": "describe بتلخص توزيع الأرقام بسرعة."
+    "w": "describe بتلخص توزيع الأرقام بسرعة.",
+    "topic": [
+     "الاستكشاف"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    },
    {
     "q": "ليه بنحوّل نوع العمود (مثلاً نص لرقم)؟",
@@ -1496,7 +2195,12 @@ const QUIZZES = {
      "مش مهم"
     ],
     "a": 0,
-    "w": "عمود نصي فيه أرقام مش هيتحسب صح غير بعد التحويل."
+    "w": "عمود نصي فيه أرقام مش هيتحسب صح غير بعد التحويل.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/05-data-cleaning.pdf"
    }
   ],
   "07": [
@@ -1509,7 +2213,12 @@ const QUIZZES = {
      "عشان نستخدم بايثون"
     ],
     "a": 1,
-    "w": "التجهيز بيرفع الدقة ويمنع تحيّز المقاييس."
+    "w": "التجهيز بيرفع الدقة ويمنع تحيّز المقاييس.",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    },
    {
     "q": "X و y معناهم؟",
@@ -1520,7 +2229,12 @@ const QUIZZES = {
      "الاتنين أهداف"
     ],
     "a": 0,
-    "w": "X features و y target."
+    "w": "X features و y target.",
+    "topic": [
+     "الميزات والهدف"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    },
    {
     "q": "Min-Max Scaling بيعمل إيه؟",
@@ -1531,7 +2245,12 @@ const QUIZZES = {
      "بيرتب الصفوف"
     ],
     "a": 0,
-    "w": "Z-score بيطرح المتوسط ويقسم على الانحراف."
+    "w": "Z-score بيطرح المتوسط ويقسم على الانحراف.",
+    "topic": [
+     "التحجيم"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    },
    {
     "q": "الـ Encoding ليه؟",
@@ -1542,7 +2261,12 @@ const QUIZZES = {
      "للضغط"
     ],
     "a": 0,
-    "w": "One-Hot أو Label Encoding."
+    "w": "One-Hot أو Label Encoding.",
+    "topic": [
+     "الميزات والهدف"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    },
    {
     "q": "Standardization (Z-score) بتعمل إيه؟",
@@ -1553,7 +2277,12 @@ const QUIZZES = {
      "بتكمّل النقص"
     ],
     "a": 0,
-    "w": "Min-Max بتحوّل لمدى 0–1، والـStandardization بتعيّر على المتوسط والانحراف."
+    "w": "Min-Max بتحوّل لمدى 0–1، والـStandardization بتعيّر على المتوسط والانحراف.",
+    "topic": [
+     "التحجيم"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    },
    {
     "q": "ليه بنقسم البيانات لتدريب واختبار؟",
@@ -1564,7 +2293,12 @@ const QUIZZES = {
      "مش مهم"
     ],
     "a": 0,
-    "w": "التقييم على بيانات جديدة بيكشف الحفظ (overfitting)."
+    "w": "التقييم على بيانات جديدة بيكشف الحفظ (overfitting).",
+    "topic": [
+     "بيانات ومعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    },
    {
     "q": "One-Hot Encoding بيستخدم امتى؟",
@@ -1575,7 +2309,12 @@ const QUIZZES = {
      "مع التواريخ بس"
     ],
     "a": 0,
-    "w": "كل فئة بتتحول لعمود 0/1 عشان الموديل يفهمها."
+    "w": "كل فئة بتتحول لعمود 0/1 عشان الموديل يفهمها.",
+    "topic": [
+     "الميزات والهدف"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    },
    {
     "q": "لو فيه عمود نصي حر (زي التعليقات)؟",
@@ -1586,7 +2325,12 @@ const QUIZZES = {
      "يتساب زي ما هو"
     ],
     "a": 0,
-    "w": "النص الحر مش جاهز للموديل، لازم يتحوّل لميزات."
+    "w": "النص الحر مش جاهز للموديل، لازم يتحوّل لميزات.",
+    "topic": [
+     "قرار موثّق"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    },
    {
     "q": "ليه بنشيل الأعمدة اللي مش مؤثرة؟",
@@ -1597,7 +2341,13 @@ const QUIZZES = {
      "عشان الملف يبقى أصغر"
     ],
     "a": 0,
-    "w": "الأعمدة غير المفيدة بتضيف ضوضاء وتكلفة."
+    "w": "الأعمدة غير المفيدة بتضيف ضوضاء وتكلفة.",
+    "topic": [
+     "الميزات والهدف",
+     "التحجيم"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/07-data-preprocessing.pdf"
    }
   ],
   "08": [
@@ -1610,7 +2360,12 @@ const QUIZZES = {
      "نظري بس"
     ],
     "a": 0,
-    "w": "تطبيق عملي للمراحل."
+    "w": "تطبيق عملي للمراحل.",
+    "topic": [
+     "دورة حياة البيانات"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    },
    {
     "q": "أول حاجة على بيانات خام؟",
@@ -1621,7 +2376,12 @@ const QUIZZES = {
      "حفظ باسم جديد"
     ],
     "a": 1,
-    "w": "الاستكشاف قبل التنظيف."
+    "w": "الاستكشاف قبل التنظيف.",
+    "topic": [
+     "الاستكشاف"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    },
    {
     "q": "عمود فيه نقص كبير — القرار الصح؟",
@@ -1632,7 +2392,12 @@ const QUIZZES = {
      "تضاعف الصفوف"
     ],
     "a": 1,
-    "w": "قرار مبني على سبب النقص وأثره."
+    "w": "قرار مبني على سبب النقص وأثره.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    },
    {
     "q": "توثيق خطوات التنظيف مهم ليه؟",
@@ -1643,7 +2408,12 @@ const QUIZZES = {
      "عشان الأستاذ بس"
     ],
     "a": 0,
-    "w": "التوثيق جزء من الشغل الصح."
+    "w": "التوثيق جزء من الشغل الصح.",
+    "topic": [
+     "قرار موثّق"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    },
    {
     "q": "في اللاب، أول خطوة على بيانات خام؟",
@@ -1654,7 +2424,12 @@ const QUIZZES = {
      "رسم النتائج"
     ],
     "a": 0,
-    "w": "الاستكشاف بيحدد إيه اللي محتاج تنظيف."
+    "w": "الاستكشاف بيحدد إيه اللي محتاج تنظيف.",
+    "topic": [
+     "القيم الناقصة"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    },
    {
     "q": "عمود فيه 70% قيم ناقصة؟",
@@ -1665,7 +2440,12 @@ const QUIZZES = {
      "تسيبه"
     ],
     "a": 0,
-    "w": "نسبة نقص كبيرة بتخلي القرار أهم، ولازم يتوثّق."
+    "w": "نسبة نقص كبيرة بتخلي القرار أهم، ولازم يتوثّق.",
+    "topic": [
+     "الفحص قبل التعديل"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    },
    {
     "q": "قبل الحساب على عمود تاريخ، لازم…",
@@ -1676,7 +2456,13 @@ const QUIZZES = {
      "يتكرر"
     ],
     "a": 0,
-    "w": "التواريخ بتتخزن كنص في الخام، ولازم تحويل."
+    "w": "التواريخ بتتخزن كنص في الخام، ولازم تحويل.",
+    "topic": [
+     "قرار موثّق",
+     "الاستكشاف"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    },
    {
     "q": "إيه اللي يخلي التحليل قابل للتكرار؟",
@@ -1687,7 +2473,12 @@ const QUIZZES = {
      "السرعة"
     ],
     "a": 0,
-    "w": "التوثيق بيخلي أي حد يعيد نفس التحليل ويوصّل لنفس النتيجة."
+    "w": "التوثيق بيخلي أي حد يعيد نفس التحليل ويوصّل لنفس النتيجة.",
+    "topic": [
+     "قرار موثّق"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    },
    {
     "q": "آخر خطوة في اللاب؟",
@@ -1698,7 +2489,12 @@ const QUIZZES = {
      "ضغط البيانات"
     ],
     "a": 0,
-    "w": "بعد التنظيف والتحليل بتراجع النتيجة وتستنتج."
+    "w": "بعد التنظيف والتحليل بتراجع النتيجة وتستنتج.",
+    "topic": [
+     "الاستكشاف"
+    ],
+    "src": "bank",
+    "ref": "files/data-fundamentals/lab-01-data-lifecycle.pdf"
    }
   ]
  },
@@ -1713,7 +2509,12 @@ const QUIZZES = {
      "بيشحن البطارية"
     ],
     "a": 1,
-    "w": "POST = Power-On Self-Test، جوه الـ BIOS."
+    "w": "POST = Power-On Self-Test، جوه الـ BIOS.",
+    "topic": [
+     "الفحص الذاتي عند التشغيل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "بطارية المازربورد (CR2032) بتعيش عادةً…",
@@ -1724,7 +2525,13 @@ const QUIZZES = {
      "٢٠ سنة"
     ],
     "a": 2,
-    "w": "من ٣ لـ ٨ سنين، والحرارة والتشغيل المتكرر بيقصّروا عمرها."
+    "w": "من ٣ لـ ٨ سنين، والحرارة والتشغيل المتكرر بيقصّروا عمرها.",
+    "topic": [
+     "برنامج الإعداد (BIOS)",
+     "الفحص الذاتي عند التشغيل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "قبل تحديث الـ Flash BIOS لازم…",
@@ -1735,7 +2542,12 @@ const QUIZZES = {
      "تغيّر البطارية"
     ],
     "a": 1,
-    "w": "التحديث بيمسح إعدادات CMOS، فالنسختين الاحتياطيتين إجباريين."
+    "w": "التحديث بيمسح إعدادات CMOS، فالنسختين الاحتياطيتين إجباريين.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "الـ IRQ معناها…",
@@ -1746,7 +2558,12 @@ const QUIZZES = {
      "Registry Key"
     ],
     "a": 1,
-    "w": "IRQ = قناة طلب مقاطعة."
+    "w": "IRQ = قناة طلب مقاطعة.",
+    "topic": [
+     "الذاكرة العشوائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "الـ Registry في ويندوز…",
@@ -1757,7 +2574,13 @@ const QUIZZES = {
      "نسخة احتياطية للـ BIOS"
     ],
     "a": 1,
-    "w": "كل التطبيقات بتقرا الإعدادات من الـ Registry."
+    "w": "كل التطبيقات بتقرا الإعدادات من الـ Registry.",
+    "topic": [
+     "تكنولوجيا المعلومات",
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "أعراض تعارض الموارد (Resource Conflict) زي…",
@@ -1768,7 +2591,12 @@ const QUIZZES = {
      "الماوس أسرع"
     ],
     "a": 1,
-    "w": "من الأعراض: أجهزة بتوقف عن العمل، تعليق أو ريستارت أثناء الصوت."
+    "w": "من الأعراض: أجهزة بتوقف عن العمل، تعليق أو ريستارت أثناء الصوت.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "إزاي بندخل BIOS Setup وقت التشغيل؟",
@@ -1779,7 +2607,12 @@ const QUIZZES = {
      "من إعدادات الرام"
     ],
     "a": 0,
-    "w": "المفتاح بيتضغط في أول ثواني التشغيل قبل ما الويندوز يقوم."
+    "w": "المفتاح بيتضغط في أول ثواني التشغيل قبل ما الويندوز يقوم.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "لو شلت بطارية CMOS هيحصل إيه؟",
@@ -1790,7 +2623,12 @@ const QUIZZES = {
      "الرام بتزيد"
     ],
     "a": 0,
-    "w": "البطارية بتحافظ على إعدادات CMOS والوقت."
+    "w": "البطارية بتحافظ على إعدادات CMOS والوقت.",
+    "topic": [
+     "الذاكرة العشوائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "وصلة Molex في الباور سبلاي بتستخدم في إيه؟",
@@ -1801,7 +2639,12 @@ const QUIZZES = {
      "الشاشة"
     ],
     "a": 0,
-    "w": "Molex وصلة 4-pin قديمة للأجهزة القديمة."
+    "w": "Molex وصلة 4-pin قديمة للأجهزة القديمة.",
+    "topic": [
+     "الفحص الذاتي عند التشغيل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    },
    {
     "q": "وصلات 4/8-pin 12V بتغذي إيه؟",
@@ -1812,7 +2655,12 @@ const QUIZZES = {
      "المراوح بس"
     ],
     "a": 0,
-    "w": "دي تغذية إضافية للوحة الأم والمعالج، وكارت الشاشة ليه وصلات PCIe."
+    "w": "دي تغذية إضافية للوحة الأم والمعالج، وكارت الشاشة ليه وصلات PCIe.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/06-configuration-and-power.pdf"
    }
   ],
   "04": [
@@ -1825,7 +2673,13 @@ const QUIZZES = {
      "أسود"
     ],
     "a": 1,
-    "w": "الماوس أخضر، والكيبورد بنفسجي."
+    "w": "الماوس أخضر، والكيبورد بنفسجي.",
+    "topic": [
+     "توافق المحول",
+     "أجزاء عالية الفولت"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "الـ Serial port بينقل البيانات إزاي؟",
@@ -1836,7 +2690,12 @@ const QUIZZES = {
      "واي فاي"
     ],
     "a": 0,
-    "w": "Serial = bit واحد ورا التاني."
+    "w": "Serial = bit واحد ورا التاني.",
+    "topic": [
+     "حجم السجل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "أنهي منفذ من دول بينقل صوت (Audio)؟",
@@ -1847,7 +2706,13 @@ const QUIZZES = {
      "DB-9"
     ],
     "a": 2,
-    "w": "HDMI وDisplayPort بينقلوا صوت، VGA وDVI لأ."
+    "w": "HDMI وDisplayPort بينقلوا صوت، VGA وDVI لأ.",
+    "topic": [
+     "توافق المحول",
+     "أجزاء عالية الفولت"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "VGA إشارته…",
@@ -1858,7 +2723,13 @@ const QUIZZES = {
      "مش معروف"
     ],
     "a": 1,
-    "w": "VGA = analog، ومش بينقل صوت."
+    "w": "VGA = analog، ومش بينقل صوت.",
+    "topic": [
+     "توافق المحول",
+     "أجزاء عالية الفولت"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "DisplayPort سرعته قد إيه؟",
@@ -1869,7 +2740,13 @@ const QUIZZES = {
      "N/A"
     ],
     "a": 1,
-    "w": "DisplayPort 25.92 Gb/s، وHDMI 48 Gb/s."
+    "w": "DisplayPort 25.92 Gb/s، وHDMI 48 Gb/s.",
+    "topic": [
+     "توافق المحول",
+     "أجزاء عالية الفولت"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "USB اختصار لـ…",
@@ -1880,7 +2757,12 @@ const QUIZZES = {
      "Unique Serial Buffer"
     ],
     "a": 0,
-    "w": "Universal Serial Bus — بروتوكول لنقل البيانات."
+    "w": "Universal Serial Bus — بروتوكول لنقل البيانات.",
+    "topic": [
+     "النواقل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "منفذ RJ-45 بيستخدم في إيه؟",
@@ -1891,7 +2773,12 @@ const QUIZZES = {
      "الشاشة"
     ],
     "a": 0,
-    "w": "RJ-45 هو منفذ كابل الشبكة السلكية."
+    "w": "RJ-45 هو منفذ كابل الشبكة السلكية.",
+    "topic": [
+     "الكابل المجدول"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "منفذ DVI بينقل إيه؟",
@@ -1902,7 +2789,12 @@ const QUIZZES = {
      "طاقة"
     ],
     "a": 0,
-    "w": "DVI منفذ عرض، وفيه منه Digital وAnalog."
+    "w": "DVI منفذ عرض، وفيه منه Digital وAnalog.",
+    "topic": [
+     "تكنولوجيا المعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "كابل SATA بيوصّل إيه؟",
@@ -1913,7 +2805,12 @@ const QUIZZES = {
      "الراوتر بالشبكة"
     ],
     "a": 0,
-    "w": "SATA لكروت التخزين والدرايفات."
+    "w": "SATA لكروت التخزين والدرايفات.",
+    "topic": [
+     "التخزين"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    },
    {
     "q": "إزاي تفرّق بين منفذ USB 2.0 و3.0 بالعين؟",
@@ -1924,7 +2821,13 @@ const QUIZZES = {
      "3.0 أخضر و2.0 أزرق"
     ],
     "a": 0,
-    "w": "اللون الأزرق جوه المنفذ علامة USB 3.0."
+    "w": "اللون الأزرق جوه المنفذ علامة USB 3.0.",
+    "topic": [
+     "توافق المحول",
+     "أجزاء عالية الفولت"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/pc-components-tutorial.pdf"
    }
   ],
   "01": [
@@ -1937,7 +2840,12 @@ const QUIZZES = {
      "صيانة السيارات"
     ],
     "a": 0,
-    "w": "أنظمة حاسوبية وشبكات لمعالجة البيانات."
+    "w": "أنظمة حاسوبية وشبكات لمعالجة البيانات.",
+    "topic": [
+     "تكنولوجيا المعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    },
    {
     "q": "المكونات الأساسية لأي نظام حاسوبي؟",
@@ -1948,7 +2856,12 @@ const QUIZZES = {
      "البرامج فقط"
     ],
     "a": 0,
-    "w": "أي نظام: إدخال ← معالجة ← إخراج مع تخزين."
+    "w": "أي نظام: إدخال ← معالجة ← إخراج مع تخزين.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    },
    {
     "q": "إيه الـ ESD؟",
@@ -1959,7 +2872,12 @@ const QUIZZES = {
      "مقاس شاشة"
     ],
     "a": 0,
-    "w": "سبب استخدام أسورة الحماية."
+    "w": "سبب استخدام أسورة الحماية.",
+    "topic": [
+     "السلامة أولًا"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    },
    {
     "q": "الصيانة الوقائية هدفها؟",
@@ -1970,7 +2888,12 @@ const QUIZZES = {
      "تسريع النت"
     ],
     "a": 1,
-    "w": "تنظيف وفحص دوري يطوّل عمر الجهاز."
+    "w": "تنظيف وفحص دوري يطوّل عمر الجهاز.",
+    "topic": [
+     "الصيانة الوقائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    },
    {
     "q": "المكونات المادية (Hardware) هي…",
@@ -1981,7 +2904,12 @@ const QUIZZES = {
      "الملفات المحفوظة"
     ],
     "a": 0,
-    "w": "السوفتوير هو البرامج، والهاردوير هو الأجزاء المادية."
+    "w": "السوفتوير هو البرامج، والهاردوير هو الأجزاء المادية.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    },
    {
     "q": "العمليات الأربعة الأساسية اللي بيعملها الحاسوب؟",
@@ -1992,7 +2920,12 @@ const QUIZZES = {
      "التحميل والتصفح والتنزيل"
     ],
     "a": 0,
-    "w": "أي نظام حاسوبي: إدخال ← معالجة ← تخزين ← إخراج."
+    "w": "أي نظام حاسوبي: إدخال ← معالجة ← تخزين ← إخراج.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    },
    {
     "q": "الـ Byte بيساوي كام بت؟",
@@ -2003,7 +2936,13 @@ const QUIZZES = {
      "1024"
     ],
     "a": 0,
-    "w": "البت 0 أو 1، والبايت 8 بت."
+    "w": "البت 0 أو 1، والبايت 8 بت.",
+    "topic": [
+     "تكنولوجيا المعلومات",
+     "الصيانة الوقائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    },
    {
     "q": "شهادة CompTIA A+ بتتكوّن من كام امتحان؟",
@@ -2014,7 +2953,12 @@ const QUIZZES = {
      "أربعة"
     ],
     "a": 0,
-    "w": "Core 1 للهاردوير والشبكات، وCore 2 لأنظمة التشغيل والأمان."
+    "w": "Core 1 للهاردوير والشبكات، وCore 2 لأنظمة التشغيل والأمان.",
+    "topic": [
+     "الفحص الذاتي عند التشغيل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    },
    {
     "q": "أهم حاجة في تعامل الفني مع العميل؟",
@@ -2025,7 +2969,13 @@ const QUIZZES = {
      "إنه يلوم حد تاني"
     ],
     "a": 0,
-    "w": "الاستماع الفعّال وطرح أسئلة مفتوحة من أهم المهارات الشخصية للفني."
+    "w": "الاستماع الفعّال وطرح أسئلة مفتوحة من أهم المهارات الشخصية للفني.",
+    "topic": [
+     "تكنولوجيا المعلومات",
+     "الصيانة الوقائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/01-it-essentials.pdf"
    }
   ],
   "02": [
@@ -2038,7 +2988,12 @@ const QUIZZES = {
      "بيبرد"
     ],
     "a": 0,
-    "w": "وحدة المعالجة المركزية."
+    "w": "وحدة المعالجة المركزية.",
+    "topic": [
+     "النواقل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "q": "الـ RAM بتختلف عن الهارد في إنها…",
@@ -2049,7 +3004,12 @@ const QUIZZES = {
      "أغلى"
     ],
     "a": 0,
-    "w": "RAM تطايرية والهارد تخزين دائم."
+    "w": "RAM تطايرية والهارد تخزين دائم.",
+    "topic": [
+     "الذاكرة العشوائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "q": "لما تشتري AC Adapter لازم…",
@@ -2060,7 +3020,12 @@ const QUIZZES = {
      "مش مهم"
     ],
     "a": 0,
-    "w": "محول غلط يتلف الجهاز أو المحول."
+    "w": "محول غلط يتلف الجهاز أو المحول.",
+    "topic": [
+     "توافق المحول"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "q": "قبل فك أي جهاز؟",
@@ -2071,7 +3036,12 @@ const QUIZZES = {
      "تشيل المروحة بس"
     ],
     "a": 0,
-    "w": "سلامة أولًا."
+    "w": "سلامة أولًا.",
+    "topic": [
+     "السلامة أولًا"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "t": "tf",
@@ -2081,7 +3051,12 @@ const QUIZZES = {
      "خطأ"
     ],
     "a": 1,
-    "w": "الرام ذاكرة متطايرة، الهارد هو اللي بيحفظ."
+    "w": "الرام ذاكرة متطايرة، الهارد هو اللي بيحفظ.",
+    "topic": [
+     "الذاكرة العشوائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "q": "الـ Power Supply بيحوّل إيه؟",
@@ -2092,7 +3067,12 @@ const QUIZZES = {
      "DC لـ DC"
     ],
     "a": 0,
-    "w": "بياخد كهرباء الحائط المتردد ويحوّلها لجهد مستمر أقل للمكونات."
+    "w": "بياخد كهرباء الحائط المتردد ويحوّلها لجهد مستمر أقل للمكونات.",
+    "topic": [
+     "الذاكرة العشوائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "q": "أشهر نوع Power Supply في السوق اليوم؟",
@@ -2103,7 +3083,12 @@ const QUIZZES = {
      "BTX"
     ],
     "a": 0,
-    "w": "ATX12V هو الأكثر انتشارًا، وEPS12V للسرافرات والأجهزة العالية."
+    "w": "ATX12V هو الأكثر انتشارًا، وEPS12V للسرافرات والأجهزة العالية.",
+    "topic": [
+     "الذاكرة العشوائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "q": "الفولتيات الشائعة الخارجة من الباور سبلاي؟",
@@ -2114,7 +3099,13 @@ const QUIZZES = {
      "5 و9 و15 فولت"
     ],
     "a": 0,
-    "w": "3.3 و5 للدوائر الرقمية، و12 للموتورات والمراوح."
+    "w": "3.3 و5 للدوائر الرقمية، و12 للموتورات والمراوح.",
+    "topic": [
+     "الذاكرة العشوائية",
+     "التخزين"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "q": "الـ Northbridge بيتحكم في إيه؟",
@@ -2125,7 +3116,12 @@ const QUIZZES = {
      "الشاشة بس"
     ],
     "a": 0,
-    "w": "الـ Southbridge هو اللي بيتعامل مع الأجهزة الأبطأ."
+    "w": "الـ Southbridge هو اللي بيتعامل مع الأجهزة الأبطأ.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    },
    {
     "q": "الـ ECC في الذاكرة بيعمل إيه؟",
@@ -2136,7 +3132,12 @@ const QUIZZES = {
      "بيقلل سعة الرام"
     ],
     "a": 0,
-    "w": "Parity بيكتشف بس، وECC بيكتشف ويصحّح خطأ واحد."
+    "w": "Parity بيكتشف بس، وECC بيكتشف ويصحّح خطأ واحد.",
+    "topic": [
+     "الذاكرة العشوائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/02-it-essentials.pdf"
    }
   ],
   "03": [
@@ -2149,7 +3150,12 @@ const QUIZZES = {
      "تركيب الشاشة"
     ],
     "a": 0,
-    "w": "تجهيز اللوحة قبل تثبيتها في الكيس."
+    "w": "تجهيز اللوحة قبل تثبيتها في الكيس.",
+    "topic": [
+     "ترتيب التجميع"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/ict112-tutorial-1.pdf"
    },
    {
     "q": "أهم قاعدة سلامة جوّه الكيس؟",
@@ -2160,7 +3166,12 @@ const QUIZZES = {
      "العمل على سجادة"
     ],
     "a": 0,
-    "w": "قاعدتين أساسيتين."
+    "w": "قاعدتين أساسيتين.",
+    "topic": [
+     "السلامة أولًا"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/ict112-tutorial-1.pdf"
    },
    {
     "q": "لو الجهاز مابيشتغلش بعد التجميع، تراجع إيه الأول؟",
@@ -2171,7 +3182,12 @@ const QUIZZES = {
      "تغير الشاشة"
     ],
     "a": 0,
-    "w": "ابدأ بالكهرباء والتوصيلات والمكونات الأساسية."
+    "w": "ابدأ بالكهرباء والتوصيلات والمكونات الأساسية.",
+    "topic": [
+     "الذاكرة العشوائية"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/ict112-tutorial-1.pdf"
    },
    {
     "q": "الـ Motherboard هي…",
@@ -2182,7 +3198,12 @@ const QUIZZES = {
      "الشاشة"
     ],
     "a": 0,
-    "w": "بتربط المعالج والذاكرة والتخزين والمنافذ."
+    "w": "بتربط المعالج والذاكرة والتخزين والمنافذ.",
+    "topic": [
+     "ترتيب التجميع"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/ict112-tutorial-1.pdf"
    },
    {
     "q": "أي مما يلي جهاز إدخال؟",
@@ -2193,7 +3214,12 @@ const QUIZZES = {
      "الطابعة"
     ],
     "a": 0,
-    "w": "الماسح بياخد بيانات للداخل، والشاشة والطابعة والسماعات إخراج."
+    "w": "الماسح بياخد بيانات للداخل، والشاشة والطابعة والسماعات إخراج.",
+    "topic": [
+     "تكنولوجيا المعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/ict112-tutorial-1.pdf"
    },
    {
     "q": "أي مما يلي جهاز إخراج؟",
@@ -2204,7 +3230,13 @@ const QUIZZES = {
      "الميكروفون"
     ],
     "a": 0,
-    "w": "الطابعة بتطلع النتيجة للمستخدم."
+    "w": "الطابعة بتطلع النتيجة للمستخدم.",
+    "topic": [
+     "ترتيب التجميع",
+     "السلامة أولًا"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/ict112-tutorial-1.pdf"
    },
    {
     "q": "نظام التشغيل زي Windows بيتصنّف إيه؟",
@@ -2215,7 +3247,12 @@ const QUIZZES = {
      "Firmware"
     ],
     "a": 0,
-    "w": "نظام التشغيل برنامج نظام، والوورد والمتصفح برامج تطبيقية."
+    "w": "نظام التشغيل برنامج نظام، والوورد والمتصفح برامج تطبيقية.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/ict112-tutorial-1.pdf"
    },
    {
     "q": "الـ Device Driver وظيفته إيه؟",
@@ -2226,7 +3263,12 @@ const QUIZZES = {
      "يشيل الفيروسات"
     ],
     "a": 0,
-    "w": "من غير الدرايفر النظام مش بيعرف يتعامل مع الجهاز."
+    "w": "من غير الدرايفر النظام مش بيعرف يتعامل مع الجهاز.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/ict112-tutorial-1.pdf"
    }
   ],
   "05": [
@@ -2239,7 +3281,12 @@ const QUIZZES = {
      "عدد المراوح"
     ],
     "a": 0,
-    "w": "معالجات النهارده 64 أو 128 بت."
+    "w": "معالجات النهارده 64 أو 128 بت.",
+    "topic": [
+     "حجم السجل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    },
    {
     "q": "1 جيجاهيرتز = ؟",
@@ -2250,7 +3297,12 @@ const QUIZZES = {
      "تريليون دورة/ثانية"
     ],
     "a": 2,
-    "w": "هيرتز = دورة في الثانية."
+    "w": "هيرتز = دورة في الثانية.",
+    "topic": [
+     "سرعة المعالج"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    },
    {
     "q": "الناقل الخارجي (external bus) بيوصّل إيه؟",
@@ -2261,7 +3313,12 @@ const QUIZZES = {
      "المعالج بالكاش بس"
     ],
     "a": 0,
-    "w": "الناقل الداخلي جوّه المعالج والخارجي للتوسعات."
+    "w": "الناقل الداخلي جوّه المعالج والخارجي للتوسعات.",
+    "topic": [
+     "النواقل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    },
    {
     "q": "الـ GPU مفيد ليه غير الرسوميات؟",
@@ -2272,7 +3329,12 @@ const QUIZZES = {
      "الطباعة"
     ],
     "a": 0,
-    "w": "مئات الأنوية الصغيرة بتنفع للحسابات المتوازية."
+    "w": "مئات الأنوية الصغيرة بتنفع للحسابات المتوازية.",
+    "topic": [
+     "وحدة معالجة الرسوميات"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    },
    {
     "q": "الـ PCIe بيسلّم البيانات إزاي؟",
@@ -2283,7 +3345,12 @@ const QUIZZES = {
      "عن طريق الرام بس"
     ],
     "a": 0,
-    "w": "PCIe أسرع أنواع فتحات التوسعة وبيبعت ويستقبل في نفس الوقت."
+    "w": "PCIe أسرع أنواع فتحات التوسعة وبيبعت ويستقبل في نفس الوقت.",
+    "topic": [
+     "تكنولوجيا المعلومات"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    },
    {
     "q": "أي جيل توسّع استبدل PCI وAGP؟",
@@ -2294,7 +3361,12 @@ const QUIZZES = {
      "SATA"
     ],
     "a": 0,
-    "w": "PCI وPCI-X وAGP اتستبدلوا بـPCIe."
+    "w": "PCI وPCI-X وAGP اتستبدلوا بـPCIe.",
+    "topic": [
+     "على اللوحة الأم (On the Motherboard)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    },
    {
     "q": "ذاكرة الكاش L1 موجودة فين؟",
@@ -2305,7 +3377,13 @@ const QUIZZES = {
      "على اللوحة الأم"
     ],
     "a": 0,
-    "w": "L1 جوه المعالج، وL2 بقت كمان جوه المعالج."
+    "w": "L1 جوه المعالج، وL2 بقت كمان جوه المعالج.",
+    "topic": [
+     "الذاكرة العشوائية",
+     "ترتيب التجميع"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    },
    {
     "q": "الناقل الداخلي (internal bus) بيربط إيه؟",
@@ -2316,7 +3394,12 @@ const QUIZZES = {
      "الشاشة بكارت الشاشة"
     ],
     "a": 0,
-    "w": "الداخلي جوه المعالج، والخارجي بيربط المعالج بالتوسعات والأجهزة."
+    "w": "الداخلي جوه المعالج، والخارجي بيربط المعالج بالتوسعات والأجهزة.",
+    "topic": [
+     "النواقل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    },
    {
     "q": "المعالج ثنائي النواة (dual-core) معناه؟",
@@ -2327,7 +3410,12 @@ const QUIZZES = {
      "هاردين"
     ],
     "a": 0,
-    "w": "أكتر من نواة في نفس السوكيت بتوزّع الشغل."
+    "w": "أكتر من نواة في نفس السوكيت بتوزّع الشغل.",
+    "topic": [
+     "على اللوحة الأم (On the Motherboard)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/05-on-the-motherboard.pdf"
    }
   ],
   "07": [
@@ -2340,7 +3428,12 @@ const QUIZZES = {
      "WAN"
     ],
     "a": 0,
-    "w": "PAN = شبكة شخصية صغيرة."
+    "w": "PAN = شبكة شخصية صغيرة.",
+    "topic": [
+     "أنواع الشبكات"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    },
    {
     "q": "في شبكة الـ workgroup؟",
@@ -2351,7 +3444,12 @@ const QUIZZES = {
      "لازم إنترنت"
     ],
     "a": 0,
-    "w": "الـ workgroup ند للند."
+    "w": "الـ workgroup ند للند.",
+    "topic": [
+     "شبكة بسيرفر مقابل مجموعة عمل"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    },
    {
     "q": "أشهر وسيط نحاسي في الشبكات؟",
@@ -2362,7 +3460,12 @@ const QUIZZES = {
      "كوaxial بس"
     ],
     "a": 0,
-    "w": "UTP هو الأكثر استخدامًا."
+    "w": "UTP هو الأكثر استخدامًا.",
+    "topic": [
+     "الكابل المجدول"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    },
    {
     "q": "الكابل المدرّع STP بيتستخدم امتى؟",
@@ -2373,7 +3476,12 @@ const QUIZZES = {
      "للألياف"
     ],
     "a": 0,
-    "w": "التدريع بيقلل التشويش الخارجي."
+    "w": "التدريع بيقلل التشويش الخارجي.",
+    "topic": [
+     "الكابل المجدول"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    },
    {
     "q": "الـ LAN بتغطي إيه؟",
@@ -2384,7 +3492,12 @@ const QUIZZES = {
      "الشبكة العالمية بس"
     ],
     "a": 0,
-    "w": "LAN محلية، وWAN بتغطي مساحات كبيرة."
+    "w": "LAN محلية، وWAN بتغطي مساحات كبيرة.",
+    "topic": [
+     "أنواع الشبكات"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    },
    {
     "q": "عنوان IPv4 بيتكوّن من كام بت؟",
@@ -2395,7 +3508,14 @@ const QUIZZES = {
      "16"
     ],
     "a": 0,
-    "w": "IPv4 32 بت، وIPv6 128 بت."
+    "w": "IPv4 32 بت، وIPv6 128 بت.",
+    "topic": [
+     "أنواع الشبكات",
+     "شبكة بسيرفر مقابل مجموعة عمل",
+     "الكابل المجدول"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    },
    {
     "q": "الـ DHCP بيعمل إيه؟",
@@ -2406,7 +3526,12 @@ const QUIZZES = {
      "بيوصّل الطابعة بالشبكة"
     ],
     "a": 0,
-    "w": "DHCP بيوزّع العناوين، وDNS بيحوّل الأسماء لعناوين."
+    "w": "DHCP بيوزّع العناوين، وDNS بيحوّل الأسماء لعناوين.",
+    "topic": [
+     "برنامج الإعداد (BIOS)"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    },
    {
     "q": "الـ Default Gateway بيعمل إيه؟",
@@ -2417,7 +3542,14 @@ const QUIZZES = {
      "بيحمي من الفيروسات"
     ],
     "a": 0,
-    "w": "هو عنوان الراوتر اللي بيوصّل شبكتك بالشبكات التانية."
+    "w": "هو عنوان الراوتر اللي بيوصّل شبكتك بالشبكات التانية.",
+    "topic": [
+     "أنواع الشبكات",
+     "شبكة بسيرفر مقابل مجموعة عمل",
+     "الكابل المجدول"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    },
    {
     "q": "الـ APIPA بيظهر إمتى؟",
@@ -2428,7 +3560,14 @@ const QUIZZES = {
      "لما تفتح المتصفح"
     ],
     "a": 0,
-    "w": "لما مفيش DHCP، ويندوز بيدي عنوان 169.254.x.x مؤقت."
+    "w": "لما مفيش DHCP، ويندوز بيدي عنوان 169.254.x.x مؤقت.",
+    "topic": [
+     "أنواع الشبكات",
+     "شبكة بسيرفر مقابل مجموعة عمل",
+     "الكابل المجدول"
+    ],
+    "src": "bank",
+    "ref": "files/it-essentials/13-networking.pdf"
    }
   ]
  },
@@ -2443,7 +3582,12 @@ const QUIZZES = {
      "3 × 3"
     ],
     "a": 0,
-    "w": "الرتبة = عدد الصفوف × عدد الأعمدة."
+    "w": "الرتبة = عدد الصفوف × عدد الأعمدة.",
+    "topic": [
+     "المصفوفات (١) — Lec 5 Matrices"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-05-matrices.pdf"
    },
    {
     "q": "المنقول (transpose) لمصفوفة 2×3 رتبته؟",
@@ -2454,7 +3598,12 @@ const QUIZZES = {
      "2 × 2"
     ],
     "a": 0,
-    "w": "المنقول بيقلب الصفوف أعمدة والأعمدة صفوف."
+    "w": "المنقول بيقلب الصفوف أعمدة والأعمدة صفوف.",
+    "topic": [
+     "المصفوفات (١) — Lec 5 Matrices"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-05-matrices.pdf"
    },
    {
     "q": "جمع مصفوفتين بيحتاج إيه؟",
@@ -2465,7 +3614,12 @@ const QUIZZES = {
      "محدد غير صفر"
     ],
     "a": 0,
-    "w": "الجمع والطرح بيتعملوا عنصر بعنصر وبنفس الرتبة."
+    "w": "الجمع والطرح بيتعملوا عنصر بعنصر وبنفس الرتبة.",
+    "topic": [
+     "المصفوفات (١) — Lec 5 Matrices"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-05-matrices.pdf"
    },
    {
     "q": "المصفوفة المربعة هي اللي…",
@@ -2476,7 +3630,12 @@ const QUIZZES = {
      "فيها صف واحد"
     ],
     "a": 0,
-    "w": "زي 2×2 أو 3×3."
+    "w": "زي 2×2 أو 3×3.",
+    "topic": [
+     "المصفوفات (١) — Lec 5 Matrices"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-05-matrices.pdf"
    },
    {
     "q": "ضرب مصفوفة في عدد ثابت بيعمل إيه؟",
@@ -2487,7 +3646,12 @@ const QUIZZES = {
      "مبيعملش حاجة"
     ],
     "a": 0,
-    "w": "الضرب القياسي بيتوزّع على كل عناصر المصفوفة."
+    "w": "الضرب القياسي بيتوزّع على كل عناصر المصفوفة.",
+    "topic": [
+     "الحذف بطريقة جاوس"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-05-matrices.pdf"
    },
    {
     "q": "مصفوفة الصفر (zero matrix)؟",
@@ -2498,7 +3662,12 @@ const QUIZZES = {
      "مربعة بس"
     ],
     "a": 0,
-    "w": "بتحييد الجمع: A + 0 = A."
+    "w": "بتحييد الجمع: A + 0 = A.",
+    "topic": [
+     "مبدأ الضرب الصفري"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-05-matrices.pdf"
    },
    {
     "q": "محدد [[1,0,0],[0,2,0],[0,0,3]]؟",
@@ -2509,7 +3678,12 @@ const QUIZZES = {
      "3"
     ],
     "a": 0,
-    "w": "في المصفوفة القطرية المحدد = حاصل ضرب عناصر القطر."
+    "w": "في المصفوفة القطرية المحدد = حاصل ضرب عناصر القطر.",
+    "topic": [
+     "المصفوفات (١) — Lec 5 Matrices"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-05-matrices.pdf"
    },
    {
     "q": "عنصر a₂₃ معناه؟",
@@ -2520,7 +3694,12 @@ const QUIZZES = {
      "العمود التاني بس"
     ],
     "a": 0,
-    "w": "الرقم الأول للصف والتاني للعمود."
+    "w": "الرقم الأول للصف والتاني للعمود.",
+    "topic": [
+     "الحذف بطريقة جاوس"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-05-matrices.pdf"
    }
   ],
   "11": [
@@ -2533,7 +3712,12 @@ const QUIZZES = {
      "دايمًا بينفع"
     ],
     "a": 0,
-    "w": "شرط الضرب: أعمدة الأولى = صفوف التانية."
+    "w": "شرط الضرب: أعمدة الأولى = صفوف التانية.",
+    "topic": [
+     "المصفوفات (٢) — Lec 6 Matrices Part 2"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-06-matrices-2.pdf"
    },
    {
     "q": "AB = BA دايمًا؟",
@@ -2544,7 +3728,12 @@ const QUIZZES = {
      "بس لو المحدد صفر"
     ],
     "a": 0,
-    "w": "ضرب المصفوفات مش إبدالي."
+    "w": "ضرب المصفوفات مش إبدالي.",
+    "topic": [
+     "ترتيب الضرب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-06-matrices-2.pdf"
    },
    {
     "q": "A × I بتساوي؟",
@@ -2555,7 +3744,12 @@ const QUIZZES = {
      "A⁻¹"
     ],
     "a": 0,
-    "w": "الـ identity بتحييد الضرب زي 1."
+    "w": "الـ identity بتحييد الضرب زي 1.",
+    "topic": [
+     "المصفوفات (٢) — Lec 6 Matrices Part 2"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-06-matrices-2.pdf"
    },
    {
     "q": "مصفوفة محدّدها صفر بتتسمى؟",
@@ -2566,7 +3760,12 @@ const QUIZZES = {
      "identity"
     ],
     "a": 0,
-    "w": "الشاذة ملهاش مقلوب."
+    "w": "الشاذة ملهاش مقلوب.",
+    "topic": [
+     "طريقة المقلوب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-06-matrices-2.pdf"
    },
    {
     "q": "(AB)ᵀ بتساوي؟",
@@ -2577,7 +3776,12 @@ const QUIZZES = {
      "A⁻¹ B⁻¹"
     ],
     "a": 0,
-    "w": "المنقول بيقلب الترتيب."
+    "w": "المنقول بيقلب الترتيب.",
+    "topic": [
+     "المصفوفات (٢) — Lec 6 Matrices Part 2"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-06-matrices-2.pdf"
    },
    {
     "q": "A² معناه؟",
@@ -2588,7 +3792,12 @@ const QUIZZES = {
      "A⁻¹"
     ],
     "a": 0,
-    "w": "الأس في المصفوفات معناه ضرب المصفوفة في نفسها."
+    "w": "الأس في المصفوفات معناه ضرب المصفوفة في نفسها.",
+    "topic": [
+     "المصفوفات (٢) — Lec 6 Matrices Part 2"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-06-matrices-2.pdf"
    },
    {
     "q": "لو A مربعة وdet(A) ≠ 0، عندها…",
@@ -2599,7 +3808,12 @@ const QUIZZES = {
      "عمود أصفار"
     ],
     "a": 0,
-    "w": "غير شاذة يعني قابلة للعكس."
+    "w": "غير شاذة يعني قابلة للعكس.",
+    "topic": [
+     "طريقة المقلوب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-06-matrices-2.pdf"
    },
    {
     "q": "الـ identity في المصفوفات هي…",
@@ -2610,7 +3824,12 @@ const QUIZZES = {
      "أول صف واحدات"
     ],
     "a": 0,
-    "w": "زي [[1,0],[0,1]]."
+    "w": "زي [[1,0],[0,1]].",
+    "topic": [
+     "المصفوفات (٢) — Lec 6 Matrices Part 2"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/lec-06-matrices-2.pdf"
    }
   ],
   "05": [
@@ -2623,7 +3842,12 @@ const QUIZZES = {
      "4x−28"
     ],
     "a": 0,
-    "w": "4×x = 4x و4×7 = 28."
+    "w": "4×x = 4x و4×7 = 28.",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "فك: 6(2y−5)",
@@ -2634,7 +3858,12 @@ const QUIZZES = {
      "12y+30"
     ],
     "a": 0,
-    "w": "6×2y = 12y و6×(−5) = −30."
+    "w": "6×2y = 12y و6×(−5) = −30.",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "بسّط: 3(2a−4)+2(a+5)",
@@ -2645,7 +3874,12 @@ const QUIZZES = {
      "8a−12"
     ],
     "a": 0,
-    "w": "6a−12+2a+10 = 8a−2."
+    "w": "6a−12+2a+10 = 8a−2.",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "فك: −5(3m−2n+4)",
@@ -2656,7 +3890,12 @@ const QUIZZES = {
      "−15m+10n+20"
     ],
     "a": 0,
-    "w": "السالب بيتوزع على كل حد."
+    "w": "السالب بيتوزع على كل حد.",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "بسّط: 7(p−3)−2(2p+6)",
@@ -2667,7 +3906,12 @@ const QUIZZES = {
      "3p−9"
     ],
     "a": 0,
-    "w": "7p−21−4p−12 = 3p−33."
+    "w": "7p−21−4p−12 = 3p−33.",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "فك: 4x(3x²−2x+5)",
@@ -2678,7 +3922,12 @@ const QUIZZES = {
      "7x³+2x²+9x"
     ],
     "a": 0,
-    "w": "4x × كل حد، والأس بيزيد واحد."
+    "w": "4x × كل حد، والأس بيزيد واحد.",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "فك: (x+4)(x+3)",
@@ -2689,7 +3938,12 @@ const QUIZZES = {
      "x²+12x+7"
     ],
     "a": 0,
-    "w": "x²+3x+4x+12 = x²+7x+12."
+    "w": "x²+3x+4x+12 = x²+7x+12.",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "فك: (2a−3)(a+5)",
@@ -2700,7 +3954,12 @@ const QUIZZES = {
      "2a²+2a−15"
     ],
     "a": 0,
-    "w": "2a²+10a−3a−15 = 2a²+7a−15."
+    "w": "2a²+10a−3a−15 = 2a²+7a−15.",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "بسّط: 5a²b + 3ab² − 2a²b + 6ab²",
@@ -2711,7 +3970,12 @@ const QUIZZES = {
      "9a²b+3ab²"
     ],
     "a": 0,
-    "w": "5a²b−2a²b = 3a²b، و3ab²+6ab² = 9ab²."
+    "w": "5a²b−2a²b = 3a²b، و3ab²+6ab² = 9ab².",
+    "topic": [
+     "أوراق عمل — فك الأقواس والتحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    },
    {
     "q": "حلّل: 6x² + 9x",
@@ -2722,7 +3986,12 @@ const QUIZZES = {
      "9x(2x+1)"
     ],
     "a": 0,
-    "w": "العامل المشترك الأكبر 3x."
+    "w": "العامل المشترك الأكبر 3x.",
+    "topic": [
+     "التحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/week-2.pdf"
    }
   ],
   "06": [
@@ -2735,7 +4004,12 @@ const QUIZZES = {
      "3x²+7x−5=0"
     ],
     "a": 0,
-    "w": "انقل 5x بالناقص على الشمال."
+    "w": "انقل 5x بالناقص على الشمال.",
+    "topic": [
+     "الصيغة القياسية"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "في 4x²−11x = 3، قيمة c بعد الترتيب؟",
@@ -2746,7 +4020,12 @@ const QUIZZES = {
      "−11"
     ],
     "a": 0,
-    "w": "4x²−11x−3=0 فـ c = −3."
+    "w": "4x²−11x−3=0 فـ c = −3.",
+    "topic": [
+     "أوراق عمل — المعادلات التربيعية"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "حل: x²−9x+20 = 0",
@@ -2757,7 +4036,12 @@ const QUIZZES = {
      "x=1 أو x=20"
     ],
     "a": 0,
-    "w": "(x−4)(x−5)=0."
+    "w": "(x−4)(x−5)=0.",
+    "topic": [
+     "أوراق عمل — المعادلات التربيعية"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "حل: x²+x−12 = 0",
@@ -2768,7 +4052,12 @@ const QUIZZES = {
      "x=12 أو x=−1"
     ],
     "a": 0,
-    "w": "(x+4)(x−3)=0."
+    "w": "(x+4)(x−3)=0.",
+    "topic": [
+     "أوراق عمل — المعادلات التربيعية"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "حل: 3x²−27 = 0",
@@ -2779,7 +4068,12 @@ const QUIZZES = {
      "مفيش حل حقيقي"
     ],
     "a": 0,
-    "w": "x²=9 فـ x=3 أو −3."
+    "w": "x²=9 فـ x=3 أو −3.",
+    "topic": [
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "حل: 6x²+9x = 0",
@@ -2790,7 +4084,12 @@ const QUIZZES = {
      "x=2/3 أو x=0"
     ],
     "a": 0,
-    "w": "3x(2x+3)=0."
+    "w": "3x(2x+3)=0.",
+    "topic": [
+     "التحليل"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "حل: 2x²+7x+3 = 0",
@@ -2801,7 +4100,12 @@ const QUIZZES = {
      "x=2 أو x=3"
     ],
     "a": 0,
-    "w": "(2x+1)(x+3)=0."
+    "w": "(2x+1)(x+3)=0.",
+    "topic": [
+     "أوراق عمل — المعادلات التربيعية"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "(2x−5)(x+3) = 0، الحلول؟",
@@ -2812,7 +4116,12 @@ const QUIZZES = {
      "x=2/5 أو x=−3"
     ],
     "a": 0,
-    "w": "كل قوس = صفر: 2x=5 و x=−3."
+    "w": "كل قوس = صفر: 2x=5 و x=−3.",
+    "topic": [
+     "أوراق عمل — المعادلات التربيعية"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "مبدأ الضرب الصفري معناه إيه؟",
@@ -2823,7 +4132,12 @@ const QUIZZES = {
      "بنضرب الطرفين في صفر"
     ],
     "a": 0,
-    "w": "ده أساس الحل بالتحليل."
+    "w": "ده أساس الحل بالتحليل.",
+    "topic": [
+     "مبدأ الضرب الصفري"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    },
    {
     "q": "إزاي تتأكد إن الحل صح؟",
@@ -2834,7 +4148,12 @@ const QUIZZES = {
      "تجمع a+b+c"
     ],
     "a": 0,
-    "w": "التعويض لازم يطلّع صفر."
+    "w": "التعويض لازم يطلّع صفر.",
+    "topic": [
+     "التحقق بالتعويض"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/exercises.pdf"
    }
   ],
   "01": [
@@ -2847,7 +4166,12 @@ const QUIZZES = {
      "التعبير فيه يساوي"
     ],
     "a": 0,
-    "w": "2x+7 تعبير، 2x+7=15 معادلة."
+    "w": "2x+7 تعبير، 2x+7=15 معادلة.",
+    "topic": [
+     "تعبير ومعادلة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    },
    {
     "q": "في 4x² − 3x + 7 الحدود هي…",
@@ -2858,7 +4182,13 @@ const QUIZZES = {
      "4x و 3x"
     ],
     "a": 0,
-    "w": "الحدود مفصولة بـ + و−."
+    "w": "الحدود مفصولة بـ + و−.",
+    "topic": [
+     "تعبير ومعادلة",
+     "الحدود المتشابهة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    },
    {
     "q": "المعامل في −3x هو…",
@@ -2869,7 +4199,12 @@ const QUIZZES = {
      "1"
     ],
     "a": 1,
-    "w": "المعامل بيشمل الإشارة."
+    "w": "المعامل بيشمل الإشارة.",
+    "topic": [
+     "فك الأقواس"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    },
    {
     "q": "2(3x + 4) بتساوي؟",
@@ -2880,7 +4215,13 @@ const QUIZZES = {
      "6x + 12"
     ],
     "a": 1,
-    "w": "توزيع الضرب."
+    "w": "توزيع الضرب.",
+    "topic": [
+     "تعبير ومعادلة",
+     "الحدود المتشابهة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    },
    {
     "q": "الحدود المتشابهة في 3x + 5x هي…",
@@ -2891,7 +4232,12 @@ const QUIZZES = {
      "مفيش حدود متشابهة"
     ],
     "a": 0,
-    "w": "الحدود المتشابهة ليها نفس المتغير ونفس الأس، فبنجمعها: 8x."
+    "w": "الحدود المتشابهة ليها نفس المتغير ونفس الأس، فبنجمعها: 8x.",
+    "topic": [
+     "الحدود المتشابهة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    },
    {
     "q": "قيمة 2x² − 3x + 1 عند x = 2؟",
@@ -2902,7 +4248,13 @@ const QUIZZES = {
      "7"
     ],
     "a": 0,
-    "w": "2(4) − 6 + 1 = 3."
+    "w": "2(4) − 6 + 1 = 3.",
+    "topic": [
+     "تعبير ومعادلة",
+     "الحدود المتشابهة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    },
    {
     "q": "فك: 5 − 2(x − 1)؟",
@@ -2913,7 +4265,13 @@ const QUIZZES = {
      "7x"
     ],
     "a": 0,
-    "w": "5 − 2x + 2 = 7 − 2x."
+    "w": "5 − 2x + 2 = 7 − 2x.",
+    "topic": [
+     "تعبير ومعادلة",
+     "الحدود المتشابهة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    },
    {
     "q": "درجة التعبير 4x³ − x + 9؟",
@@ -2924,7 +4282,13 @@ const QUIZZES = {
      "9"
     ],
     "a": 0,
-    "w": "درجة التعبير هي أكبر أس للمتغير."
+    "w": "درجة التعبير هي أكبر أس للمتغير.",
+    "topic": [
+     "تعبير ومعادلة",
+     "الحدود المتشابهة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    },
    {
     "q": "فك: (x + 2)(x − 3)؟",
@@ -2935,7 +4299,13 @@ const QUIZZES = {
      "x² − 5x − 6"
     ],
     "a": 0,
-    "w": "x² − 3x + 2x − 6 = x² − x − 6."
+    "w": "x² − 3x + 2x − 6 = x² − x − 6.",
+    "topic": [
+     "تعبير ومعادلة",
+     "الحدود المتشابهة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/01-lecture-1.pdf"
    }
   ],
   "02": [
@@ -2948,7 +4318,12 @@ const QUIZZES = {
      "x²+3x"
     ],
     "a": 0,
-    "w": "المحيط = 2((x+3)+x) = 2(2x+3) = 4x+6."
+    "w": "المحيط = 2((x+3)+x) = 2(2x+3) = 4x+6.",
+    "topic": [
+     "إعادة بناء التعبير"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "نفس المستطيل، لو العرض بقى 2x. المحيط الجديد؟",
@@ -2959,7 +4334,12 @@ const QUIZZES = {
      "2x+6"
     ],
     "a": 0,
-    "w": "2((x+3)+2x) = 2(3x+3) = 6x+6."
+    "w": "2((x+3)+2x) = 2(3x+3) = 6x+6.",
+    "topic": [
+     "إعادة بناء التعبير"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "لو العرض بقى 2x، هل المحيط الجديد = 2 × المحيط القديم؟",
@@ -2970,7 +4350,12 @@ const QUIZZES = {
      "مش بنعرف"
     ],
     "a": 1,
-    "w": "التغيير في بعد واحد مش بيضرب التعبير كله في نفس المعامل."
+    "w": "التغيير في بعد واحد مش بيضرب التعبير كله في نفس المعامل.",
+    "topic": [
+     "إعادة بناء التعبير"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "أول خطوة لما بعد يتغير في الشكل؟",
@@ -2981,7 +4366,12 @@ const QUIZZES = {
      "نعوّض x = 1"
     ],
     "a": 0,
-    "w": "تحديد الأبعاد اللي اتغيرت أول خطوة، وبعدها التعويض والحساب والتبسيط."
+    "w": "تحديد الأبعاد اللي اتغيرت أول خطوة، وبعدها التعويض والحساب والتبسيط.",
+    "topic": [
+     "إعادة بناء التعبير"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "مساحة مستطيل طوله x+3 وعرضه x؟",
@@ -2992,7 +4382,12 @@ const QUIZZES = {
      "x²+3"
     ],
     "a": 0,
-    "w": "المساحة = x(x+3) = x²+3x."
+    "w": "المساحة = x(x+3) = x²+3x.",
+    "topic": [
+     "المحيط والمساحة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "نفس المستطيل، لو العرض بقى 2x. المساحة الجديدة؟",
@@ -3003,7 +4398,12 @@ const QUIZZES = {
      "4x+6"
     ],
     "a": 0,
-    "w": "2x(x+3) = 2x²+6x."
+    "w": "2x(x+3) = 2x²+6x.",
+    "topic": [
+     "المحيط والمساحة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "مربع ضلعه x، محيطه 4x. لو الضلع بقى x+2، المحيط؟",
@@ -3014,7 +4414,12 @@ const QUIZZES = {
      "8x+4"
     ],
     "a": 0,
-    "w": "4(x+2) = 4x+8."
+    "w": "4(x+2) = 4x+8.",
+    "topic": [
+     "المحاضرة الثانية"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "أي واحدة من أخطاء الجبر الشائعة؟",
@@ -3025,7 +4430,12 @@ const QUIZZES = {
      "التبسيط في الآخر"
     ],
     "a": 0,
-    "w": "زي 2x+3 = 5x — الحدود دي مش متشابهة."
+    "w": "زي 2x+3 = 5x — الحدود دي مش متشابهة.",
+    "topic": [
+     "أخطاء الجبر الشائعة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "بسّط 2((x+3)+2x).",
@@ -3036,7 +4446,12 @@ const QUIZZES = {
      "3x+6"
     ],
     "a": 0,
-    "w": "جوه الأقواس: 3x+3، وبعدين ×2 = 6x+6."
+    "w": "جوه الأقواس: 3x+3، وبعدين ×2 = 6x+6.",
+    "topic": [
+     "المحاضرة الثانية"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    },
    {
     "q": "نسيان حد وقت الضرب بيعمل إيه؟",
@@ -3047,7 +4462,12 @@ const QUIZZES = {
      "بيحوّل السؤال"
     ],
     "a": 0,
-    "w": "(x+2)(x+3) = x²+5x+6 — لو نسيت حد هتطلع غلط."
+    "w": "(x+2)(x+3) = x²+5x+6 — لو نسيت حد هتطلع غلط.",
+    "topic": [
+     "فك الأقواس"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/02-lecture-2.pdf"
    }
   ],
   "03": [
@@ -3060,7 +4480,13 @@ const QUIZZES = {
      "x² = y"
     ],
     "a": 0,
-    "w": "بشرط a ≠ 0."
+    "w": "بشرط a ≠ 0.",
+    "topic": [
+     "معادلة تربيعية",
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    },
    {
     "q": "المميز (Discriminant) هو…",
@@ -3071,7 +4497,12 @@ const QUIZZES = {
      "b + c"
     ],
     "a": 0,
-    "w": "بيحدد نوع الجذور."
+    "w": "بيحدد نوع الجذور.",
+    "topic": [
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    },
    {
     "q": "لو المميز سالب، الجذور…",
@@ -3082,7 +4513,12 @@ const QUIZZES = {
      "مفيش معادلة"
     ],
     "a": 2,
-    "w": "b²−4ac < 0 يعني مفيش جذور حقيقية."
+    "w": "b²−4ac < 0 يعني مفيش جذور حقيقية.",
+    "topic": [
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    },
    {
     "q": "من طرق حل التربيعية…",
@@ -3093,7 +4529,13 @@ const QUIZZES = {
      "التفاضل"
     ],
     "a": 0,
-    "w": "أربع طرق أساسية."
+    "w": "أربع طرق أساسية.",
+    "topic": [
+     "معادلة تربيعية",
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    },
    {
     "q": "في 3x² + 2x − 1 = 0، المميز بيساوي؟",
@@ -3104,7 +4546,13 @@ const QUIZZES = {
      "12"
     ],
     "a": 0,
-    "w": "b² − 4ac = 4 − 4(3)(−1) = 16."
+    "w": "b² − 4ac = 4 − 4(3)(−1) = 16.",
+    "topic": [
+     "معادلة تربيعية",
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    },
    {
     "q": "لو المميز = صفر، المعادلة ليها…",
@@ -3115,7 +4563,12 @@ const QUIZZES = {
      "عدد لا نهائي من الحلول"
     ],
     "a": 0,
-    "w": "مميز صفر يعني جذر حقيقي واحد مكرر."
+    "w": "مميز صفر يعني جذر حقيقي واحد مكرر.",
+    "topic": [
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    },
    {
     "q": "حل x² − 5x + 6 = 0؟",
@@ -3126,7 +4579,13 @@ const QUIZZES = {
      "x = 5 أو x = 6"
     ],
     "a": 0,
-    "w": "(x−2)(x−3) = 0."
+    "w": "(x−2)(x−3) = 0.",
+    "topic": [
+     "معادلة تربيعية",
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    },
    {
     "q": "مجموع جذري x² − 5x + 6 = 0؟",
@@ -3137,7 +4596,13 @@ const QUIZZES = {
      "−6"
     ],
     "a": 0,
-    "w": "المجموع = −b/a = 5، والحاصل = c/a = 6."
+    "w": "المجموع = −b/a = 5، والحاصل = c/a = 6.",
+    "topic": [
+     "معادلة تربيعية",
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    },
    {
     "q": "حاصل ضرب جذري x² − 5x + 6 = 0؟",
@@ -3148,7 +4613,13 @@ const QUIZZES = {
      "−5"
     ],
     "a": 0,
-    "w": "الحاصل = c/a = 6."
+    "w": "الحاصل = c/a = 6.",
+    "topic": [
+     "معادلة تربيعية",
+     "المميز"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/03-quadratic-equations.pdf"
    }
   ],
   "04": [
@@ -3161,7 +4632,12 @@ const QUIZZES = {
      "رقم عادي"
     ],
     "a": 0,
-    "w": "الاتنين مع بعض."
+    "w": "الاتنين مع بعض.",
+    "topic": [
+     "متجه"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "q": "مقدار المتجه (3,4)؟",
@@ -3172,7 +4648,12 @@ const QUIZZES = {
      "1"
     ],
     "a": 0,
-    "w": "√(9+16) = 5."
+    "w": "√(9+16) = 5.",
+    "topic": [
+     "متجه"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "q": "جمع متجهين بيتم بـ…",
@@ -3183,7 +4664,13 @@ const QUIZZES = {
      "القسمة"
     ],
     "a": 0,
-    "w": "(x1+x2, y1+y2)."
+    "w": "(x1+x2, y1+y2).",
+    "topic": [
+     "متجه",
+     "المقدار"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "q": "الضرب القياسي (Dot Product) بين متجهين متعامدين؟",
@@ -3194,7 +4681,12 @@ const QUIZZES = {
      "لا نهائي"
     ],
     "a": 0,
-    "w": "cos 90 = 0 فالناتج صفر."
+    "w": "cos 90 = 0 فالناتج صفر.",
+    "topic": [
+     "ترتيب الضرب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "t": "tf",
@@ -3204,7 +4696,12 @@ const QUIZZES = {
      "خطأ"
     ],
     "a": 1,
-    "w": "المقدار √(9+16) = 5."
+    "w": "المقدار √(9+16) = 5.",
+    "topic": [
+     "المقدار"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "q": "مقدار المتجه (6, 8)؟",
@@ -3215,7 +4712,12 @@ const QUIZZES = {
      "7"
     ],
     "a": 0,
-    "w": "√(36+64) = 10."
+    "w": "√(36+64) = 10.",
+    "topic": [
+     "متجه"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "q": "الضرب القياسي (1,2)·(3,4)؟",
@@ -3226,7 +4728,13 @@ const QUIZZES = {
      "(3,8)"
     ],
     "a": 0,
-    "w": "1×3 + 2×4 = 11."
+    "w": "1×3 + 2×4 = 11.",
+    "topic": [
+     "متجه",
+     "المقدار"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "q": "ضرب متجه في عدد سالب بيعمل إيه؟",
@@ -3237,7 +4745,12 @@ const QUIZZES = {
      "بيخليه صفر"
     ],
     "a": 0,
-    "w": "الضرب في عدد سالب بيعكس الاتجاه."
+    "w": "الضرب في عدد سالب بيعكس الاتجاه.",
+    "topic": [
+     "فك الأقواس"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "q": "متجه الوحدة (Unit vector) طوله؟",
@@ -3248,7 +4761,12 @@ const QUIZZES = {
      "بيساوي المتجه نفسه"
     ],
     "a": 0,
-    "w": "متجه الوحدة طوله 1 وبيوصف الاتجاه بس."
+    "w": "متجه الوحدة طوله 1 وبيوصف الاتجاه بس.",
+    "topic": [
+     "متجه"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    },
    {
     "q": "طرح المتجهين (5,3) − (2,1)؟",
@@ -3259,7 +4777,13 @@ const QUIZZES = {
      "(2,3)"
     ],
     "a": 0,
-    "w": "بنطرح المركبات المتناظرة: 5−2 و3−1."
+    "w": "بنطرح المركبات المتناظرة: 5−2 و3−1.",
+    "topic": [
+     "متجه",
+     "المقدار"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/04-vectors.pdf"
    }
   ],
   "08": [
@@ -3272,7 +4796,12 @@ const QUIZZES = {
      "كسر عشري"
     ],
     "a": 0,
-    "w": "عمليات الصفوف ثم الرجوع بالتعويض."
+    "w": "عمليات الصفوف ثم الرجوع بالتعويض.",
+    "topic": [
+     "الحذف بطريقة جاوس"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    },
    {
     "q": "لو ظهر صف 0 = 5 فالنظام؟",
@@ -3283,7 +4812,12 @@ const QUIZZES = {
      "x=5"
     ],
     "a": 0,
-    "w": "نظام غير متسق."
+    "w": "نظام غير متسق.",
+    "topic": [
+     "اتساق النظام"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    },
    {
     "q": "عمليات الصفوف المسموحة تشمل؟",
@@ -3294,7 +4828,12 @@ const QUIZZES = {
      "تغيير المتغيرات"
     ],
     "a": 0,
-    "w": "جمع/طرح/ضرب صف بمقدار."
+    "w": "جمع/طرح/ضرب صف بمقدار.",
+    "topic": [
+     "الحذف بطريقة جاوس"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    },
    {
     "q": "قبل الحل لازم نتأكد إن؟",
@@ -3305,7 +4844,12 @@ const QUIZZES = {
      "عدد المعادلات = 2"
     ],
     "a": 0,
-    "w": "الاتساق أولًا."
+    "w": "الاتساق أولًا.",
+    "topic": [
+     "صيغة المصفوفة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    },
    {
     "q": "في الحذف بجاوس، لو ظهر صف (0 0 0 | 0) معناه؟",
@@ -3316,7 +4860,12 @@ const QUIZZES = {
      "خطأ في الحساب"
     ],
     "a": 0,
-    "w": "0 = 0 صف صحيح دايمًا، فبيبقى فيه متغير حر."
+    "w": "0 = 0 صف صحيح دايمًا، فبيبقى فيه متغير حر.",
+    "topic": [
+     "اتساق النظام"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    },
    {
     "q": "عمليات الصفوف المسموحة بتحافظ على…",
@@ -3327,7 +4876,12 @@ const QUIZZES = {
      "نفس عدد الأعمدة"
     ],
     "a": 0,
-    "w": "العمليات دي بتغيّر الشكل بس مش مجموعة الحل."
+    "w": "العمليات دي بتغيّر الشكل بس مش مجموعة الحل.",
+    "topic": [
+     "الحذف بطريقة جاوس"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    },
    {
     "q": "بعد الشكل المثلثي بنكمل بـ…",
@@ -3338,7 +4892,12 @@ const QUIZZES = {
      "القسمة على صفر"
     ],
     "a": 0,
-    "w": "بنطلع من آخر متغير ونرجع لفوق."
+    "w": "بنطلع من آخر متغير ونرجع لفوق.",
+    "topic": [
+     "التحقق بالتعويض"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    },
    {
     "q": "لو النظام 3 معادلات في 3 مجاهيل ومحدد المعاملات ≠ 0؟",
@@ -3349,7 +4908,12 @@ const QUIZZES = {
      "حلين"
     ],
     "a": 0,
-    "w": "محدد غير صفر يعني النظام متسق ومستقل."
+    "w": "محدد غير صفر يعني النظام متسق ومستقل.",
+    "topic": [
+     "اتساق النظام"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    },
    {
     "q": "نظام متسق (consistent) معناه؟",
@@ -3360,7 +4924,12 @@ const QUIZZES = {
      "مجهوله واحد"
     ],
     "a": 0,
-    "w": "المتسق عنده حل، والمتناقض مفيش."
+    "w": "المتسق عنده حل، والمتناقض مفيش.",
+    "topic": [
+     "اتساق النظام"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/08-matrices-part-4.pdf"
    }
   ],
   "09": [
@@ -3373,7 +4942,13 @@ const QUIZZES = {
      "مش موجود"
     ],
     "a": 2,
-    "w": "i = √−1 فـ √−9 = 3i."
+    "w": "i = √−1 فـ √−9 = 3i.",
+    "topic": [
+     "مجموعات الأعداد",
+     "الأعداد المركبة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    },
    {
     "q": "أي عدد ده غير نسبي؟",
@@ -3384,7 +4959,13 @@ const QUIZZES = {
      "0.25"
     ],
     "a": 2,
-    "w": "√2 مش نسبة بين عددين صحيحين."
+    "w": "√2 مش نسبة بين عددين صحيحين.",
+    "topic": [
+     "مجموعات الأعداد",
+     "الأعداد المركبة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    },
    {
     "q": "العدد المركب 2 + 3i: الجزء التخيلي؟",
@@ -3395,7 +4976,12 @@ const QUIZZES = {
      "5"
     ],
     "a": 1,
-    "w": "a + bi: الجزء التخيلي هو b = 3."
+    "w": "a + bi: الجزء التخيلي هو b = 3.",
+    "topic": [
+     "الأعداد المركبة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    },
    {
     "q": "المجموعات بالترتيب من الأصغر للأكبر؟",
@@ -3406,7 +4992,12 @@ const QUIZZES = {
      "I ⊂ N ⊂ Q"
     ],
     "a": 0,
-    "w": "كل مجموعة بتشمل اللي قبلها."
+    "w": "كل مجموعة بتشمل اللي قبلها.",
+    "topic": [
+     "مجموعات الأعداد"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    },
    {
     "q": "i² بتساوي؟",
@@ -3417,7 +5008,13 @@ const QUIZZES = {
      "0"
     ],
     "a": 0,
-    "w": "i هو جذر −1، فمربعه −1."
+    "w": "i هو جذر −1، فمربعه −1.",
+    "topic": [
+     "مجموعات الأعداد",
+     "الأعداد المركبة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    },
    {
     "q": "(2 + 3i) + (1 − 4i)؟",
@@ -3428,7 +5025,12 @@ const QUIZZES = {
      "3 + i"
     ],
     "a": 0,
-    "w": "بنجمع الأجزاء الحقيقية والتخيلية لوحدها."
+    "w": "بنجمع الأجزاء الحقيقية والتخيلية لوحدها.",
+    "topic": [
+     "صيغة المصفوفة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    },
    {
     "q": "مقياس العدد المركب 3 + 4i؟",
@@ -3439,7 +5041,12 @@ const QUIZZES = {
      "1"
     ],
     "a": 0,
-    "w": "√(9+16) = 5."
+    "w": "√(9+16) = 5.",
+    "topic": [
+     "الأعداد المركبة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    },
    {
     "q": "المرافق (conjugate) لـ 2 + 3i؟",
@@ -3450,7 +5057,12 @@ const QUIZZES = {
      "3 + 2i"
     ],
     "a": 0,
-    "w": "المرافق بيغيّر إشارة الجزء التخيلي بس."
+    "w": "المرافق بيغيّر إشارة الجزء التخيلي بس.",
+    "topic": [
+     "الأعداد المركبة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    },
    {
     "q": "(2 + 3i)(1 − 4i)؟",
@@ -3461,7 +5073,13 @@ const QUIZZES = {
      "−10 − 5i"
     ],
     "a": 0,
-    "w": "2 − 8i + 3i − 12i² = 14 − 5i."
+    "w": "2 − 8i + 3i − 12i² = 14 − 5i.",
+    "topic": [
+     "مجموعات الأعداد",
+     "الأعداد المركبة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/09-lecture-9.pdf"
    }
   ],
   "07": [
@@ -3474,7 +5092,12 @@ const QUIZZES = {
      "AB = X"
     ],
     "a": 0,
-    "w": "المعاملات في A والمجاهيل في X والثوابت في B."
+    "w": "المعاملات في A والمجاهيل في X والثوابت في B.",
+    "topic": [
+     "صيغة المصفوفة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    },
    {
     "q": "حل النظام بطريقة المقلوب؟",
@@ -3485,7 +5108,12 @@ const QUIZZES = {
      "X = A/B"
     ],
     "a": 0,
-    "w": "بنضرب من الشمال في A⁻¹."
+    "w": "بنضرب من الشمال في A⁻¹.",
+    "topic": [
+     "طريقة المقلوب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    },
    {
     "q": "إمتى طريقة المقلوب متشتغلش؟",
@@ -3496,7 +5124,12 @@ const QUIZZES = {
      "لما A مصفوفة وحدة"
     ],
     "a": 0,
-    "w": "مفيش مقلوب لو المحدد صفر."
+    "w": "مفيش مقلوب لو المحدد صفر.",
+    "topic": [
+     "طريقة المقلوب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    },
    {
     "q": "ضرب المصفوفات AB = BA؟",
@@ -3507,7 +5140,12 @@ const QUIZZES = {
      "لو المصفوفتين مربعتين"
     ],
     "a": 1,
-    "w": "الضرب مش تبديلي."
+    "w": "الضرب مش تبديلي.",
+    "topic": [
+     "ترتيب الضرب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    },
    {
     "q": "محدد المصفوفة [[2,3],[1,4]]؟",
@@ -3518,7 +5156,14 @@ const QUIZZES = {
      "3"
     ],
     "a": 0,
-    "w": "ad − bc = 8 − 3 = 5."
+    "w": "ad − bc = 8 − 3 = 5.",
+    "topic": [
+     "صيغة المصفوفة",
+     "طريقة المقلوب",
+     "ترتيب الضرب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    },
    {
     "q": "المصفوفة مالهاش مقلوب لو المحدد…",
@@ -3529,7 +5174,12 @@ const QUIZZES = {
      "سالب"
     ],
     "a": 0,
-    "w": "المحدد صفر يعني المصفوفة شاذة (singular) وملهاش مقلوب."
+    "w": "المحدد صفر يعني المصفوفة شاذة (singular) وملهاش مقلوب.",
+    "topic": [
+     "طريقة المقلوب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    },
    {
     "q": "المصفوفة identity في الضرب بتعمل إيه؟",
@@ -3540,7 +5190,14 @@ const QUIZZES = {
      "بتمسحها"
     ],
     "a": 0,
-    "w": "A × I = A، زي الضرب في 1."
+    "w": "A × I = A، زي الضرب في 1.",
+    "topic": [
+     "صيغة المصفوفة",
+     "طريقة المقلوب",
+     "ترتيب الضرب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    },
    {
     "q": "مقلوب [[2,3],[1,4]] بيتضرب في…",
@@ -3551,7 +5208,14 @@ const QUIZZES = {
      "0"
     ],
     "a": 0,
-    "w": "مقلوب 2×2 = 1/(ad−bc) × [[d,−b],[−c,a]]."
+    "w": "مقلوب 2×2 = 1/(ad−bc) × [[d,−b],[−c,a]].",
+    "topic": [
+     "صيغة المصفوفة",
+     "طريقة المقلوب",
+     "ترتيب الضرب"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    },
    {
     "q": "النظام AX = B ليه حل واحد لما…",
@@ -3562,7 +5226,12 @@ const QUIZZES = {
      "A مصفوفة صفر"
     ],
     "a": 0,
-    "w": "محدد غير صفر يعني A قابلة للعكس والحل وحيد."
+    "w": "محدد غير صفر يعني A قابلة للعكس والحل وحيد.",
+    "topic": [
+     "صيغة المصفوفة"
+    ],
+    "src": "bank",
+    "ref": "files/mathematics/07-matrices-part-3.pdf"
    }
   ]
  },
@@ -3577,7 +5246,13 @@ const QUIZZES = {
      "worked"
     ],
     "a": 2,
-    "w": "since 2019 مع المضارع التام: has worked."
+    "w": "since 2019 مع المضارع التام: has worked.",
+    "topic": [
+     "المضارع البسيط",
+     "المضارع المستمر"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "Look! The bus ____.",
@@ -3588,7 +5263,12 @@ const QUIZZES = {
      "has come"
     ],
     "a": 1,
-    "w": "Look! علامة على حدث بيحصل دلوقتي → مضارع مستمر."
+    "w": "Look! علامة على حدث بيحصل دلوقتي → مضارع مستمر.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "Water ____ at 100°C.",
@@ -3599,7 +5279,12 @@ const QUIZZES = {
      "boiled"
     ],
     "a": 2,
-    "w": "حقيقة علمية → مضارع بسيط، ومع it بنضيف s."
+    "w": "حقيقة علمية → مضارع بسيط، ومع it بنضيف s.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "I ____ this book three times.",
@@ -3610,7 +5295,12 @@ const QUIZZES = {
      "was reading"
     ],
     "a": 2,
-    "w": "عدد مرات لحد دلوقتي → مضارع تام: have read."
+    "w": "عدد مرات لحد دلوقتي → مضارع تام: have read.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "The ____ toys are everywhere.",
@@ -3621,7 +5311,12 @@ const QUIZZES = {
      "childs"
     ],
     "a": 1,
-    "w": "children جمع شاذ، فالملكية بتبقى children’s."
+    "w": "children جمع شاذ، فالملكية بتبقى children’s.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "The dog wagged ____ tail.",
@@ -3632,7 +5327,12 @@ const QUIZZES = {
      "it"
     ],
     "a": 1,
-    "w": "its = ملكية، و it’s = it is."
+    "w": "its = ملكية، و it’s = it is.",
+    "topic": [
+     "صفات الملكية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "They ____ to the cinema yesterday.",
@@ -3643,7 +5343,12 @@ const QUIZZES = {
      "gone"
     ],
     "a": 2,
-    "w": "yesterday → ماضي بسيط، و go شاذة بتبقى went."
+    "w": "yesterday → ماضي بسيط، و go شاذة بتبقى went.",
+    "topic": [
+     "الماضي البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "While we ____ dinner, the phone rang.",
@@ -3654,7 +5359,12 @@ const QUIZZES = {
      "are having"
     ],
     "a": 1,
-    "w": "حدث كان مستمر واتقطع → ماضي مستمر: were having."
+    "w": "حدث كان مستمر واتقطع → ماضي مستمر: were having.",
+    "topic": [
+     "الماضي التام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "He asked me ____ I had finished the report.",
@@ -3665,7 +5375,12 @@ const QUIZZES = {
      "which"
     ],
     "a": 1,
-    "w": "سؤال غير مباشر إجابته نعم/لا → if أو whether."
+    "w": "سؤال غير مباشر إجابته نعم/لا → if أو whether.",
+    "topic": [
+     "الماضي التام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "Could you tell me where ____?",
@@ -3676,7 +5391,12 @@ const QUIZZES = {
      "the lab does"
     ],
     "a": 1,
-    "w": "السؤال غير المباشر بترتيب الجملة العادية: the lab is."
+    "w": "السؤال غير المباشر بترتيب الجملة العادية: the lab is.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "This is ____ book, not mine.",
@@ -3687,7 +5407,12 @@ const QUIZZES = {
      "of Ahmed"
     ],
     "a": 1,
-    "w": "شخص + ’s للملكية."
+    "w": "شخص + ’s للملكية.",
+    "topic": [
+     "إضافة 's"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "I’m interested ____ artificial intelligence.",
@@ -3698,7 +5423,12 @@ const QUIZZES = {
      "for"
     ],
     "a": 2,
-    "w": "الصح: interested in."
+    "w": "الصح: interested in.",
+    "topic": [
+     "الذكاء الاصطناعي والبيانات"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "The dataset ____ analysed before the model was trained.",
@@ -3709,7 +5439,12 @@ const QUIZZES = {
      "be"
     ],
     "a": 1,
-    "w": "The dataset مفرد → was. (data ممكن تيجي جمع في الكتابة الأكاديمية، فالسؤال بيستخدم dataset عشان تبقى فيه إجابة واحدة واضحة.)"
+    "w": "The dataset مفرد → was. (data ممكن تيجي جمع في الكتابة الأكاديمية، فالسؤال بيستخدم dataset عشان تبقى فيه إجابة واحدة واضحة.)",
+    "topic": [
+     "الكتابة الأكاديمية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "She works ____ a network administrator.",
@@ -3720,7 +5455,12 @@ const QUIZZES = {
      "how"
     ],
     "a": 1,
-    "w": "as = بصفة/كوظيفة."
+    "w": "as = بصفة/كوظيفة.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "If the data ____ incomplete, the prediction will be wrong.",
@@ -3731,7 +5471,12 @@ const QUIZZES = {
      "was"
     ],
     "a": 0,
-    "w": "شرط من النوع الأول: if + مضارع بسيط، والنتيجة will."
+    "w": "شرط من النوع الأول: if + مضارع بسيط، والنتيجة will.",
+    "topic": [
+     "الذكاء الاصطناعي والبيانات"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "He didn’t use to ____ late.",
@@ -3742,7 +5487,12 @@ const QUIZZES = {
      "works"
     ],
     "a": 2,
-    "w": "بعد didn’t use to بنستخدم المصدر: work."
+    "w": "بعد didn’t use to بنستخدم المصدر: work.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "The lecture was ____ boring that half the class slept.",
@@ -3753,7 +5503,12 @@ const QUIZZES = {
      "too"
     ],
     "a": 0,
-    "w": "so + صفة + that."
+    "w": "so + صفة + that.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "It was ____ interesting lecture that I took notes.",
@@ -3764,7 +5519,12 @@ const QUIZZES = {
      "very"
     ],
     "a": 1,
-    "w": "such a/an + صفة + اسم."
+    "w": "such a/an + صفة + اسم.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "I ____ my email when the system crashed.",
@@ -3775,7 +5535,12 @@ const QUIZZES = {
      "check"
     ],
     "a": 1,
-    "w": "حدث مستمر اتقطع → ماضي مستمر."
+    "w": "حدث مستمر اتقطع → ماضي مستمر.",
+    "topic": [
+     "ماضي اتقطع بحدث"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "Have you finished the assignment ____?",
@@ -3786,7 +5551,12 @@ const QUIZZES = {
      "ever"
     ],
     "a": 0,
-    "w": "في السؤال بنستخدم yet في الآخر."
+    "w": "في السؤال بنستخدم yet في الآخر.",
+    "topic": [
+     "الماضي التام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "في المضارع البسيط مع he/she/it بنضيف s للفعل.",
@@ -3795,7 +5565,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 0,
-    "w": "صح: He studies every day."
+    "w": "صح: He studies every day.",
+    "topic": [
+     "المضارع البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "بنستخدم المضارع المستمر مع الأفعال الحالة زي know و want.",
@@ -3804,7 +5579,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: أفعال الحالة مش بتاخد ing عادةً."
+    "w": "غلط: أفعال الحالة مش بتاخد ing عادةً.",
+    "topic": [
+     "المضارع البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "كلمة its معناها it is.",
@@ -3813,7 +5593,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: it’s هي it is، و its ملكية."
+    "w": "غلط: it’s هي it is، و its ملكية.",
+    "topic": [
+     "صفات الملكية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "جمع child هو childs.",
@@ -3822,7 +5607,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: children."
+    "w": "غلط: children.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "بنستخدم ’s مع الأشياء زي the back of the bus.",
@@ -3831,7 +5621,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: مع الأشياء بنستخدم of غالبًا."
+    "w": "غلط: مع الأشياء بنستخدم of غالبًا.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "بعد العبارة المؤدبة Could you tell me بنستخدم ترتيب السؤال العادي (فعل قبل فاعل).",
@@ -3840,7 +5635,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: بنرجع لترتيب الجملة العادية: فاعل ثم فعل."
+    "w": "غلط: بنرجع لترتيب الجملة العادية: فاعل ثم فعل.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "في الماضي التام بنستخدم had + التصريف الثالث.",
@@ -3849,7 +5649,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 0,
-    "w": "صح: had saved / had left."
+    "w": "صح: had saved / had left.",
+    "topic": [
+     "الماضي التام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "so بتتخدم قبل اسم، و such قبل صفة بس.",
@@ -3858,7 +5663,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: so + صفة/ظرف، و such + اسم (غالبًا مع صفة)."
+    "w": "غلط: so + صفة/ظرف، و such + اسم (غالبًا مع صفة).",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "hardly معناها «بجهد كبير».",
@@ -3867,7 +5677,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: hardly = تقريبًا مش/بالكاد، و hard = بجهد."
+    "w": "غلط: hardly = تقريبًا مش/بالكاد، و hard = بجهد.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "actually معناها «حاليًا/دلوقتي».",
@@ -3876,7 +5691,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: actually = في الحقيقة، و at the moment = دلوقتي."
+    "w": "غلط: actually = في الحقيقة، و at the moment = دلوقتي.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "arrive in بتتخدم مع المدن والدول.",
@@ -3885,7 +5705,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 0,
-    "w": "صح: arrive in Cairo، و arrive at the airport."
+    "w": "صح: arrive in Cairo، و arrive at the airport.",
+    "topic": [
+     "أسئلة الاستفهام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "dependent on هي التركيبة الصح مع depend.",
@@ -3894,7 +5719,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: depend on."
+    "w": "غلط: depend on.",
+    "topic": [
+     "الذكاء الاصطناعي والبيانات"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "النبر في الأسماء ذات المقطعين غالبًا على المقطع الأول.",
@@ -3903,7 +5733,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 0,
-    "w": "صح: REcord (اسم) و reCORD (فعل)."
+    "w": "صح: REcord (اسم) و reCORD (فعل).",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "صوت الـ-s في watches بيتنطق /s/.",
@@ -3912,7 +5747,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: /ɪz/."
+    "w": "غلط: /ɪz/.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "ship و sheep نفس النطق.",
@@ -3921,7 +5761,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: /ʃɪp/ قصيرة و /ʃiːp/ طويلة."
+    "w": "غلط: /ʃɪp/ قصيرة و /ʃiːp/ طويلة.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "الكتابة الأكاديمية بتستخدم الاختصارات زي can’t و don’t.",
@@ -3930,7 +5775,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: بنكتب cannot و do not."
+    "w": "غلط: بنكتب cannot و do not.",
+    "topic": [
+     "الكتابة الأكاديمية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "في الكتابة الأكاديمية بنكتب «I think that» قبل كل رأي.",
@@ -3939,7 +5789,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: الأسلوب الأكاديمي موضوعي، بنذكر الحقيقة مباشرة."
+    "w": "غلط: الأسلوب الأكاديمي موضوعي، بنذكر الحقيقة مباشرة.",
+    "topic": [
+     "الكتابة الأكاديمية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "برامج IT بتُستخدم لتطوير وإدارة الأنظمة والشبكات وقواعد البيانات.",
@@ -3948,7 +5803,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 0,
-    "w": "صح: Windows و Linux و Visual Studio أمثلة."
+    "w": "صح: Windows و Linux و Visual Studio أمثلة.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "Excel و Photoshop أمثلة على برامج IT.",
@@ -3957,7 +5817,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 1,
-    "w": "غلط: دي برامج غير IT بتخدم المستخدم النهائي."
+    "w": "غلط: دي برامج غير IT بتخدم المستخدم النهائي.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "monitor معناها «يراقب ويتابع».",
@@ -3966,7 +5831,12 @@ const QUIZZES = {
      "غلط"
     ],
     "a": 0,
-    "w": "صح: monitor = watch and check."
+    "w": "صح: monitor = watch and check.",
+    "topic": [
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "maintain = ؟",
@@ -3977,7 +5847,12 @@ const QUIZZES = {
      "يطبع"
     ],
     "a": 1,
-    "w": "maintain = keep working well."
+    "w": "maintain = keep working well.",
+    "topic": [
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "end user = ؟",
@@ -3988,7 +5863,12 @@ const QUIZZES = {
      "مدير الشركة"
     ],
     "a": 1,
-    "w": "end user = اللي بيستخدم البرنامج في شغله."
+    "w": "end user = اللي بيستخدم البرنامج في شغله.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "analyze = ؟",
@@ -3999,7 +5879,12 @@ const QUIZZES = {
      "يوقف"
     ],
     "a": 0,
-    "w": "analyze = examine carefully."
+    "w": "analyze = examine carefully.",
+    "topic": [
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "accurately = ؟",
@@ -4010,7 +5895,12 @@ const QUIZZES = {
      "بالمجان"
     ],
     "a": 1,
-    "w": "accurately = correctly / بدقة."
+    "w": "accurately = correctly / بدقة.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "divide = ؟",
@@ -4021,7 +5911,12 @@ const QUIZZES = {
      "يكتب"
     ],
     "a": 1,
-    "w": "divide = separate."
+    "w": "divide = separate.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "related = ؟",
@@ -4032,7 +5927,12 @@ const QUIZZES = {
      "غالي"
     ],
     "a": 1,
-    "w": "related = connected."
+    "w": "related = connected.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "major = ؟",
@@ -4043,7 +5943,12 @@ const QUIZZES = {
      "رخيص"
     ],
     "a": 1,
-    "w": "major = important."
+    "w": "major = important.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "operating system = ؟",
@@ -4054,7 +5959,12 @@ const QUIZZES = {
      "كابل شبكة"
     ],
     "a": 1,
-    "w": "زي Windows و Linux."
+    "w": "زي Windows و Linux.",
+    "topic": [
+     "برامج IT وغير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "framework = ؟",
@@ -4065,7 +5975,12 @@ const QUIZZES = {
      "راوتر"
     ],
     "a": 0,
-    "w": "framework = إطار عمل للبناء عليه."
+    "w": "framework = إطار عمل للبناء عليه.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "database = ؟",
@@ -4076,7 +5991,12 @@ const QUIZZES = {
      "سماعة"
     ],
     "a": 0,
-    "w": "database = مكان تخزين البيانات منظم."
+    "w": "database = مكان تخزين البيانات منظم.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "update = ؟",
@@ -4087,7 +6007,12 @@ const QUIZZES = {
      "يخفي"
     ],
     "a": 0,
-    "w": "update = يحدّث لنسخة أحدث."
+    "w": "update = يحدّث لنسخة أحدث.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "back up = ؟",
@@ -4098,7 +6023,12 @@ const QUIZZES = {
      "يفصل الكهربا"
     ],
     "a": 0,
-    "w": "back up = نسخة احتياطية."
+    "w": "back up = نسخة احتياطية.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "إيه نطق كلمة record لما تكون فعل (يسجّل)؟",
@@ -4109,7 +6039,12 @@ const QUIZZES = {
      "/rekord/ بالسكون"
     ],
     "a": 1,
-    "w": "الفعل النبر على المقطع التاني: reCORD."
+    "w": "الفعل النبر على المقطع التاني: reCORD.",
+    "topic": [
+     "تشديد المقطع"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "إيه الفرق بين full و fool؟",
@@ -4120,7 +6055,12 @@ const QUIZZES = {
      "fool اسم بس"
     ],
     "a": 1,
-    "w": "الفرق في طول الصوت."
+    "w": "الفرق في طول الصوت.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "صوت الـ-s في books بيتنطق إيه؟",
@@ -4131,7 +6071,12 @@ const QUIZZES = {
      "مش بيتنطق"
     ],
     "a": 1,
-    "w": "بعد صوت مهموس → /s/."
+    "w": "بعد صوت مهموس → /s/.",
+    "topic": [
+     "إضافة 's"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "صوت الـ-s في keys بيتنطق إيه؟",
@@ -4142,7 +6087,12 @@ const QUIZZES = {
      "/t/"
     ],
     "a": 1,
-    "w": "بعد صوت مجهور → /z/."
+    "w": "بعد صوت مجهور → /z/.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "إيه الكلمة اللي النبر فيها على المقطع التاني؟",
@@ -4153,7 +6103,12 @@ const QUIZZES = {
      "DOCtor"
     ],
     "a": 1,
-    "w": "address النبر على التاني: /əˈdres/."
+    "w": "address النبر على التاني: /əˈdres/.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "prepositions: I’m good ____ maths.",
@@ -4164,7 +6119,12 @@ const QUIZZES = {
      "of"
     ],
     "a": 1,
-    "w": "good at."
+    "w": "good at.",
+    "topic": [
+     "امتحان تجريبي على شكل الفاينل — ٦٠ سؤال"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "prepositions: It depends ____ the data quality.",
@@ -4175,7 +6135,12 @@ const QUIZZES = {
      "for"
     ],
     "a": 1,
-    "w": "depend on."
+    "w": "depend on.",
+    "topic": [
+     "الذكاء الاصطناعي والبيانات"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "indirect question: Do you know ____?",
@@ -4186,7 +6151,12 @@ const QUIZZES = {
      "is what time"
     ],
     "a": 1,
-    "w": "ترتيب الجملة العادية بعد العبارة المؤدبة."
+    "w": "ترتيب الجملة العادية بعد العبارة المؤدبة.",
+    "topic": [
+     "أسئلة الاستفهام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    }
   ],
   "04": [
@@ -4199,7 +6169,13 @@ const QUIZZES = {
      "sheep فعل"
     ],
     "a": 1,
-    "w": "الفرق في طول الصوت: /ɪ/ قصير و /iː/ طويل."
+    "w": "الفرق في طول الصوت: /ɪ/ قصير و /iː/ طويل.",
+    "topic": [
+     "تشديد المقطع",
+     "تغيّر التشديد"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "صوت الـ-s في watches بيتنطق إيه؟",
@@ -4210,7 +6186,13 @@ const QUIZZES = {
      "مش بيتنطق"
     ],
     "a": 2,
-    "w": "بعد s, z, ch, sh, x بنضيف صوت /ɪz/."
+    "w": "بعد s, z, ch, sh, x بنضيف صوت /ɪz/.",
+    "topic": [
+     "تشديد المقطع",
+     "تغيّر التشديد"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "record (اسم) النبر فيه على أنهي مقطع؟",
@@ -4221,7 +6203,12 @@ const QUIZZES = {
      "مفيش نبر"
     ],
     "a": 0,
-    "w": "الأسماء غالبًا النبر على المقطع الأول."
+    "w": "الأسماء غالبًا النبر على المقطع الأول.",
+    "topic": [
+     "تشديد المقطع"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "إيه الصوت اللي في آخر كلمة keys؟",
@@ -4232,7 +6219,13 @@ const QUIZZES = {
      "/t/"
     ],
     "a": 1,
-    "w": "بعد صوت مجهور زي ee بننطق /z/."
+    "w": "بعد صوت مجهور زي ee بننطق /z/.",
+    "topic": [
+     "تشديد المقطع",
+     "تغيّر التشديد"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "صوت الـ-s في books؟",
@@ -4243,7 +6236,12 @@ const QUIZZES = {
      "/d/"
     ],
     "a": 1,
-    "w": "بعد صوت مهموس زي k بننطق /s/."
+    "w": "بعد صوت مهموس زي k بننطق /s/.",
+    "topic": [
+     "إضافة 's"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "PRE-sent (اسم) وpre-SENT (فعل) — الفرق بينهم إيه؟",
@@ -4254,7 +6252,13 @@ const QUIZZES = {
      "النهاية"
     ],
     "a": 0,
-    "w": "نفس الحروف، التشديد بس هو اللي بيغيّر النوع والمعنى."
+    "w": "نفس الحروف، التشديد بس هو اللي بيغيّر النوع والمعنى.",
+    "topic": [
+     "تشديد المقطع",
+     "تغيّر التشديد"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "التشديد الغلط بيعمل إيه؟",
@@ -4265,7 +6269,12 @@ const QUIZZES = {
      "بيبطّأ الكلام"
     ],
     "a": 1,
-    "w": "حتى لو الحروف صح، التشديد الغلط بيلخبط اللي بيسمع."
+    "w": "حتى لو الحروف صح، التشديد الغلط بيلخبط اللي بيسمع.",
+    "topic": [
+     "تشديد المقطع"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "المقطع المشدد بيتنطق إزاي؟",
@@ -4276,7 +6285,12 @@ const QUIZZES = {
      "بيتشال"
     ],
     "a": 1,
-    "w": "المقطع المشدد أعلى وأطول من الباقي."
+    "w": "المقطع المشدد أعلى وأطول من الباقي.",
+    "topic": [
+     "تشديد المقطع"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "كلمة RE-cord (اسم) معناها إيه؟",
@@ -4287,7 +6301,12 @@ const QUIZZES = {
      "تسجيلات"
     ],
     "a": 1,
-    "w": "الاسم REcord = تسجيل، والفعل reCORD = يسجّل."
+    "w": "الاسم REcord = تسجيل، والفعل reCORD = يسجّل.",
+    "topic": [
+     "تغيّر التشديد"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    },
    {
     "q": "أي كلمة فعل وتشديدها في آخرها؟",
@@ -4298,7 +6317,12 @@ const QUIZZES = {
      "RECord"
     ],
     "a": 1,
-    "w": "الأفعال غالبًا التشديد على المقطع التاني."
+    "w": "الأفعال غالبًا التشديد على المقطع التاني.",
+    "topic": [
+     "تشديد المقطع"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/word-stress.pdf"
    }
   ],
   "05": [
@@ -4310,7 +6334,12 @@ const QUIZZES = {
      "Could you tell me where does the lab?"
     ],
     "a": 1,
-    "w": "بعد العبارة المؤدبة بترتيب الجملة العادية."
+    "w": "بعد العبارة المؤدبة بترتيب الجملة العادية.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "بنستخدم إيه في السؤال غير المباشر اللي إجابته نعم/لا؟",
@@ -4321,7 +6350,13 @@ const QUIZZES = {
      "which"
     ],
     "a": 1,
-    "w": "if أو whether."
+    "w": "if أو whether.",
+    "topic": [
+     "أسئلة نعم/لا",
+     "أسئلة الاستفهام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "في السؤال غير المباشر بنستخدم do/does/did؟",
@@ -4332,7 +6367,12 @@ const QUIZZES = {
      "بس مع he"
     ],
     "a": 1,
-    "w": "مفيش do/does/did جوه الجزء غير المباشر."
+    "w": "مفيش do/does/did جوه الجزء غير المباشر.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "إيه الصح: Do you know ___?",
@@ -4342,7 +6382,13 @@ const QUIZZES = {
      "what time does it"
     ],
     "a": 1,
-    "w": "الفاعل قبل الفعل: what time it is."
+    "w": "الفاعل قبل الفعل: what time it is.",
+    "topic": [
+     "أسئلة نعم/لا",
+     "أسئلة الاستفهام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "إيه من دول عبارة افتتاحية مؤدبة؟",
@@ -4353,7 +6399,12 @@ const QUIZZES = {
      "Say it"
     ],
     "a": 1,
-    "w": "Would you mind telling me — مؤدبة."
+    "w": "Would you mind telling me — مؤدبة.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "She likes coffee → السؤال الصح؟",
@@ -4364,7 +6415,12 @@ const QUIZZES = {
      "Is she like coffee?"
     ],
     "a": 0,
-    "w": "مع she بنستخدم does والفعل يرجع للمصدر."
+    "w": "مع she بنستخدم does والفعل يرجع للمصدر.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "They went to Cairo → السؤال الصح؟",
@@ -4375,7 +6431,12 @@ const QUIZZES = {
      "Where did they went?"
     ],
     "a": 1,
-    "w": "did + الفعل في المصدر."
+    "w": "did + الفعل في المصدر.",
+    "topic": [
+     "أسئلة الاستفهام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "أسئلة Yes/No بتبدأ بإيه؟",
@@ -4386,7 +6447,12 @@ const QUIZZES = {
      "حرف جر"
     ],
     "a": 0,
-    "w": "Do/Does/Did أو am/is/are."
+    "w": "Do/Does/Did أو am/is/are.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "ترتيب سؤال WH الصح؟",
@@ -4397,7 +6463,12 @@ const QUIZZES = {
      "WH + فعل + فاعل"
     ],
     "a": 0,
-    "w": "Where did they go؟"
+    "w": "Where did they go؟",
+    "topic": [
+     "أسئلة الاستفهام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    },
    {
     "q": "____ you like some tea? (عرض مؤدب)",
@@ -4408,7 +6479,13 @@ const QUIZZES = {
      "Did"
     ],
     "a": 0,
-    "w": "Would you like… عرض مؤدب."
+    "w": "Would you like… عرض مؤدب.",
+    "topic": [
+     "أسئلة نعم/لا",
+     "أسئلة الاستفهام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/question-formation.docx"
    }
   ],
   "01": [
@@ -4421,7 +6498,12 @@ const QUIZZES = {
      "خطة مستقبلية"
     ],
     "a": 0,
-    "w": "روتين وحقائق: I study every day."
+    "w": "روتين وحقائق: I study every day.",
+    "topic": [
+     "المضارع البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "q": "Present Continuous بيتكوّن من…",
@@ -4432,7 +6514,12 @@ const QUIZZES = {
      "will + verb"
     ],
     "a": 0,
-    "w": "بيوصف حدث شغّال دلوقتي."
+    "w": "بيوصف حدث شغّال دلوقتي.",
+    "topic": [
+     "المضارع المستمر"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "q": "He ___ to school every day.",
@@ -4443,7 +6530,12 @@ const QUIZZES = {
      "is go"
     ],
     "a": 1,
-    "w": "مع he/she/it بنضيف s في المضارع البسيط."
+    "w": "مع he/she/it بنضيف s في المضارع البسيط.",
+    "topic": [
+     "المضارع البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "q": "كلمة like: She ___ coffee.",
@@ -4454,7 +6546,12 @@ const QUIZZES = {
      "is like"
     ],
     "a": 1,
-    "w": "نفس قاعدة الإضافة s."
+    "w": "نفس قاعدة الإضافة s.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "t": "short",
@@ -4462,7 +6559,13 @@ const QUIZZES = {
     "answers": [
      "likes"
     ],
-    "w": "مع she بنضيف s."
+    "w": "مع she بنضيف s.",
+    "topic": [
+     "أسئلة نعم/لا",
+     "المضارع البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "q": "She ____ coffee every morning.",
@@ -4473,7 +6576,12 @@ const QUIZZES = {
      "drink"
     ],
     "a": 0,
-    "w": "عادة متكررة → مضارع بسيط، ومع she بنضيف s."
+    "w": "عادة متكررة → مضارع بسيط، ومع she بنضيف s.",
+    "topic": [
+     "المضارع البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "q": "Listen! The phone ____.",
@@ -4484,7 +6592,12 @@ const QUIZZES = {
      "ring"
     ],
     "a": 1,
-    "w": "حدث بيحصل دلوقتي → مضارع مستمر."
+    "w": "حدث بيحصل دلوقتي → مضارع مستمر.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "q": "مع he/she/it في المضارع البسيط بنعمل إيه؟",
@@ -4495,7 +6608,12 @@ const QUIZZES = {
      "مفيش تغيير"
     ],
     "a": 0,
-    "w": "He works / She drinks — دايما s مع he/she/it."
+    "w": "He works / She drinks — دايما s مع he/she/it.",
+    "topic": [
+     "المضارع البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "q": "أي جملة صح؟",
@@ -4506,7 +6624,12 @@ const QUIZZES = {
      "She drinks coffee now yesterday."
     ],
     "a": 0,
-    "w": "المستمر = am/is/are + فعل + ing."
+    "w": "المستمر = am/is/are + فعل + ing.",
+    "topic": [
+     "المضارع المستمر"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    },
    {
     "q": "I ____ for a new laptop these days.",
@@ -4517,7 +6640,12 @@ const QUIZZES = {
      "looks"
     ],
     "a": 1,
-    "w": "حاجة مؤقتة بتحصل الفترة دي → مضارع مستمر."
+    "w": "حاجة مؤقتة بتحصل الفترة دي → مضارع مستمر.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/present-tenses.pdf"
    }
   ],
   "02": [
@@ -4530,7 +6658,12 @@ const QUIZZES = {
      "have + verb"
     ],
     "a": 0,
-    "w": "play → played، والحالات الشاذة زي go → went."
+    "w": "play → played، والحالات الشاذة زي go → went.",
+    "topic": [
+     "الماضي البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "They ___ to the cinema yesterday.",
@@ -4541,7 +6674,12 @@ const QUIZZES = {
      "going"
     ],
     "a": 2,
-    "w": "yesterday علامة ماضي."
+    "w": "yesterday علامة ماضي.",
+    "topic": [
+     "الماضي البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "Past Continuous بيتكوّن من…",
@@ -4552,7 +6690,12 @@ const QUIZZES = {
      "will be"
     ],
     "a": 0,
-    "w": "حدث كان مستمر في وقت ماضي."
+    "w": "حدث كان مستمر في وقت ماضي.",
+    "topic": [
+     "الماضي المستمر"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "السؤال في الماضي البسيط بيبدأ بـ…",
@@ -4563,7 +6706,12 @@ const QUIZZES = {
      "Has"
     ],
     "a": 0,
-    "w": "Did + المصدر."
+    "w": "Did + المصدر.",
+    "topic": [
+     "أسئلة الاستفهام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "They ____ to the cinema yesterday.",
@@ -4574,7 +6722,12 @@ const QUIZZES = {
      "going"
     ],
     "a": 1,
-    "w": "yesterday → ماضي بسيط، و go شاذة بتبقى went."
+    "w": "yesterday → ماضي بسيط، و go شاذة بتبقى went.",
+    "topic": [
+     "الماضي البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "I ____ when he called.",
@@ -4585,7 +6738,12 @@ const QUIZZES = {
      "have studied"
     ],
     "a": 1,
-    "w": "حدث كان مستمر واتقطع → ماضي مستمر."
+    "w": "حدث كان مستمر واتقطع → ماضي مستمر.",
+    "topic": [
+     "الماضي المستمر"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "الماضي البسيط للأفعال المنتظمة بيتكوّن إزاي؟",
@@ -4596,7 +6754,13 @@ const QUIZZES = {
      "بـ had"
     ],
     "a": 0,
-    "w": "work → worked، play → played."
+    "w": "work → worked، play → played.",
+    "topic": [
+     "الماضي التام",
+     "الماضي البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "أي كلمة بتدل على ماضي بسيط؟",
@@ -4607,7 +6771,12 @@ const QUIZZES = {
      "every day"
     ],
     "a": 1,
-    "w": "yesterday / ago / last week — كلمات دلالة الماضي."
+    "w": "yesterday / ago / last week — كلمات دلالة الماضي.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "She ____ her homework two hours ago.",
@@ -4618,7 +6787,12 @@ const QUIZZES = {
      "finish"
     ],
     "a": 1,
-    "w": "ago → ماضي بسيط."
+    "w": "ago → ماضي بسيط.",
+    "topic": [
+     "الماضي التام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    },
    {
     "q": "While I was walking, I ____ an old friend.",
@@ -4629,7 +6803,12 @@ const QUIZZES = {
      "seen"
     ],
     "a": 1,
-    "w": "الحدث القصير اللي قطع المستمر بيبقى ماضي بسيط."
+    "w": "الحدث القصير اللي قطع المستمر بيبقى ماضي بسيط.",
+    "topic": [
+     "ماضي اتقطع بحدث"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/reading-listening-past-tenses.pdf"
    }
   ],
   "03": [
@@ -4642,7 +6821,12 @@ const QUIZZES = {
      "book Ahmed's"
     ],
     "a": 0,
-    "w": "'s للأشخاص."
+    "w": "'s للأشخاص.",
+    "topic": [
+     "إضافة 's"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "Possessive adjective مناسب: ___ name is Sara.",
@@ -4653,7 +6837,12 @@ const QUIZZES = {
      "She's"
     ],
     "a": 1,
-    "w": "Her + اسم."
+    "w": "Her + اسم.",
+    "topic": [
+     "صفات الملكية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "This pen is ___.",
@@ -4664,7 +6853,13 @@ const QUIZZES = {
      "I"
     ],
     "a": 1,
-    "w": "mine ضمير ملكية مستقل."
+    "w": "mine ضمير ملكية مستقل.",
+    "topic": [
+     "إضافة 's",
+     "صفات الملكية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "جمع: the students' books معناها؟",
@@ -4675,7 +6870,12 @@ const QUIZZES = {
      "مفيش معنى"
     ],
     "a": 1,
-    "w": "' بعد s للجمع."
+    "w": "' بعد s للجمع.",
+    "topic": [
+     "إضافة 's"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "اختار الصح: ____ books are on the table. (الطلاب جمع)",
@@ -4686,7 +6886,12 @@ const QUIZZES = {
      "The students's"
     ],
     "a": 0,
-    "w": "الجمع المنتهي بـ s بياخد ' بس."
+    "w": "الجمع المنتهي بـ s بياخد ' بس.",
+    "topic": [
+     "إضافة 's"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "____ name is Sara, and she is my sister.",
@@ -4697,7 +6902,12 @@ const QUIZZES = {
      "Her"
     ],
     "a": 3,
-    "w": "قبل الاسم بنستخدم صفة الملكية Her: Her name is Sara. (Hers بتيجي لوحدها في آخر الجملة، وShe\u2019s = she is)."
+    "w": "قبل الاسم بنستخدم صفة الملكية Her: Her name is Sara. (Hers بتيجي لوحدها في آخر الجملة، وShe’s = she is).",
+    "topic": [
+     "صفات الملكية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "This book is ____.",
@@ -4708,7 +6918,13 @@ const QUIZZES = {
      "I"
     ],
     "a": 1,
-    "w": "ضمير الملكية في آخر الجملة: mine."
+    "w": "ضمير الملكية في آخر الجملة: mine.",
+    "topic": [
+     "إضافة 's",
+     "صفات الملكية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "ملكية شخص واحد: ____ car",
@@ -4719,7 +6935,12 @@ const QUIZZES = {
      "Ahmed'"
     ],
     "a": 0,
-    "w": "للمفرد بنضيف 's."
+    "w": "للمفرد بنضيف 's.",
+    "topic": [
+     "إضافة 's"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "أي واحدة صفة ملكية (possessive adjective)؟",
@@ -4730,7 +6951,12 @@ const QUIZZES = {
      "yourself"
     ],
     "a": 1,
-    "w": "your + اسم. yours ضمير ملكية."
+    "w": "your + اسم. yours ضمير ملكية.",
+    "topic": [
+     "أسئلة نعم/لا"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    },
    {
     "q": "These are ____ books. (بتاعهم)",
@@ -4741,7 +6967,12 @@ const QUIZZES = {
      "they"
     ],
     "a": 0,
-    "w": "their + اسم، theirs لوحدها."
+    "w": "their + اسم، theirs لوحدها.",
+    "topic": [
+     "صفات الملكية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/possessive.pdf"
    }
   ],
   "06": [
@@ -4754,7 +6985,12 @@ const QUIZZES = {
      "installs"
     ],
     "a": 1,
-    "w": "عادة مقابل دلوقتي → مضارع مستمر."
+    "w": "عادة مقابل دلوقتي → مضارع مستمر.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "They ____ their email when the messages appeared.",
@@ -4765,7 +7001,12 @@ const QUIZZES = {
      "have accessed"
     ],
     "a": 1,
-    "w": "حدث مستمر اتقطع بحدث قصير → ماضي مستمر."
+    "w": "حدث مستمر اتقطع بحدث قصير → ماضي مستمر.",
+    "topic": [
+     "ماضي اتقطع بحدث"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "We ____ a copy before the disk failed.",
@@ -4776,7 +7017,12 @@ const QUIZZES = {
      "were saving"
     ],
     "a": 1,
-    "w": "حاجة خلصت قبل حدث ماضي → ماضي تام (had + التصريف التالت)."
+    "w": "حاجة خلصت قبل حدث ماضي → ماضي تام (had + التصريف التالت).",
+    "topic": [
+     "الماضي التام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "الماضي التام بيتكوّن إزاي؟",
@@ -4787,7 +7033,12 @@ const QUIZZES = {
      "did + الفعل"
     ],
     "a": 0,
-    "w": "had saved / had finished."
+    "w": "had saved / had finished.",
+    "topic": [
+     "الماضي التام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "He ____ the server every morning.",
@@ -4798,7 +7049,12 @@ const QUIZZES = {
      "check"
     ],
     "a": 0,
-    "w": "every morning → عادة → مضارع بسيط."
+    "w": "every morning → عادة → مضارع بسيط.",
+    "topic": [
+     "المضارع البسيط"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "Right now the technician ____ the network.",
@@ -4809,7 +7065,12 @@ const QUIZZES = {
      "fix"
     ],
     "a": 1,
-    "w": "Right now → مضارع مستمر."
+    "w": "Right now → مضارع مستمر.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "لو السؤال عن عادة، نستخدم:",
@@ -4820,7 +7081,12 @@ const QUIZZES = {
      "ماضي تام"
     ],
     "a": 0,
-    "w": "العادة → مضارع بسيط."
+    "w": "العادة → مضارع بسيط.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "While she was testing the app, the computer ____.",
@@ -4831,7 +7097,13 @@ const QUIZZES = {
      "crash"
     ],
     "a": 1,
-    "w": "الحدث القصير اللي قطع المستمر → ماضي بسيط."
+    "w": "الحدث القصير اللي قطع المستمر → ماضي بسيط.",
+    "topic": [
+     "ماضي اتقطع بحدث",
+     "المضارع المستمر"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "They ____ the update by 8 a.m.",
@@ -4842,7 +7114,12 @@ const QUIZZES = {
      "were finishing"
     ],
     "a": 1,
-    "w": "حاجة خلصت قبل وقت ماضي → ماضي تام."
+    "w": "حاجة خلصت قبل وقت ماضي → ماضي تام.",
+    "topic": [
+     "الماضي التام"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    },
    {
     "q": "I ____ for the IT team since 2020.",
@@ -4853,7 +7130,12 @@ const QUIZZES = {
      "worked"
     ],
     "a": 2,
-    "w": "since 2020 → مضارع تام."
+    "w": "since 2020 → مضارع تام.",
+    "topic": [
+     "عادة مقابل دلوقتي"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/conversations.pdf"
    }
   ],
   "07": [
@@ -4866,7 +7148,12 @@ const QUIZZES = {
      "cannot be"
     ],
     "a": 0,
-    "w": "الأكاديمي بيمنع الاختصارات: can’t → cannot."
+    "w": "الأكاديمي بيمنع الاختصارات: can’t → cannot.",
+    "topic": [
+     "الكتابة الأكاديمية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "أي واحدة ممنوعة في الكتابة الأكاديمية؟",
@@ -4877,7 +7164,12 @@ const QUIZZES = {
      "المراجع"
     ],
     "a": 0,
-    "w": "ممنوع الاختصارات والأمثال و«I think that»."
+    "w": "ممنوع الاختصارات والأمثال و«I think that».",
+    "topic": [
+     "الكتابة الأكاديمية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "الكتابة الأكاديمية لازم تكون:",
@@ -4888,7 +7180,12 @@ const QUIZZES = {
      "مليانة رأي شخصي"
     ],
     "a": 1,
-    "w": "رسمي، دقيق، واضح، مختصر، موضوعي، مترابط."
+    "w": "رسمي، دقيق، واضح، مختصر، موضوعي، مترابط.",
+    "topic": [
+     "الكتابة الأكاديمية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "مراحل الذكاء الاصطناعي بتبدأ بإيه؟",
@@ -4899,7 +7196,12 @@ const QUIZZES = {
      "تدريب موديل"
     ],
     "a": 1,
-    "w": "جمع البيانات → معالجة → تحليل/تدريب → توقع."
+    "w": "جمع البيانات → معالجة → تحليل/تدريب → توقع.",
+    "topic": [
+     "الذكاء الاصطناعي والبيانات"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "بيانات مهيكلة زي:",
@@ -4910,7 +7212,12 @@ const QUIZZES = {
      "صوت"
     ],
     "a": 1,
-    "w": "structured = جداول وأعمدة منظمة."
+    "w": "structured = جداول وأعمدة منظمة.",
+    "topic": [
+     "الذكاء الاصطناعي والبيانات"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "بيانات غير مهيكلة زي:",
@@ -4921,7 +7228,12 @@ const QUIZZES = {
      "قوائم منظمة"
     ],
     "a": 1,
-    "w": "unstructured = صور، فيديو، صوت."
+    "w": "unstructured = صور، فيديو، صوت.",
+    "topic": [
+     "الذكاء الاصطناعي والبيانات"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "Windows وLinux وVisual Studio دي برامج:",
@@ -4932,7 +7244,12 @@ const QUIZZES = {
      "ترفيه"
     ],
     "a": 0,
-    "w": "برامج IT للمتخصصين."
+    "w": "برامج IT للمتخصصين.",
+    "topic": [
+     "برامج IT وغير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "Word وExcel وPhotoshop دي برامج:",
@@ -4943,7 +7260,12 @@ const QUIZZES = {
      "شبكات"
     ],
     "a": 1,
-    "w": "برامج غير IT بتخدم المستخدم النهائي."
+    "w": "برامج غير IT بتخدم المستخدم النهائي.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "«I think that» في الكتابة الأكاديمية:",
@@ -4954,7 +7276,12 @@ const QUIZZES = {
      "ممنوعة في الكلام بس"
     ],
     "a": 1,
-    "w": "الأكاديمي موضوعي ومبيبدأش بـ«أنا بفكر إن»."
+    "w": "الأكاديمي موضوعي ومبيبدأش بـ«أنا بفكر إن».",
+    "topic": [
+     "الكتابة الأكاديمية"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    },
    {
     "q": "اختيار صيغة الملف (format) بيعتمد على:",
@@ -4965,7 +7292,14 @@ const QUIZZES = {
      "اسم الملف"
     ],
     "a": 1,
-    "w": "الصيغة بتتختار على حسب نوع البيانات واستخدامها."
+    "w": "الصيغة بتتختار على حسب نوع البيانات واستخدامها.",
+    "topic": [
+     "الكتابة الأكاديمية",
+     "الذكاء الاصطناعي والبيانات",
+     "برامج IT وغير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/english-summary.pdf"
    }
   ],
   "08": [
@@ -4978,7 +7312,12 @@ const QUIZZES = {
      "تبطّأها"
     ],
     "a": 0,
-    "w": "maintain = keep them working well."
+    "w": "maintain = keep them working well.",
+    "topic": [
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "monitor = ؟",
@@ -4989,7 +7328,12 @@ const QUIZZES = {
      "تنسخ"
     ],
     "a": 0,
-    "w": "monitor = watch and check."
+    "w": "monitor = watch and check.",
+    "topic": [
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "analyze = ؟",
@@ -5000,7 +7344,12 @@ const QUIZZES = {
      "تخزّن"
     ],
     "a": 0,
-    "w": "analyze = examine carefully."
+    "w": "analyze = examine carefully.",
+    "topic": [
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "end user = ؟",
@@ -5011,7 +7360,12 @@ const QUIZZES = {
      "الفني"
     ],
     "a": 1,
-    "w": "end user = اللي بيستخدم البرنامج في شغله."
+    "w": "end user = اللي بيستخدم البرنامج في شغله.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "operating system = ؟",
@@ -5022,7 +7376,12 @@ const QUIZZES = {
      "شبكة"
     ],
     "a": 0,
-    "w": "زي Windows وLinux."
+    "w": "زي Windows وLinux.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "troubleshoot = ؟",
@@ -5033,7 +7392,13 @@ const QUIZZES = {
      "تنسخ البيانات"
     ],
     "a": 0,
-    "w": "troubleshoot = تلقى سبب المشكلة وتحلها."
+    "w": "troubleshoot = تلقى سبب المشكلة وتحلها.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT",
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "backup = ؟",
@@ -5044,7 +7409,13 @@ const QUIZZES = {
      "تسجيل دخول"
     ],
     "a": 0,
-    "w": "backup = نسخة تحفظها لو حصل عطل."
+    "w": "backup = نسخة تحفظها لو حصل عطل.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT",
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "install software = ؟",
@@ -5055,7 +7426,12 @@ const QUIZZES = {
      "تكسره"
     ],
     "a": 0,
-    "w": "install = تنصيب."
+    "w": "install = تنصيب.",
+    "topic": [
+     "برامج IT وغير IT"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "upgrade = ؟",
@@ -5066,7 +7442,13 @@ const QUIZZES = {
      "تصغير"
     ],
     "a": 0,
-    "w": "upgrade = نسخة أحدث."
+    "w": "upgrade = نسخة أحدث.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT",
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    },
    {
     "q": "network = ؟",
@@ -5077,7 +7459,13 @@ const QUIZZES = {
      "مستخدم"
     ],
     "a": 0,
-    "w": "network = أجهزة متصلة بتتبادل بيانات."
+    "w": "network = أجهزة متصلة بتتبادل بيانات.",
+    "topic": [
+     "برامج IT مقابل برامج غير IT",
+     "أسئلة المعنى"
+    ],
+    "src": "bank",
+    "ref": "files/english-chinese/mcq-revision.pdf"
    }
   ]
  },
@@ -5092,7 +7480,12 @@ const QUIZZES = {
      "مقصور على الفنانين"
     ],
     "a": 1,
-    "w": "المحاضرة بتقول: Creative thinking is not a talent, it is a skill that can be learnt (Edward de Bono)."
+    "w": "المحاضرة بتقول: Creative thinking is not a talent, it is a skill that can be learnt (Edward de Bono).",
+    "topic": [
+     "التفكير الإبداعي مهارة مش موهبة"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    },
    {
     "q": "تعريف الإبداع في المحاضرة:",
@@ -5103,7 +7496,12 @@ const QUIZZES = {
      "تجنب المخاطرة"
     ],
     "a": 1,
-    "w": "Creativity = turning new and imaginative ideas into reality."
+    "w": "Creativity = turning new and imaginative ideas into reality.",
+    "topic": [
+     "إيه هو الإبداع"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    },
    {
     "q": "من تعريفات المحاضرة، الإبداع كمان «القدرة على…»",
@@ -5114,7 +7512,12 @@ const QUIZZES = {
      "تجنب الملاحظات"
     ],
     "a": 0,
-    "w": "ability to generate new ideas by combining, changing, or reapplying existing ideas."
+    "w": "ability to generate new ideas by combining, changing, or reapplying existing ideas.",
+    "topic": [
+     "إيه هو الإبداع"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    },
    {
     "q": "الإبداع كـ«اتجاه» (attitude) معناه…",
@@ -5125,7 +7528,12 @@ const QUIZZES = {
      "الاعتماد على الحظ"
     ],
     "a": 1,
-    "w": "attitude to accept change and new ideas — flexibility of outlook."
+    "w": "attitude to accept change and new ideas — flexibility of outlook.",
+    "topic": [
+     "إيه هو الإبداع"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    },
    {
     "q": "التفكير الإبداعي بيفيد الفريق إزاي؟",
@@ -5136,7 +7544,12 @@ const QUIZZES = {
      "بيقلل الأفكار"
     ],
     "a": 1,
-    "w": "المحاضرة: بيضيف قوة لقدراتك وبيحسّن teamwork والإنتاجية."
+    "w": "المحاضرة: بيضيف قوة لقدراتك وبيحسّن teamwork والإنتاجية.",
+    "topic": [
+     "التفكير الإبداعي مهارة مش موهبة"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    },
    {
     "q": "الإبداع كعملية معناه؟",
@@ -5147,7 +7560,12 @@ const QUIZZES = {
      "رفض أي فكرة جديدة"
     ],
     "a": 0,
-    "w": "الإبداع مش فكرة بس، لازم اختيار وتنفيذ."
+    "w": "الإبداع مش فكرة بس، لازم اختيار وتنفيذ.",
+    "topic": [
+     "إيه هو الإبداع"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    },
    {
     "q": "أهم عائق للتفكير الإبداعي في الفريق؟",
@@ -5158,7 +7576,14 @@ const QUIZZES = {
      "التجريب"
     ],
     "a": 0,
-    "w": "النقد المبكر بيقتل توليد الأفكار، فبيتأجل للاختيار."
+    "w": "النقد المبكر بيقتل توليد الأفكار، فبيتأجل للاختيار.",
+    "topic": [
+     "التفكير الإبداعي مهارة مش موهبة",
+     "إيه هو الإبداع",
+     "حل المشكلات"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    },
    {
     "q": "التفكير الإبداعي بيساعد في حل المشاكل إزاي؟",
@@ -5169,7 +7594,12 @@ const QUIZZES = {
      "مش بيساعد"
     ],
     "a": 0,
-    "w": "البدائل الأكتر بتزوّد فرصة اختيار حل أفضل."
+    "w": "البدائل الأكتر بتزوّد فرصة اختيار حل أفضل.",
+    "topic": [
+     "التفكير الإبداعي مهارة مش موهبة"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    },
    {
     "q": "في مرحلة توليد الأفكار، القاعدة؟",
@@ -5180,7 +7610,14 @@ const QUIZZES = {
      "مفيش أفكار"
     ],
     "a": 0,
-    "w": "التوليد الأول، والنقد بعدين."
+    "w": "التوليد الأول، والنقد بعدين.",
+    "topic": [
+     "التفكير الإبداعي مهارة مش موهبة",
+     "إيه هو الإبداع",
+     "حل المشكلات"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/lec-5.pdf"
    }
   ],
   "01": [
@@ -5193,7 +7630,12 @@ const QUIZZES = {
      "المصطلحات الصعبة"
     ],
     "a": 0,
-    "w": "الاستماع الجيد قبل الرد."
+    "w": "الاستماع الجيد قبل الرد.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "التفكير الإبداعي (Creative Thinking) معناه…",
@@ -5204,7 +7646,13 @@ const QUIZZES = {
      "تجنب المشكلة"
     ],
     "a": 0,
-    "w": "توليد بدائل وحلول جديدة."
+    "w": "توليد بدائل وحلول جديدة.",
+    "topic": [
+     "التفكير الإبداعي مهارة مش موهبة",
+     "حل المشكلات"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "خطوات حل المشكلة؟",
@@ -5215,7 +7663,13 @@ const QUIZZES = {
      "تأجيلها"
     ],
     "a": 0,
-    "w": "منهجية منظمة."
+    "w": "منهجية منظمة.",
+    "topic": [
+     "مهارات التوظيف",
+     "مهارات شخصية وتقنية"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "في العرض التقديمي، الأهم…",
@@ -5226,7 +7680,13 @@ const QUIZZES = {
      "القراءة من الورق"
     ],
     "a": 0,
-    "w": "الرسالة والجمهور."
+    "w": "الرسالة والجمهور.",
+    "topic": [
+     "مهارات التوظيف",
+     "مهارات شخصية وتقنية"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "t": "tf",
@@ -5236,7 +7696,12 @@ const QUIZZES = {
      "خطأ"
     ],
     "a": 1,
-    "w": "الإبداع توليد أفكار جديدة."
+    "w": "الإبداع توليد أفكار جديدة.",
+    "topic": [
+     "إيه هو الإبداع"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "تعريف مهارات التوظيف؟",
@@ -5247,7 +7712,12 @@ const QUIZZES = {
      "الشهادات الدولية"
     ],
     "a": 0,
-    "w": "التعريف من المحاضرة: مهارات بتخليك تلاقي شغل وتكمّل."
+    "w": "التعريف من المحاضرة: مهارات بتخليك تلاقي شغل وتكمّل.",
+    "topic": [
+     "مهارات التوظيف"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "الفرق بين Soft وHard skills؟",
@@ -5258,7 +7728,12 @@ const QUIZZES = {
      "Hard للتواصل"
     ],
     "a": 0,
-    "w": "Soft زي التواصل والعمل الجماعي، Hard زي البرمجة وقواعد البيانات."
+    "w": "Soft زي التواصل والعمل الجماعي، Hard زي البرمجة وقواعد البيانات.",
+    "topic": [
+     "مهارات شخصية وتقنية"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "Soft skills هي المهارات…",
@@ -5269,7 +7744,12 @@ const QUIZZES = {
      "اللغوية بس"
     ],
     "a": 0,
-    "w": "Hard مهارات تقنية، وSoft مهارات تعاملية."
+    "w": "Hard مهارات تقنية، وSoft مهارات تعاملية.",
+    "topic": [
+     "مهارات شخصية وتقنية"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "Employability skills معناها؟",
@@ -5280,7 +7760,12 @@ const QUIZZES = {
      "مهارات الكمبيوتر بس"
     ],
     "a": 0,
-    "w": "بتشمل التقنية والشخصية مع بعض."
+    "w": "بتشمل التقنية والشخصية مع بعض.",
+    "topic": [
+     "مهارات التوظيف"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "في العرض التقديمي، أهم حاجة؟",
@@ -5291,7 +7776,13 @@ const QUIZZES = {
      "الطول"
     ],
     "a": 0,
-    "w": "الرسالة والجمهور قبل أي تنسيق."
+    "w": "الرسالة والجمهور قبل أي تنسيق.",
+    "topic": [
+     "مهارات التوظيف",
+     "مهارات شخصية وتقنية"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    },
    {
     "q": "خطوات حل المشكلة بتبدأ بـ…",
@@ -5302,7 +7793,13 @@ const QUIZZES = {
      "التقييم"
     ],
     "a": 0,
-    "w": "من غير تحديد المشكلة، أي حل هيبقى تخمين."
+    "w": "من غير تحديد المشكلة، أي حل هيبقى تخمين.",
+    "topic": [
+     "مهارات التوظيف",
+     "مهارات شخصية وتقنية"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/01-employability-skills.pdf"
    }
   ],
   "02": [
@@ -5315,7 +7812,12 @@ const QUIZZES = {
      "قناة ← مرسل ← مستقبل"
     ],
     "a": 0,
-    "w": "الدورة بتبدأ بالمرسل وتقفل بالتغذية الراجعة."
+    "w": "الدورة بتبدأ بالمرسل وتقفل بالتغذية الراجعة.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    },
    {
     "q": "التشويش (Noise) معناه؟",
@@ -5326,7 +7828,12 @@ const QUIZZES = {
      "نوع من القنوات"
     ],
     "a": 0,
-    "w": "ممكن يكون اتصال سيئ أو مصطلحات أو انفعال."
+    "w": "ممكن يكون اتصال سيئ أو مصطلحات أو انفعال.",
+    "topic": [
+     "التشويش"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    },
    {
     "q": "التواصل الرسمي (Formal) هو؟",
@@ -5337,7 +7844,12 @@ const QUIZZES = {
      "رسالة شخصية"
     ],
     "a": 0,
-    "w": "تقارير وسياسات ومراسلات موثقة."
+    "w": "تقارير وسياسات ومراسلات موثقة.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    },
    {
     "q": "الترميز (Encoding) في دورة التواصل معناه؟",
@@ -5348,7 +7860,12 @@ const QUIZZES = {
      "تجاهل الرسالة"
     ],
     "a": 0,
-    "w": "المُرسل بيكود الفكرة، والمستقبل بيفك الترميز."
+    "w": "المُرسل بيكود الفكرة، والمستقبل بيفك الترميز.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    },
    {
     "q": "فك الترميز (Decoding) بيحصل عند مين؟",
@@ -5359,7 +7876,12 @@ const QUIZZES = {
      "التغذية الراجعة"
     ],
     "a": 0,
-    "w": "المستقبل هو اللي بيفهم الرسالة ويفكها."
+    "w": "المستقبل هو اللي بيفهم الرسالة ويفكها.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    },
    {
     "q": "التغذية الراجعة (Feedback) فايدتها؟",
@@ -5370,7 +7892,13 @@ const QUIZZES = {
      "مش مهمة"
     ],
     "a": 0,
-    "w": "من غيرها مفيش تأكيد إن التواصل نجح."
+    "w": "من غيرها مفيش تأكيد إن التواصل نجح.",
+    "topic": [
+     "دورة التواصل",
+     "التشويش"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    },
    {
     "q": "اختيار القناة بيتوقف على إيه؟",
@@ -5381,7 +7909,12 @@ const QUIZZES = {
      "عدد الحاضرين بس"
     ],
     "a": 0,
-    "w": "رسالة رسمية محتاجة قناة موثّقة، والعاجلة محتاجة قناة سريعة."
+    "w": "رسالة رسمية محتاجة قناة موثّقة، والعاجلة محتاجة قناة سريعة.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    },
    {
     "q": "التشويش (Noise) أمثلته؟",
@@ -5392,7 +7925,12 @@ const QUIZZES = {
      "القناة نفسها"
     ],
     "a": 0,
-    "w": "أي حاجة بتشوّه الرسالة بين المرسل والمستقبل."
+    "w": "أي حاجة بتشوّه الرسالة بين المرسل والمستقبل.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    },
    {
     "q": "التواصل غير الرسمي (Informal)؟",
@@ -5403,7 +7941,12 @@ const QUIZZES = {
      "إعلانات الشركة"
     ],
     "a": 0,
-    "w": "غير الرسمي سريع بس مش موثّق."
+    "w": "غير الرسمي سريع بس مش موثّق.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/02-communication-cycle.pdf"
    }
   ],
   "03": [
@@ -5416,7 +7959,12 @@ const QUIZZES = {
      "Diagonal"
     ],
     "a": 0,
-    "w": "من فوق لتحت."
+    "w": "من فوق لتحت.",
+    "topic": [
+     "من فوق لتحت"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    },
    {
     "q": "التواصل القطري (Diagonal) بين مين؟",
@@ -5427,7 +7975,12 @@ const QUIZZES = {
      "العملاء"
     ],
     "a": 0,
-    "w": "بيقطع المستويات والإدارات."
+    "w": "بيقطع المستويات والإدارات.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    },
    {
     "q": "إيه اللي بيحدد الاتجاه الغالب للتواصل في مؤسسة؟",
@@ -5438,7 +7991,13 @@ const QUIZZES = {
      "نوع الأجهزة"
     ],
     "a": 0,
-    "w": "الهيكل والحجم بيحددوا التدفق."
+    "w": "الهيكل والحجم بيحددوا التدفق.",
+    "topic": [
+     "من فوق لتحت",
+     "من تحت لفوق"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    },
    {
     "q": "التواصل من الموظف للمدير اسمه؟",
@@ -5449,7 +8008,12 @@ const QUIZZES = {
      "Diagonal"
     ],
     "a": 0,
-    "w": "لفوق = Upward، ولتحت = Downward."
+    "w": "لفوق = Upward، ولتحت = Downward.",
+    "topic": [
+     "من تحت لفوق"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    },
    {
     "q": "التواصل الأفقي (Horizontal) بين مين؟",
@@ -5460,7 +8024,13 @@ const QUIZZES = {
      "الشركة والعميل"
     ],
     "a": 0,
-    "w": "أفقي = نفس المستوى الوظيفي."
+    "w": "أفقي = نفس المستوى الوظيفي.",
+    "topic": [
+     "من فوق لتحت",
+     "من تحت لفوق"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    },
    {
     "q": "أكبر عيب في التواصل القطري (Diagonal)؟",
@@ -5471,7 +8041,12 @@ const QUIZZES = {
      "إنه مكلف"
     ],
     "a": 0,
-    "w": "بيقطع المستويات، فلازم يكون منظم عشان مايحصلش تشويش."
+    "w": "بيقطع المستويات، فلازم يكون منظم عشان مايحصلش تشويش.",
+    "topic": [
+     "دورة التواصل"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    },
    {
     "q": "الهيكل التنظيمي بيأثر على التواصل إزاي؟",
@@ -5482,7 +8057,13 @@ const QUIZZES = {
      "بيحدد الأجور"
     ],
     "a": 0,
-    "w": "حجم المؤسسة وهيكلها بيحددوا الاتجاه الغالب للتواصل."
+    "w": "حجم المؤسسة وهيكلها بيحددوا الاتجاه الغالب للتواصل.",
+    "topic": [
+     "من فوق لتحت",
+     "من تحت لفوق"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    },
    {
     "q": "في مؤسسة صغيرة، التواصل الغالب؟",
@@ -5493,7 +8074,13 @@ const QUIZZES = {
      "مفيش تواصل"
     ],
     "a": 0,
-    "w": "المؤسسات الصغيرة بتميل لتواصل مباشر وسريع."
+    "w": "المؤسسات الصغيرة بتميل لتواصل مباشر وسريع.",
+    "topic": [
+     "من فوق لتحت",
+     "من تحت لفوق"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    },
    {
     "q": "الاجتماع الدوري بين المدير والفريق بيعتبر؟",
@@ -5504,7 +8091,12 @@ const QUIZZES = {
      "تواصل خارجي"
     ],
     "a": 0,
-    "w": "اجتماع رسمي من المدير للفريق."
+    "w": "اجتماع رسمي من المدير للفريق.",
+    "topic": [
+     "من فوق لتحت"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/03-communication-flow.pdf"
    }
   ],
   "04": [
@@ -5517,7 +8109,12 @@ const QUIZZES = {
      "اجتماعات كتير"
     ],
     "a": 0,
-    "w": "من غير أدوار واضحة الشغل بيتكرر."
+    "w": "من غير أدوار واضحة الشغل بيتكرر.",
+    "topic": [
+     "العمل الجماعي"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    },
    {
     "q": "الخلاف البنّاء معناه؟",
@@ -5528,7 +8125,12 @@ const QUIZZES = {
      "الانسحاب"
     ],
     "a": 0,
-    "w": "بالحجة والدليل مش بالصوت."
+    "w": "بالحجة والدليل مش بالصوت.",
+    "topic": [
+     "الخلاف البنّاء"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    },
    {
     "q": "التغذية الراجعة المفيدة؟",
@@ -5539,7 +8141,13 @@ const QUIZZES = {
      "متأخرة"
     ],
     "a": 0,
-    "w": "الوضوح والقابلية للتطبيق."
+    "w": "الوضوح والقابلية للتطبيق.",
+    "topic": [
+     "العمل الجماعي",
+     "الخلاف البنّاء"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    },
    {
     "q": "مراحل تكوين الفريق بتبدأ بـ…",
@@ -5550,7 +8158,13 @@ const QUIZZES = {
      "Storming ثم Forming"
     ],
     "a": 0,
-    "w": "التسلسل: Forming ← Storming ← Norming ← Performing."
+    "w": "التسلسل: Forming ← Storming ← Norming ← Performing.",
+    "topic": [
+     "العمل الجماعي",
+     "الخلاف البنّاء"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    },
    {
     "q": "مرحلة Storming معناها؟",
@@ -5561,7 +8175,13 @@ const QUIZZES = {
      "انتهاء الفريق"
     ],
     "a": 0,
-    "w": "طبيعي يحصل اختلاف في البداية ويتحل بالقواعد."
+    "w": "طبيعي يحصل اختلاف في البداية ويتحل بالقواعد.",
+    "topic": [
+     "العمل الجماعي",
+     "الخلاف البنّاء"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    },
    {
     "q": "الأدوار الواضحة في الفريق بتفيد إيه؟",
@@ -5572,7 +8192,12 @@ const QUIZZES = {
      "مش مهمة"
     ],
     "a": 0,
-    "w": "كل واحد عارف شغله، فالتعاون بيبقى أسهل."
+    "w": "كل واحد عارف شغله، فالتعاون بيبقى أسهل.",
+    "topic": [
+     "العمل الجماعي"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    },
    {
     "q": "الخلاف البنّاء بيفرق عن الهدّام إزاي؟",
@@ -5583,7 +8208,12 @@ const QUIZZES = {
      "بيخرّب الفريق"
     ],
     "a": 0,
-    "w": "الخلاف البنّاء بيحسّن القرار."
+    "w": "الخلاف البنّاء بيحسّن القرار.",
+    "topic": [
+     "الخلاف البنّاء"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    },
    {
     "q": "التغذية الراجعة الكويسة لازم تكون…",
@@ -5594,7 +8224,13 @@ const QUIZZES = {
      "بعد شهر"
     ],
     "a": 0,
-    "w": "التحديد بيخليها قابلة للتنفيذ."
+    "w": "التحديد بيخليها قابلة للتنفيذ.",
+    "topic": [
+     "العمل الجماعي",
+     "الخلاف البنّاء"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    },
    {
     "q": "القائد في الفريق بيعمل إيه؟",
@@ -5605,7 +8241,13 @@ const QUIZZES = {
      "مش بيتدخل خالص"
     ],
     "a": 0,
-    "w": "التنسيق والوضوح أهم من الشغل الفردي."
+    "w": "التنسيق والوضوح أهم من الشغل الفردي.",
+    "topic": [
+     "العمل الجماعي",
+     "الخلاف البنّاء"
+    ],
+    "src": "bank",
+    "ref": "files/ppcs/04-teamwork.pdf"
    }
   ]
  }

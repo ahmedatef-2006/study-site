@@ -15,7 +15,7 @@ window.IT_BANK = [
 1
 ],
 "w": "AC adapters are built for the specific voltage, current, and polarity requirements of"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 2,
 "part": 1,
@@ -31,7 +31,7 @@ window.IT_BANK = [
 2
 ],
 "w": "Printer power supplies and high-voltage assemblies pose electrical fire, injury, and"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 3,
 "part": 1,
@@ -47,7 +47,7 @@ window.IT_BANK = [
 3
 ],
 "w": "At least 3,000 volts must accumulate before a person feels ESD, though far smaller"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 4,
 "part": 1,
@@ -63,7 +63,7 @@ window.IT_BANK = [
 2
 ],
 "w": "Never wear an ESD wrist strap when working on high-voltage CRT monitors or open"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 5,
 "part": 1,
@@ -79,7 +79,7 @@ window.IT_BANK = [
 1
 ],
 "w": "IT technicians may be expected to lift up to 50 pounds and should always squat, bend"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 6,
 "part": 1,
@@ -95,7 +95,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Earning CompTIA A+ certification requires passing 2 exams: Core 1 and Core 2."
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 7,
 "part": 1,
@@ -111,7 +111,7 @@ window.IT_BANK = [
 2
 ],
 "w": "The optical (CD/DVD) drive mounts in a front-accessible 5.25-inch bay. Also recall:"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 8,
 "part": 1,
@@ -127,7 +127,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Bit (1 or 0) < Byte (8 bits) < KB (~1,000 B) < MB (~1 million B) < GB (~1 billion B) < TB"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 9,
 "part": 1,
@@ -143,7 +143,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Notepad creates plain text files; Snip & Sketch (Snipping Tool) captures screen"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 10,
 "part": 1,
@@ -160,7 +160,7 @@ window.IT_BANK = [
 2
 ],
 "w": "Enclosing exact phrases in quotation marks narrows matches to consecutive"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 11,
 "part": 1,
@@ -176,7 +176,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Open-ended questions invite detailed explanations (e.g., \"What exact error message"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 12,
 "part": 1,
@@ -192,7 +192,7 @@ window.IT_BANK = [
 2
 ],
 "w": "Professionalism requires warm greetings, calm patience, respectful titles besides"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 13,
 "part": 1,
@@ -208,7 +208,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Optical mice track movement using an LED; cleaning the underside lens and avoiding"
-},
+, "topic":["الأمان الكهربائي و ESD وأساسيات الـ IT والتعامل مع العميل"]},
 {
 "n": 14,
 "part": 2,
@@ -224,7 +224,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Case form factor defines physical size and layout (standard types: Horizontal, Full-Size"
-},
+, "topic":["الكيس والباور سبلاي والوحدات الكهربائية وحماية الطاقة"]},
 {
 "n": 15,
 "part": 2,
@@ -240,7 +240,7 @@ window.IT_BANK = [
 1
 ],
 "w": "A PSU converts AC to lower-voltage DC. Legacy AT was updated to ATX; today"
-},
+, "topic":["الكيس والباور سبلاي والوحدات الكهربائية وحماية الطاقة"]},
 {
 "n": 16,
 "part": 2,
@@ -256,7 +256,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Standard PSU rails provide +3.3 V and +5 V for digital logic circuits and +12 V for"
-},
+, "topic":["الكيس والباور سبلاي والوحدات الكهربائية وحماية الطاقة"]},
 {
 "n": 17,
 "part": 2,
@@ -272,7 +272,7 @@ window.IT_BANK = [
 2
 ],
 "w": "PSUs may be single rail, dual rail, or multi rail. While computers tolerate slight"
-},
+, "topic":["الكيس والباور سبلاي والوحدات الكهربائية وحماية الطاقة"]},
 {
 "n": 18,
 "part": 2,
@@ -288,7 +288,7 @@ window.IT_BANK = [
 1
 ],
 "w": "20/24-pin ATX = main motherboard; 4/8-pin ATX12V/EPS12V = auxiliary CPU; 6/8-pin"
-},
+, "topic":["الكيس والباور سبلاي والوحدات الكهربائية وحماية الطاقة"]},
 {
 "n": 19,
 "part": 2,
@@ -304,7 +304,7 @@ window.IT_BANK = [
 2
 ],
 "w": "Resistance (Ω) opposes current flow. Voltage (V) is electrical pressure/work to move"
-},
+, "topic":["الكيس والباور سبلاي والوحدات الكهربائية وحماية الطاقة"]},
 {
 "n": 20,
 "part": 2,
@@ -320,7 +320,7 @@ window.IT_BANK = [
 1
 ],
 "w": "A UPS provides continuous battery power (SPS switches over on drop; Surge"
-},
+, "topic":["الكيس والباور سبلاي والوحدات الكهربائية وحماية الطاقة"]},
 {
 "n": 21,
 "part": 3,
@@ -336,7 +336,7 @@ window.IT_BANK = [
 1
 ],
 "w": "The motherboard interconnects soldered and socketed components including the CPU"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 22,
 "part": 3,
@@ -352,7 +352,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Traditionally, the Northbridge handled high-speed CPU/RAM/PCIe graphics access"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 23,
 "part": 3,
@@ -368,7 +368,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Motherboard form factor dictates component attachment layout, compatible PSU type,"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 24,
 "part": 3,
@@ -384,7 +384,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Bulging or leaking electrolytic capacitors indicate physical motherboard failure; field"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 25,
 "part": 3,
@@ -400,7 +400,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Adapter cards add controllers or replace malfunctioning ports cheaply without replacing"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 26,
 "part": 3,
@@ -416,7 +416,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Six common expansion slots are PCI, Mini-PCI, PCI-X, PCIe, Riser card, and AGP."
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 27,
 "part": 3,
@@ -432,7 +432,7 @@ window.IT_BANK = [
 2
 ],
 "w": "AGP was dedicated strictly to 3D graphics/video isolation, while PCIe outperforms PCI,"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 28,
 "part": 3,
@@ -450,7 +450,7 @@ window.IT_BANK = [
 3
 ],
 "w": "A, C, and D — PCIe never accepts parallel PCI cards (B is false). Also note: \"PCIe 3.0/2.0"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 29,
 "part": 3,
@@ -466,7 +466,7 @@ window.IT_BANK = [
 1
 ],
 "w": "All memory stores bytes (8 bits). ROM (ROM, PROM, EPROM, EEPROM) is non-"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 30,
 "part": 3,
@@ -482,7 +482,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Four module types: DIP, SIMM, DIMM (desktop), SODIMM (laptop). SRAM is fastest"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 31,
 "part": 3,
@@ -498,7 +498,7 @@ window.IT_BANK = [
 1
 ],
 "w": "L1 and L2 cache are built directly into the processor die (L3 is in CPU"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 32,
 "part": 3,
@@ -514,7 +514,7 @@ window.IT_BANK = [
 2
 ],
 "w": "Nonparity performs no error checking; Parity (8 data bits + 1 check bit) detects single-"
-},
+, "topic":["اللوحة الأم والشريحة والمقاسات وسلوتات التوسعة والذاكرة"]},
 {
 "n": 33,
 "part": 4,
@@ -530,7 +530,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Today's CPUs have 64- or 128-bit registers and run near 5 GHz (1 Hz = 1 cycle/s; 1"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 34,
 "part": 4,
@@ -546,7 +546,7 @@ window.IT_BANK = [
 1
 ],
 "w": "The internal bus connects the ALU, Control Unit, Registers, and I/O unit inside the"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 35,
 "part": 4,
@@ -562,7 +562,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Overlapping Fetch, Decode, Execute, and Write across pipelines cuts 2-instruction"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 36,
 "part": 4,
@@ -578,7 +578,7 @@ window.IT_BANK = [
 1
 ],
 "w": "In multithreading, threads share Code, Data, and Files while each keeps its own"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 37,
 "part": 4,
@@ -594,7 +594,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Multi-core counts: Dual (2), Tri (3), Quad (4), Hexa (6), Octa (8). Overclocking raises"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 38,
 "part": 4,
@@ -610,7 +610,7 @@ window.IT_BANK = [
 1
 ],
 "w": "A GPU contains hundreds of small cores (CUDA/Stream, Ray Tracing/Tensor);"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 39,
 "part": 4,
@@ -626,7 +626,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Virtualization partitions physical cores into vCPUs (e.g., 4 physical cores split across"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 40,
 "part": 4,
@@ -642,7 +642,7 @@ window.IT_BANK = [
 1
 ],
 "w": "LGA (Land Grid Array) places pins in the socket; PGA (Pin Grid Array) places pins on"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 41,
 "part": 4,
@@ -658,7 +658,7 @@ window.IT_BANK = [
 1
 ],
 "w": "\"Thermal tank\" is NOT a real PC cooling method. Valid methods: Heat sink"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 42,
 "part": 4,
@@ -672,7 +672,7 @@ window.IT_BANK = [
 1
 ],
 "w": "B (False) — Never power on a PC without the thermal compound and heat sink/fan properly"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 43,
 "part": 4,
@@ -688,7 +688,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Lecture 5 sensory CPU symptoms: Sight (nothing on screen, quick power-off, BSOD,"
-},
+, "topic":["المعالج والـ GPU والافتراضية والسوكيت والتبريد وأعطال المعالج"]},
 {
 "n": 44,
 "part": 5,
@@ -704,7 +704,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Storage drives are non-volatile (retain data without power), use fixed or removable"
-},
+, "topic":["التخزين والواجهات والوسائط الضوئية و RAID"]},
 {
 "n": 45,
 "part": 5,
@@ -720,7 +720,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Legacy PATA speeds are IDE (8.3 Mb/s) and EIDE (16.6 Mb/s). SATA 1 (1.5 Gb/s),"
-},
+, "topic":["التخزين والواجهات والوسائط الضوئية و RAID"]},
 {
 "n": 46,
 "part": 5,
@@ -736,7 +736,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Magnetic storage encodes 1s and 0s as magnetized/non-magnetized physical areas."
-},
+, "topic":["التخزين والواجهات والوسائط الضوئية و RAID"]},
 {
 "n": 47,
 "part": 5,
@@ -753,7 +753,7 @@ window.IT_BANK = [
 1
 ],
 "w": "NVMe connects SSDs to PCIe without special drivers; SSHDs bridge HDD cost"
-},
+, "topic":["التخزين والواجهات والوسائط الضوئية و RAID"]},
 {
 "n": 48,
 "part": 5,
@@ -769,7 +769,7 @@ window.IT_BANK = [
 2
 ],
 "w": "Optical drives use lasers to overcome floppy disc limits. Dual-Layer roughly doubles"
-},
+, "topic":["التخزين والواجهات والوسائط الضوئية و RAID"]},
 {
 "n": 49,
 "part": 5,
@@ -785,7 +785,7 @@ window.IT_BANK = [
 2
 ],
 "w": "RAID 6 uses double parity (min 4 drives, survives 2 failures, N−2 usable capacity);"
-},
+, "topic":["التخزين والواجهات والوسائط الضوئية و RAID"]},
 {
 "n": 50,
 "part": 6,
@@ -801,7 +801,7 @@ window.IT_BANK = [
 1
 ],
 "w": "A KVM switch shares 1 Keyboard/Video/Mouse across multiple PCs; a Smart card"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 51,
 "part": 6,
@@ -817,7 +817,7 @@ window.IT_BANK = [
 0
 ],
 "w": "Output devices convert binary data to human-understandable form (Monitors"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 52,
 "part": 6,
@@ -833,7 +833,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Also recall: Printers (Inkjet, Impact, Thermal, Laser, 3D) create hard copies on paper or"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 53,
 "part": 6,
@@ -849,7 +849,7 @@ window.IT_BANK = [
 1
 ],
 "w": "A port is a physical connection point using a socket/plug called a connector; verifying"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 54,
 "part": 6,
@@ -865,7 +865,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Serial ports transfer 1 bit at a time (replaced today by USB/VGA). Full DB-9 pinout:"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 55,
 "part": 6,
@@ -881,7 +881,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Coaxial cable (Inner conductor, Insulation, Foil, Outer conductor, Jacket) uses RG-"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 56,
 "part": 6,
@@ -897,7 +897,7 @@ window.IT_BANK = [
 1
 ],
 "w": "DVI-D (digital-only) is the most common DVI port; VGA (analog CRT) to DVI-D (digital"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 57,
 "part": 6,
@@ -913,7 +913,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Also recall: USB 3.0 (5 Gb/s) is 5× faster than 1000 Mbps Ethernet; USB 3.1 Type-C"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 58,
 "part": 6,
@@ -929,7 +929,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Thunderbolt combines PCIe data and DisplayPort video/audio (and power on"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 59,
 "part": 6,
@@ -945,7 +945,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Six 3.5 mm jack colors: Pink = Mic in; Light Blue = Line-in; Lime Green = Front/Main"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 60,
 "part": 6,
@@ -961,7 +961,7 @@ window.IT_BANK = [
 1
 ],
 "w": "eSATAp combines USB power pins with eSATA data pins so external drives operate"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 61,
 "part": 6,
@@ -977,7 +977,7 @@ window.IT_BANK = [
 1
 ],
 "w": "T568A pinout: 1=Green/White (TX+), 2=Green (TX−), 3=Orange/White (RX+), 4=Blue,"
-},
+, "topic":["أجهزة الإدخال والإخراج والمنافذ والكابلات واللاسلكي"]},
 {
 "n": 62,
 "part": 7,
@@ -993,7 +993,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Lecture 3 PSU Lab: Open side panels → align PSU screw holes with case → secure"
-},
+, "topic":["لابات تركيب الجهاز خطوة بخطوة (موديول ٢ ومحاضرة ٣)"]},
 {
 "n": 63,
 "part": 7,
@@ -1009,7 +1009,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Never force a CPU into a socket; align the Pin 1 triangle/notch, close and lock the"
-},
+, "topic":["لابات تركيب الجهاز خطوة بخطوة (موديول ٢ ومحاضرة ٣)"]},
 {
 "n": 64,
 "part": 7,
@@ -1025,7 +1025,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Align notches, press straight down until side tabs lock securely, verify zero gold"
-},
+, "topic":["لابات تركيب الجهاز خطوة بخطوة (موديول ٢ ومحاضرة ٣)"]},
 {
 "n": 65,
 "part": 7,
@@ -1041,7 +1041,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Install standoffs only at matching motherboard hole locations, snap in the rear I/O"
-},
+, "topic":["لابات تركيب الجهاز خطوة بخطوة (موديول ٢ ومحاضرة ٣)"]},
 {
 "n": 66,
 "part": 7,
@@ -1057,7 +1057,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Remember to remove the 5.25-inch front bezel cover first when installing an optical"
-},
+, "topic":["لابات تركيب الجهاز خطوة بخطوة (موديول ٢ ومحاضرة ٣)"]},
 {
 "n": 67,
 "part": 7,
@@ -1073,7 +1073,7 @@ window.IT_BANK = [
 0
 ],
 "w": "Adapter card installation steps: locate compatible slot → remove rear slot cover(s) →"
-},
+, "topic":["لابات تركيب الجهاز خطوة بخطوة (موديول ٢ ومحاضرة ٣)"]},
 {
 "n": 68,
 "part": 7,
@@ -1089,7 +1089,7 @@ window.IT_BANK = [
 1
 ],
 "w": "LEDs are diodes and require correct polarity (colored/marked wire = +, white/black ="
-},
+, "topic":["لابات تركيب الجهاز خطوة بخطوة (موديول ٢ ومحاضرة ٣)"]},
 {
 "n": 69,
 "part": 7,
@@ -1105,7 +1105,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Pre-assembling CPU, cooler, and RAM on a flat antistatic mat prevents board flex,"
-},
+, "topic":["لابات تركيب الجهاز خطوة بخطوة (موديول ٢ ومحاضرة ٣)"]},
 {
 "n": 70,
 "part": 8,
@@ -1121,7 +1121,7 @@ window.IT_BANK = [
 1
 ],
 "w": "POST checks core hardware immediately on power-on, signals faults via beep codes"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 71,
 "part": 8,
@@ -1137,7 +1137,7 @@ window.IT_BANK = [
 1
 ],
 "w": "The CR2032 motherboard battery powers volatile CMOS memory and the real-time"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 72,
 "part": 8,
@@ -1153,7 +1153,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Never flash unnecessarily; verify the current BIOS Version/Build Date in the Main"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 73,
 "part": 8,
@@ -1169,7 +1169,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Secure Boot allows only cryptographically trusted bootloaders. Admin password locks"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 74,
 "part": 8,
@@ -1185,7 +1185,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Removing the CMOS battery for ~1 minute or using the motherboard's clear-CMOS"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 75,
 "part": 8,
@@ -1201,7 +1201,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Disabling external media ports in BIOS/UEFI and locking Setup with an administrator"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 76,
 "part": 8,
@@ -1217,7 +1217,7 @@ window.IT_BANK = [
 1
 ],
 "w": "UEFI is accessed right after installing hardware to verify recognition, enable"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 77,
 "part": 8,
@@ -1233,7 +1233,7 @@ window.IT_BANK = [
 0
 ],
 "w": "Watch the famous exam trap: in Fig. 4.31, F9 (Save & Exit) and F10 (Print Screen) are"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 78,
 "part": 8,
@@ -1251,7 +1251,7 @@ window.IT_BANK = [
 2
 ],
 "w": "A, B, and C — In Exercise 4.1 (Table 4.8): 6 internal SATA 6 Gb/s connectors easily support"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 79,
 "part": 8,
@@ -1267,7 +1267,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Overspinning fans damages bearings/generates back-voltage; defragmenting SSDs"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 80,
 "part": 8,
@@ -1283,7 +1283,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Six-step troubleshooting order: (1) Identify problem + backup data → (2) Establish"
-},
+, "topic":["BIOS/UEFI و CMOS والتوسعة والصيانة الوقائية واستكشاف الأعطال"]},
 {
 "n": 81,
 "part": 9,
@@ -1299,7 +1299,7 @@ window.IT_BANK = [
 2
 ],
 "w": "VGA uses a 15-pin, 3-row blue D-subminiature analog video connector."
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 82,
 "part": 9,
@@ -1315,7 +1315,7 @@ window.IT_BANK = [
 1
 ],
 "w": "HDMI = 19-pin trapezoidal; DisplayPort = 20-pin with one angled/notched corner; VGA"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 83,
 "part": 9,
@@ -1331,7 +1331,7 @@ window.IT_BANK = [
 1
 ],
 "w": "PS/2 Pinout: Pin 1=Data, Pin 2=NC, Pin 3=Ground, Pin 4=VDC +5V at 275 mA, Pin"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 84,
 "part": 9,
@@ -1347,7 +1347,7 @@ window.IT_BANK = [
 3
 ],
 "w": "Pin 9 = RI (in → computer); Pin 1 = CD, Pin 2 = RXD, Pin 3 = TXD, Pin 4 = DTR, Pin 5"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 85,
 "part": 9,
@@ -1363,7 +1363,7 @@ window.IT_BANK = [
 0
 ],
 "w": "USB 4-pinout: Pin 1 = VCC +5V (USB5V+), Pin 2 = Data− (USBP−), Pin 3 = Data+"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 86,
 "part": 9,
@@ -1379,7 +1379,7 @@ window.IT_BANK = [
 2
 ],
 "w": "USB 3.1 Gen 2 is teal, labeled SS 10 (SuperSpeed+), and transfers up to 10 Gb/s."
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 87,
 "part": 9,
@@ -1395,7 +1395,7 @@ window.IT_BANK = [
 1
 ],
 "w": "NFC works at 13.56 MHz up to 424 kb/s at <6 inches (15.24 cm) for tap-to-pay,"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 88,
 "part": 9,
@@ -1411,7 +1411,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Standard Bluetooth classes reach 1.6 ft (0.5 m), 3 ft (1 m), 33 ft (10 m), and 328 ft (100"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 89,
 "part": 9,
@@ -1427,7 +1427,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Multi-mode fiber (50/125 & 62.5/125 μm; >1 mile/2 km; up to 10 Gb/s) uses ST more"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 90,
 "part": 9,
@@ -1443,7 +1443,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Duplex LC connectors snap cleanly into compact SFP transceivers."
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 91,
 "part": 9,
@@ -1459,7 +1459,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Cat 5 = 100 Mb/s (100 MHz); Cat 5e = 1 Gb/s (100 MHz); Cat 6 = 1 Gb/s (250 MHz);"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 92,
 "part": 9,
@@ -1475,7 +1475,7 @@ window.IT_BANK = [
 1
 ],
 "w": "DisplayPort (25.92 Gb/s) reaches 9.8 ft passive / 108 ft active; HDMI (48 Gb/s)"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 93,
 "part": 9,
@@ -1491,7 +1491,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Orange = Center/Subwoofer; Black = Rear; Gray/Silver = Side; Light Blue = Line-in;"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 94,
 "part": 9,
@@ -1507,7 +1507,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Each PCIe generation doubles throughput: 1.0 = 250 MB/s, 2.0 = 500 MB/s, 3.0 = 1"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 95,
 "part": 9,
@@ -1523,7 +1523,7 @@ window.IT_BANK = [
 0
 ],
 "w": "Memorize the exact AMD pin counts: AM3 (940), AM3+ (942), FM1 (905), FM2 (904),"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 96,
 "part": 9,
@@ -1539,7 +1539,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Core X = 18-core extreme performance; Core i7/i5 vPro = workplace hardware-"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 97,
 "part": 9,
@@ -1555,7 +1555,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Ryzen PRO supports up to four 4K monitors and business collaboration; Ryzen"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 98,
 "part": 9,
@@ -1571,7 +1571,7 @@ window.IT_BANK = [
 0
 ],
 "w": "Also note Lecture 2 lists standard ITX at 8.5 × 7.5 in (21.5 × 19.1 cm)."
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 99,
 "part": 9,
@@ -1587,7 +1587,7 @@ window.IT_BANK = [
 1
 ],
 "w": "IDE = 8.3 Mb/s; EIDE = 16.6 Mb/s; SATA 1 = 1.5 Gb/s; SATA 2 = 3.0 Gb/s; SATA 3 ="
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 100,
 "part": 9,
@@ -1603,7 +1603,7 @@ window.IT_BANK = [
 1
 ],
 "w": "CD = 700 MB; DVD = 4.7 GB (SL) / 8.5 GB (DL); Blu-ray = 25 GB (SL) / 50 GB (DL)."
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 101,
 "part": 9,
@@ -1619,7 +1619,7 @@ window.IT_BANK = [
 2
 ],
 "w": "BD-ROM = pre-recorded read-only; BD-R = write-once recordable; BD-RE = rewritable"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 102,
 "part": 9,
@@ -1635,7 +1635,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Thin Client relies on server resources (Thick Client runs apps locally); NAS provides"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 103,
 "part": 9,
@@ -1651,7 +1651,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Consult the SDS for proper hazardous-waste handling and recycling of batteries (lead,"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 104,
 "part": 9,
@@ -1667,7 +1667,7 @@ window.IT_BANK = [
 2
 ],
 "w": "Class A = wood/paper; Class B = flammable liquids; Class C = electrical equipment;"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 105,
 "part": 9,
@@ -1683,7 +1683,7 @@ window.IT_BANK = [
 1
 ],
 "w": "USB Type-C (used by USB 3.2 at 20 Gb/s and Thunderbolt 3 at 40 Gb/s) is 24-pin"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 106,
 "part": 9,
@@ -1699,7 +1699,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Dual-Link DVI-D fills the center pin grid (24 pins) for 7.92 Gb/s; the 4 pins surrounding"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 107,
 "part": 9,
@@ -1715,7 +1715,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Wireless radio supports longer distances than cheap short-range Infrared (IR) across"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 108,
 "part": 9,
@@ -1731,7 +1731,7 @@ window.IT_BANK = [
 2
 ],
 "w": "+12 V drives motors and fans; +3.3 V and +5 V power digital logic circuits."
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 109,
 "part": 9,
@@ -1747,7 +1747,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Enabling PXE boot in BIOS/UEFI lets the NIC request a boot image from a network"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 110,
 "part": 9,
@@ -1763,7 +1763,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Unseated RAM, an unseated/unpowered GPU, or a CPU issue are the primary triggers"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 111,
 "part": 9,
@@ -1779,7 +1779,7 @@ window.IT_BANK = [
 3
 ],
 "w": "Secure Boot only affects OS bootloader verification after POST, never initial AC/DC"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 112,
 "part": 9,
@@ -1795,7 +1795,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Without the dedicated 4/8-pin +12 V CPU power cable, the processor receives no core"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 113,
 "part": 9,
@@ -1811,7 +1811,7 @@ window.IT_BANK = [
 1
 ],
 "w": "SATA data = narrow 7-pin L-keyed connector; SATA power = wider 15-pin L-keyed"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 114,
 "part": 9,
@@ -1827,7 +1827,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Printers connect wired or wirelessly, produce paper or 3D plastic hard copies, and"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 115,
 "part": 9,
@@ -1843,7 +1843,7 @@ window.IT_BANK = [
 1
 ],
 "w": "DIMM RAM slots have hinged latches on their ends near the CPU; PCIe x16 is long"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 116,
 "part": 9,
@@ -1859,7 +1859,7 @@ window.IT_BANK = [
 1
 ],
 "w": "SSHDs combine magnetic platters with non-volatile flash cache as a speed/price"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 117,
 "part": 9,
@@ -1875,7 +1875,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Always use upright compressed air or an ESD-safe computer vacuum when cleaning"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 118,
 "part": 9,
@@ -1891,7 +1891,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Riser cards let full-height expansion cards fit horizontally inside compact/low-profile"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 119,
 "part": 9,
@@ -1907,7 +1907,7 @@ window.IT_BANK = [
 1
 ],
 "w": "Open Properties → General tab → Device Status to inspect the exact troubleshooting"
-},
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]},
 {
 "n": 120,
 "part": 9,
@@ -1923,5 +1923,5 @@ window.IT_BANK = [
 2
 ],
 "w": "Always confirm full functionality with the user and record every finding, action, and"
-}
+, "topic":["تدريب سريع على التفاصيل الصغيرة وأسئلة الفخ"]}
 ];

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنك الأسئلة — IT Essentials ICT 112</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23FFA93C'/><text x='50' y='70' font-size='48' text-anchor='middle' fill='white' font-family='monospace'>IT</text></svg>">
+<link rel="stylesheet" href="../assets/css/it.css">
+<style>
+  .bq{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:14px;margin:14px 0}
+  .bq .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:8px}
+  .bq .num{font-weight:700;color:var(--acc);font-size:15px}
+  .bq .tag{background:rgba(255,169,60,.14);color:#FFA93C;border-radius:999px;padding:2px 9px;font-size:12px}
+  .bq .stem{direction:ltr;text-align:left;font-size:15px;line-height:1.65;margin:0 0 10px;color:var(--fg)}
+  .bq .opt{direction:ltr;text-align:left;display:block;width:100%;border:1px solid var(--line);background:transparent;color:var(--fg);
+    border-radius:10px;padding:9px 12px;margin:6px 0;font-size:14px;line-height:1.5;cursor:pointer;font-family:inherit;transition:.15s}
+  .bq .opt:hover{border-color:#FFA93C}
+  .bq .opt.sel{border-color:#FFA93C;background:rgba(255,169,60,.12)}
+  .bq .opt.ok{border-color:#2fbf7f;background:rgba(47,191,127,.14)}
+  .bq .opt.bad{border-color:#e2564d;background:rgba(226,86,77,.14)}
+  .bq .opt[disabled]{cursor:default}
+  .bq .expl{direction:ltr;text-align:left;font-size:13.5px;line-height:1.7;color:var(--mut);border-top:1px dashed var(--line);
+    margin-top:10px;padding-top:8px;display:none}
+  .bq .expl.on{display:block}
+  .bq .state{font-size:13px;margin-top:6px}
+  .bq .state.ok{color:#2fbf7f}.bq .state.bad{color:#e2564d}
+  .bankbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+  .bankbar .chip{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;
+    padding:6px 12px;font-size:13px;font-family:inherit}
+  .bankbar .chip.on{border-color:#FFA93C;color:#FFA93C;background:rgba(255,169,60,.1)}
+  .score{font-size:14px;color:var(--mut);margin-inline-start:auto}
+  .verify{border:1px solid #FFA93C;background:rgba(255,169,60,.12);color:#FFA93C;border-radius:10px;padding:7px 14px;
+    font-size:13.5px;font-family:inherit;cursor:pointer;margin-top:4px}
+</style>
+</head>
+<body>
+<header class="top noprint"><div class="wrap">
+  <a class="brand" href="it.html">IT Essentials ICT 112<small>منصة الدفعة · NCTU</small></a>
+  <span class="spacer"></span>
+  <a class="btn" href="it.html">كل المحاضرات</a>
+  <button class="btn" id="themeBtn">وضع نهاري/ليلي</button>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="sub">ICT 112 · IT Essentials · شابتر ١–٤</div>
+    <h1>بنك الأسئلة — ١٢٠ سؤال اختيار من متعدد</h1>
+    <p class="sub">نفس أسئلة ملف الدكتور (إعداد م. إبراهيم خليل) شغالة تفاعلي: اختار الإجابة، هيتصحح فورًا، وهتشوف تفسير الملف. الأسئلة إنجليزي زي الملف، والواجهة عربي.</p>
+    <div class="legend">
+      <span>١٢٠ سؤال · ٩ أقسام</span>
+      <span>منها ٤ أسئلة بأكتر من إجابة صح (بيظهرلك زرار «تحقق»)</span>
+      <span>الإجابات مراجَعة على شرح الملف</span>
+    </div>
+  </div>
+
+  <div class="bankbar" id="parts"></div>
+  <div class="bankbar">
+    <button class="btn" id="shuffleBtn">خلط الترتيب</button>
+    <button class="btn" id="resetBtn">إعادة من الأول</button>
+    <span class="score" id="score">0 / 0</span>
+  </div>
+
+  <div id="list"></div>
+</main>
+<footer class="site"><div class="wrap">الأسئلة من ملف الدكتور · التصحيح محلي على جهازك · مفيش أي بيانات بتتبعت</div></footer>
+<script src="../assets/js/it/bank.js"></script>
+<script>
+(function(){
+  var BANK = window.IT_BANK || [];
+  var KEY = 'it.bank.v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ state = {}; }
+  var order = BANK.map(function(q){ return q.n; });
+  var filter = 'all';
+  var root = document.getElementById('list');
+  var scoreEl = document.getElementById('score');
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function byN(n){ for(var i=0;i<BANK.length;i++) if(BANK[i].n===n) return BANK[i]; return null; }
+
+  function partsBar(){
+    var box = document.getElementById('parts');
+    var parts = [];
+    BANK.forEach(function(q){ if(parts.indexOf(q.part)<0) parts.push(q.part); });
+    var html = '<button class="chip'+(filter==='all'?' on':'')+'" data-p="all">كل الأسئلة ('+BANK.length+')</button>';
+    parts.forEach(function(p){
+      var t = (BANK.filter(function(q){return q.part===p;})[0]||{}).pt || '';
+      var c = BANK.filter(function(q){return q.part===p;}).length;
+      html += '<button class="chip'+(filter===p?' on':'')+'" data-p="'+p+'">'+p+'. '+t+' ('+c+')</button>';
+    });
+    box.innerHTML = html;
+    [].forEach.call(box.querySelectorAll('.chip'), function(b){
+      b.onclick = function(){ filter = b.getAttribute('data-p')==='all'?'all':parseInt(b.getAttribute('data-p'),10); partsBar(); render(); };
+    });
+  }
+
+  function updateScore(){
+    var done=0, ok=0;
+    BANK.forEach(function(q){ var s=state[q.n]; if(s && s.done){ done++; if(s.ok) ok++; } });
+    scoreEl.textContent = ok + ' صح من ' + done + ' محلول (إجمالي ' + BANK.length + ')';
+  }
+
+  function render(){
+    var list = order.map(byN).filter(function(q){ return q && (filter==='all' || q.part===filter); });
+    root.innerHTML = list.map(function(q){
+      var s = state[q.n] || null;
+      var multi = q.a.length > 1;
+      var opts = q.o.map(function(t,i){
+        var cls = 'opt';
+        if(s && s.done){
+          if(q.a.indexOf(i)>=0) cls += ' ok';
+          else if(s.sel && s.sel.indexOf(i)>=0) cls += ' bad';
+        } else if(s && s.sel && s.sel.indexOf(i)>=0) cls += ' sel';
+        return '<button class="'+cls+'" data-n="'+q.n+'" data-i="'+i+'"'+(s&&s.done?' disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(t)+'</button>';
+      }).join('');
+      return '<div class="bq" id="q'+q.n+'">'+
+        '<div class="qhead"><span class="num">Q'+q.n+'</span><span class="tag">قسم '+q.part+'</span><span>'+esc(q.pt||'')+'</span></div>'+
+        '<p class="stem">'+esc(q.q)+'</p>'+opts+
+        (multi && !(s&&s.done) ? '<button class="verify" data-verify="'+q.n+'">تحقق</button>' : '')+
+        '<div class="state '+((s&&s.done)?(s.ok?'ok':'bad'):'')+'">'+((s&&s.done)?(s.ok?'✓ صح':'✗ غلط — الإجابة الصح: '+q.a.map(function(i){return String.fromCharCode(65+i);}).join(' + ')):'')+'</div>'+
+        ((s&&s.done)?'<div class="expl on">'+esc(q.w)+'</div>':'')+
+      '</div>';
+    }).join('');
+    bind();
+    updateScore();
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function check(q, sel){
+    var ok = sel.length===q.a.length && q.a.every(function(i){ return sel.indexOf(i)>=0; });
+    state[q.n] = {done:true, ok:ok, sel:sel};
+    save(); render();
+    var el = document.getElementById('q'+q.n);
+    if(el && el.scrollIntoView) { /* keep position */ }
+  }
+
+  function bind(){
+    [].forEach.call(root.querySelectorAll('.opt'), function(b){
+      b.onclick = function(){
+        var n = parseInt(b.getAttribute('data-n'),10), i = parseInt(b.getAttribute('data-i'),10);
+        var q = byN(n); if(!q) return;
+        var s = state[n] || {sel:[]};
+        if(q.a.length>1){
+          var sel = (s.sel||[]).slice();
+          var k = sel.indexOf(i);
+          if(k>=0) sel.splice(k,1); else sel.push(i);
+          state[n] = {sel:sel, done:false};
+          save(); render();
+        } else {
+          check(q, [i]);
+        }
+      };
+    });
+    [].forEach.call(root.querySelectorAll('[data-verify]'), function(b){
+      b.onclick = function(){
+        var n = parseInt(b.getAttribute('data-verify'),10);
+        var q = byN(n); var s = state[n]||{sel:[]};
+        if(!s.sel || !s.sel.length) return;
+        check(q, s.sel);
+      };
+    });
+  }
+
+  document.getElementById('shuffleBtn').onclick = function(){
+    for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+    render();
+  };
+  document.getElementById('resetBtn').onclick = function(){
+    state = {}; save(); order = BANK.map(function(q){return q.n;}); render();
+  };
+  var tb = document.getElementById('themeBtn');
+  tb.onclick = function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', cur==='light'?'dark':'light');
+  };
+  partsBar(); render();
+})();
+</script>
+</body>
+</html>

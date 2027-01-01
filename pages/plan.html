@@ -28,6 +28,10 @@
 .exam-row b{font-weight:800}
 .exam-row .soon{color:#FFB020}
 .exam-row .now{color:#FF6B6B}
+.budget{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.budget button{font-family:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;
+ border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.budget button.on{border-color:var(--brand);color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,transparent)}
 </style>
 </head>
 <body>
@@ -53,6 +57,15 @@
   <section class="sec-tight">
     <div class="sec-head"><div><h2>مهام النهاردة</h2><p id="todayTotal">كل مهمة مربوطة بدرس أو اختبار جاهز</p></div>
       <button class="chip" id="resetBtn">ابدأ اليوم من جديد</button></div>
+    <div id="examNote"></div>
+    <div class="budget" id="budget">
+      <span style="color:var(--muted);font-size:13px">عندك وقت قد إيه النهاردة؟</span>
+      <button class="chip on" data-min="0">كل المهام</button>
+      <button class="chip" data-min="15">١٥ دقيقة</button>
+      <button class="chip" data-min="30">٣٠ دقيقة</button>
+      <button class="chip" data-min="60">٦٠ دقيقة</button>
+      <button class="chip" data-min="120">١٢٠ دقيقة</button>
+    </div>
     <div id="tasks"></div>
   </section>
 
@@ -65,9 +78,9 @@
 <script src="../assets/js/data.js?v=12"></script>
 <script src="../assets/js/quizzes.js?v=15"></script>
 <script src="../assets/js/lessons.js?v=11"></script>
-<script src="../assets/js/content-index.js?v=2"></script>
-<script src="../assets/js/site.js?v=6"></script>
-<script src="../assets/js/app.js?v=18"></script>
+<script src="../assets/js/content-index.js?v=3"></script>
+<script src="../assets/js/site.js?v=7"></script>
+<script src="../assets/js/app.js?v=19"></script>
 <script>
 (function(){
   var today=new Date();
@@ -82,15 +95,31 @@
   var totalMin=tasks.reduce(function(a,t){return a+(t.minutes||0)},0);
   document.getElementById('todayTotal').textContent=tasks.length+' مهمة · حوالي '+Math.round(totalMin/5)*5+' دقيقة مذاكرة';
 
+  /* فلتر الوقت: بياخد المهام بالترتيب لحد ما الميزانية تخلص */
+  var budget=0;
+  function fit(list){
+    if(!budget) return list;
+    var out=[], sum=0;
+    list.forEach(function(t){
+      var m=t.minutes||0;
+      if(!out.length || sum+m<=budget){ out.push(t); sum+=m; }
+    });
+    return out;
+  }
+
   function render(){
     var box=document.getElementById('tasks');
-    var doneCount=tasks.filter(function(t){return state[t.id]}).length;
-    document.getElementById('todayCount').textContent=doneCount+' من '+tasks.length+' خلصوا';
-    document.getElementById('todayBar').style.width=(tasks.length?(doneCount/tasks.length*100):0)+'%';
-    document.getElementById('todayHint').textContent=doneCount===tasks.length&&tasks.length
+    var shown=fit(tasks);
+    document.getElementById('todayTotal').textContent=budget
+      ? (shown.length+' مهمة في حدود '+budget+' دقيقة · من أصل '+tasks.length+' مهمة النهاردة')
+      : (tasks.length+' مهمة · حوالي '+Math.round(totalMin/5)*5+' دقيقة مذاكرة');
+    var doneCount=shown.filter(function(t){return state[t.id]}).length;
+    document.getElementById('todayCount').textContent=doneCount+' من '+shown.length+' خلصوا';
+    document.getElementById('todayBar').style.width=(shown.length?(doneCount/shown.length*100):0)+'%';
+    document.getElementById('todayHint').textContent=doneCount===shown.length&&shown.length
       ? 'خلصت خطة النهاردة ✓ — ارتاح أو راجع غلطاتك من صفحة «مراجعة أخطائي».'
       : 'الهدف: تخلصهم قبل ما تنام. علّم على كل مهمة تخلصها.';
-    box.innerHTML=tasks.map(function(t){
+    box.innerHTML=shown.map(function(t){
       var isDone=!!state[t.id];
       var acts='<div class="t-acts"><a class="q" href="'+t.href+'">'+t.cta+'</a>'+
         (t.quizHref?'<a href="'+t.quizHref+'">اختبر نفسك</a>':'')+'</div>';
@@ -121,6 +150,26 @@
     return '<div class="exam-row"><span><b>'+s.name+'</b> · '+d.date+' · '+d.time+'–'+d.end+' · '+d.room+'</span>'+
       '<span class="'+cls+'">'+(left===0?'النهاردة':'فاضل '+left+' يوم')+'</span></div>';
   }).join('')||'<div class="note">مفيش امتحانات جاية.</div>';
+
+  document.querySelectorAll('#budget button').forEach(function(b){
+    b.onclick=function(){
+      budget=+b.dataset.min||0;
+      document.querySelectorAll('#budget button').forEach(function(x){ x.classList.toggle('on', x===b); });
+      render();
+    };
+  });
+
+  /* تنبيه قرب/حلول موعد الامتحان */
+  (function(){
+    var nx=HUB.nextExam();
+    if(!nx) return;
+    var d=HUB.daysTo(nx.date);
+    var s2=(SUBJECTS||[]).filter(function(x){return x.id===nx.subject;})[0]||{name:nx.title};
+    var msg='';
+    if(d===0) msg='امتحان النهاردة: <b>'+s2.name+'</b> · '+nx.time+' · قاعة '+nx.room+' — متذاكرش جديد، راجع ملخص آخر ساعة بس.';
+    else if(d<=2) msg='فاضل '+d+' يوم على <b>'+s2.name+'</b> — خطة النهاردة مركّزة على المادة دي.';
+    if(msg) document.getElementById('examNote').innerHTML='<div class="note" style="border-color:#FFB02066">'+msg+'</div>';
+  })();
 
   render();
 })();

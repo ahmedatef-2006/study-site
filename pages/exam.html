@@ -23,6 +23,7 @@
 <body>
 <header class="site-head"><div class="wrap" data-head></div></header>
 <main class="wrap">
+  <div id="simNote"></div>
   <div class="quiz-shell">
     <div id="quiz"><div class="note">بنحمّل المحاكاة…</div></div>
   </div>
@@ -30,9 +31,9 @@
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>الأسئلة من بنك أسئلة المحاضرات.</span></div></footer>
 <script src="../assets/js/data.js?v=12"></script>
 <script src="../assets/js/quizzes.js?v=15"></script>
-<script src="../assets/js/content-index.js?v=2"></script>
-<script src="../assets/js/site.js?v=6"></script>
-<script src="../assets/js/app.js?v=18"></script>
+<script src="../assets/js/content-index.js?v=3"></script>
+<script src="../assets/js/site.js?v=7"></script>
+<script src="../assets/js/app.js?v=19"></script>
 <script src="../assets/js/sim.js?v=10"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -41,6 +42,16 @@ document.addEventListener('DOMContentLoaded',function(){
   var want=parseInt(p.get('n')||'30',10);
   var s=(typeof SUBJECTS!=='undefined'?SUBJECTS:[]).find(function(x){return x.id===sid;})||{id:sid,name:sid,code:'',accent:'#8FB0FF'};
   document.title='محاكاة الفاينل — '+s.name+' — منصة الدفعة';
+  /* المواد اللي ليها محاكاة متخصصة: نوضّح الفرق ونوصّل للمحاكاة المقصودة */
+  var SPECIAL={english:'exam-english.html',programming:'exam-programming.html'};
+  var note=document.getElementById('simNote');
+  if(note){
+    var bankCount=(typeof QUIZZES!=='undefined'&&QUIZZES[sid])?Object.keys(QUIZZES[sid]).reduce(function(a,k){return a+(QUIZZES[sid][k]||[]).length;},0):0;
+    note.innerHTML='<div class="note" style="margin:14px 0">'+
+      'المحاكاة دي بتسحب <b>'+want+' سؤال</b> من بنك المحاضرات'+(bankCount?' ('+bankCount+' سؤال متاح)':'')+' — إعدادات تدريبية.'+
+      (SPECIAL[sid]?' المحاكاة المتخصصة للمادة دي فيها اختيارات أكتر: <a href="'+SPECIAL[sid]+'" style="color:var(--brand);font-weight:800">افتح محاكاة '+s.name+' ←</a>':'')+
+      '</div>';
+  }
   SIM.mount({sid:sid,name:s.name,code:s.code,accent:s.accent||'#8FB0FF',count:want,minutes:45,
     backHref:sid+'.html',hostId:'quiz',storageKey:'sim:'+sid});
 });

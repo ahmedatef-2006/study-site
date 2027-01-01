@@ -37,9 +37,9 @@
 <script src="../assets/js/data.js?v=12"></script>
 <script src="../assets/js/quizzes.js?v=15"></script>
 <script src="../assets/js/lessons.js?v=11"></script>
-<script src="../assets/js/content-index.js?v=2"></script>
-<script src="../assets/js/site.js?v=6"></script>
-<script src="../assets/js/app.js?v=18"></script>
+<script src="../assets/js/content-index.js?v=3"></script>
+<script src="../assets/js/site.js?v=7"></script>
+<script src="../assets/js/app.js?v=19"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   const plan=document.getElementById('plan'); if(!plan) return;
@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div><h3>${s.name}</h3><p>${line}${left?' · '+left:''}</p></div>
       <div class="sc-line"><span class="sc-counts">${s.totals.lectures} محاضرة · ${s.totals.questions} سؤال</span></div>
       <div class="foot"><a class="chip" href="${s.id}.html">مراجعة المادة</a>
+        ${s.night?`<a class="chip" href="${s.night.replace(/^pages\//,'')}">ليلة الامتحان</a>`:''}
         ${s.mock?`<a class="chip quiz" href="${HUB.simHref(s.id)}">محاكاة الفاينل</a>`:''}</div>
     </div>`;
   }).join('');

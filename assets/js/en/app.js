@@ -10,6 +10,29 @@
     return '<span class="badge practice">تدريب أصلي</span>';
   }
 
+  /* ---------- ترتيب عرض الخيارات ----------
+     ترتيب ثابت لكل سؤال (نفس الترتيب كل مرة عشان المحاولة المحفوظة تفضل صح)،
+     لكن مش دايماً الإجابة الأولانية. الإجابة بتفضل مربوطة بنص الخيار مش بموضعه. */
+  function orderOf(q, salt){
+    var keys = (q.o || []).map(function(_, k){ return k; });
+    var src = String(q.q || '') + '|' + (salt || '');
+    var h = 2166136261;
+    for (var j = 0; j < src.length; j++) { h ^= src.charCodeAt(j); h = Math.imul(h, 16777619) >>> 0; }
+    function rnd(){ h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }
+    for (var k = keys.length - 1; k > 0; k--) { var r = Math.floor(rnd() * (k + 1)), t = keys[k]; keys[k] = keys[r]; keys[r] = t; }
+    return keys;
+  }
+  function ordOf(q, salt){
+    var tag = String(salt || '');
+    if (!q._ord || q._ordTag !== tag) { q._ord = orderOf(q, tag); q._ordTag = tag; }
+    return q._ord;
+  }
+  /* حرف الخيار في العرض (A/B/C/D) لخيار معرّفه k */
+  function letter(q, k, salt){
+    var i = ordOf(q, salt).indexOf(k);
+    return i < 0 ? '?' : 'ABCD'[i];
+  }
+
   function whyList(key, q){
     var arr = (window.EN.why||{})[key];
     if(!arr) return '';
@@ -25,6 +48,7 @@
     var opts = qEl.querySelectorAll('.opt');
     var a = +opts[0].getAttribute('data-a');
     var clicked = qEl._clicked;
+    var aBtn = [].filter.call(opts, function(o){ return +o.getAttribute('data-k') === a; })[0];
     opts.forEach(function(o){
       var k = +o.getAttribute('data-k');
       if(k===a) o.classList.add('right'); else if(k===clicked) o.classList.add('wrong');
@@ -32,7 +56,7 @@
     var ex = qEl.querySelector('.explain'); if(!ex) return;
     ex.hidden = false;
     var q = qEl._q || {};
-    ex.innerHTML = isoQ('<b>'+(clicked===a?'صح ✓':'الإجابة الصح: '+esc(opts[a].textContent.trim()))+'</b><br>'+esc(q.w||'')+
+    ex.innerHTML = isoQ('<b>'+(clicked===a?'صح ✓':'الإجابة الصح: '+esc((aBtn?aBtn.textContent:'').trim()))+'</b><br>'+esc(q.w||'')+
       whyList(key, q)) +
       (q.skill?'<div class="mini" style="margin-top:6px">المهارة: '+esc(q.skill)+' · <a href="#enDict">قاموس الكلمات</a></div>':'');
   }
@@ -105,7 +129,8 @@
     h += '<p><b>المؤكد من المحاضرة</b></p><table><thead><tr><th>الجزء</th><th>الدرجة</th><th>التفاصيل</th></tr></thead><tbody>';
     m.parts.forEach(function(p){ h += '<tr><td>'+esc(p.name)+'</td><td>'+p.marks+'</td><td>'+esc(p.detail)+'</td></tr>'; });
     h += '<tr><th>الإجمالي</th><th>'+m.total+'</th><td></td></tr></tbody></table>';
-    h += '<p class="note"><b>إعدادات محاكاة (مش من المحاضرة):</b> عدد الأسئلة ومدة المؤقت في وضع المحاكاة تحت إعدادنا — المدة الحقيقية للامتحان مش متأكدين منها، فخليها ٦٠ دقيقة كتمرين ضغط وقت، أو اقفل المؤقت.</p></div>';
+    h += '<p class="note"><b>إعدادات محاكاة (مش من المحاضرة):</b> ٦٠ سؤالًا و٦٠ دقيقة في المحاكاة إعدادات تدريبية من عندنا — <b>ما لم يؤكدها المصدر الرسمي</b>، فمتحسبهمش كتوزيع الامتحان. المدة الحقيقية مش متأكدين منها، فخليها ٦٠ دقيقة كتمرين ضغط وقت، أو اقفل المؤقت.</p>';
+    h += '<p class="mini">توزيع الدرجات المؤكد من الحصة: ٤٠ درجة للمحاضرات (٢٠ قراءة + ٢٠ صح/غلط) + ٢٠ درجة للسكشن = ٦٠ درجة.</p></div>';
 
     h += '<div class="card" id="enPoints"><h2>٤) أهم ١٠ نقاط</h2><ol>';
     EN.points.forEach(function(p){ h += '<li><b>'+esc(p.t)+'</b> — '+esc(p.d)+' '+badge(p.s)+'</li>'; });
@@ -116,7 +141,7 @@
   function renderDialogue(){
     var h = '<div class="card" id="enDialogue"><h2>٥) تصحيح حوار Supervisor و Trainee</h2>';
     h += '<p class="note">كل بند فيه: الجملة الأصلية، المصححة، السبب بالمصري، القاعدة بالإنجليزي، مثال إضافي، وسؤال تفاعلي مشابه. '+
-         'الجمل الأصلية هنا <b>نسخ تدريبية</b> على نفس نقاط الخطأ المؤكدة في الحصة ('+badge('practice')+')، لأن نص الحوار الأصلي مش متاح في المصدر — لما يتوفر التوقيت بتتحول لـ '+badge('official')+'.</p>';
+         'الجمل الأصلية هنا <b>نسخ تدريبية</b> على نفس نقاط الخطأ المؤكدة في الحصة ('+badge('practice')+')، لأن نص الحوار الأصلي مش متاح في المصدر '+badge('need')+' — أول ما يوصل نص التسجيل بنستبدل النسخ بالنص الفعلي وبتتحول لـ '+badge('official')+'.</p>';
     EN.dialogue.forEach(function(d,i){
       h += '<div class="fix" data-id="'+d.id+'">';
       h += '<div class="qh"><span class="qn">'+(i+1)+'</span><div><b>'+esc(d.skill)+'</b> '+badge(d.source)+'</div></div>';
@@ -127,7 +152,7 @@
       h += '<p class="mini">مثال إضافي: '+L(esc(d.example))+'</p>';
       var q = d.drill;
       h += '<div class="q"><div class="qh"><span class="qn">?</span><div>'+L(esc(q.q))+'</div></div><div class="opts">';
-      q.o.forEach(function(o,k){ h += '<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[k]+'</span><span>'+L(esc(o))+'</span></button>'; });
+      ordOf(q, d.id).forEach(function(k,pos){ h += '<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[pos]+'</span><span>'+L(esc(q.o[k]))+'</span></button>'; });
       h += '</div><div class="explain" hidden></div></div></div>';
     });
     h += '</div>';
@@ -186,7 +211,7 @@
            '<button class="chip ptoggle" data-p="'+pi+'">القطعة</button></div>';
       p.qs.forEach(function(q,qi){
         h += '<div class="q" data-qi="'+qi+'" data-hl="'+esc(q.hl||'')+'"><div class="qh"><span class="qn">'+(qi+1)+'</span><div><div>'+L(esc(q.q))+'</div><span class="skill">'+esc(q.type)+'</span></div></div><div class="opts">';
-        q.o.forEach(function(o,k){ h += '<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[k]+'</span><span>'+L(esc(o))+'</span></button>'; });
+        ordOf(q, (p.id||('r'+pi))+':'+qi).forEach(function(k,pos){ h += '<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[pos]+'</span><span>'+L(esc(q.o[k]))+'</span></button>'; });
         h += '</div><div class="explain" hidden>'+esc(q.w)+'</div></div>';
       });
       h += '</div></div>';
@@ -200,8 +225,16 @@
       var key = (EN.reading[pi].id||('r'+(pi+1))) + ':' + q.getAttribute('data-qi');
       q._clicked = +b.getAttribute('data-k'); q._q = EN.reading[pi].qs[+q.getAttribute('data-qi')];
       reveal(q, key);
-      var ex = q.querySelector('.explain');
-      if(k!==a) addError({ id:'read:'+q.getAttribute('data-hl')+':'+q.querySelector('.qh').textContent.slice(0,30), skill:'Reading', q:q.querySelector('.qh').textContent, correct:q.querySelectorAll('.opt')[a].textContent, w:ex.textContent });
+      var qq = q._q || {};
+      if (q._clicked !== qq.a) {
+        addError({
+          id: 'read:' + q.getAttribute('data-hl') + ':' + q.querySelector('.qh').textContent.slice(0, 30),
+          skill: qq.skill || 'Reading',
+          q: qq.q || q.querySelector('.qh').textContent,
+          correct: (qq.o && qq.o[qq.a]) || '',
+          w: qq.w || ''
+        });
+      }
       // highlight
       var hl = q.getAttribute('data-hl'); if(hl){
         var p = q.closest('.reading').querySelector('.passage');
@@ -252,9 +285,9 @@
     var q = ex.items[ex.i];
     var html = '<div class="q"><div class="qh"><span class="qn">'+(ex.i+1)+'</span><div><div>'+L(esc(q.q))+'</div>'+
       '<span class="skill">'+esc(q.skill||'Reading')+'</span> <span class="tag">'+esc(q.type==='tf'?'True / False':'MCQ')+'</span></div></div><div class="opts">';
-    q.o.forEach(function(o,k){
+    ordOf(q, 'exam').forEach(function(k,pos){
       var sel = ex.ans[ex.i]===k ? ' right':'';
-      html += '<button class="opt'+sel+'" data-k="'+k+'"><span class="k">'+'ABCD'[k]+'</span><span>'+L(esc(o))+'</span></button>';
+      html += '<button class="opt'+sel+'" data-k="'+k+'"><span class="k">'+'ABCD'[pos]+'</span><span>'+L(esc(q.o[k]))+'</span></button>';
     });
     html += '</div><div class="q-foot" style="display:flex;gap:8px;justify-content:space-between;margin-top:10px">'+
       '<button class="chip" id="exPrev"'+(ex.i===0?' disabled':'')+'>السابق</button>'+
@@ -275,7 +308,7 @@
     var h = '<div class="card"><h3>ورقة الإجابة</h3><div class="sheet">';
     ex.items.forEach(function(q,i){
       var cls = 'bub' + (ex.ans[i]!==undefined?' done':'') + (ex.flag[i]?' flag':'') + (i===ex.i?' cur':'');
-      h += '<button class="'+cls+'" data-i="'+i+'">'+(i+1)+'<br>'+('ABCD'[ex.ans[i]]||'—')+'</button>';
+      h += '<button class="'+cls+'" data-i="'+i+'">'+(i+1)+'<br>'+(ex.ans[i]===undefined?'—':letter(q, ex.ans[i], 'exam'))+'</button>';
     });
     h += '</div><p class="mini">أخضر = مجاب · برتقالي = متعلّم للمراجعة.</p></div>';
     s.innerHTML = h;
@@ -319,7 +352,7 @@
     ex.items.forEach(function(q,i){
       var ok = ex.ans[i]===q.a;
       h += '<div class="q"><div class="qh"><span class="qn">'+(i+1)+'</span><div>'+L(esc(q.q))+'</div></div>'+
-        '<p class="mini">إجابتك: <b>'+('ABCD'[ex.ans[i]]||'مفيش')+'</b> · الصح: <b>'+('ABCD'[q.a])+'</b> '+(ok?'✓':'✗')+'</p>'+
+        '<p class="mini">إجابتك: <b>'+(ex.ans[i]===undefined?'مفيش':letter(q, ex.ans[i], 'exam'))+'</b> · الصح: <b>'+letter(q, q.a, 'exam')+'</b> '+(ok?'✓':'✗')+'</p>'+
         '<div class="explain">'+esc(q.w)+'</div></div>';
     });
     h += '</div>';
@@ -388,7 +421,7 @@
     var h='';
     (EN.q15||[]).forEach(function(q,i){
       h += '<div class="q"><div class="qh"><span class="qn">'+(i+1)+'</span><div><div>'+L(esc(q.q))+'</div><span class="skill">'+esc(q.skill)+'</span> '+badge(q.source)+'</div></div><div class="opts">';
-      q.o.forEach(function(o,k){ h += '<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[k]+'</span><span>'+L(esc(o))+'</span></button>'; });
+      ordOf(q, 'q15:'+i).forEach(function(k,pos){ h += '<button class="opt" data-a="'+q.a+'" data-k="'+k+'"><span class="k">'+'ABCD'[pos]+'</span><span>'+L(esc(q.o[k]))+'</span></button>'; });
       h += '</div><div class="explain" hidden></div></div>';
     });
     box.innerHTML=h;
@@ -400,7 +433,7 @@
           var k=+b.getAttribute('data-k');
           qEl._clicked=k; qEl._q=q;
           reveal(qEl, 'q15:'+qi);
-          if(k!==q.a) addError({id:'q15:'+i, skill:q.skill, q:q.q, correct:q.o[q.a], w:q.w});
+          if(k!==q.a) addError({id:'q15:'+qi, skill:q.skill, q:q.q, correct:q.o[q.a], w:q.w});
         };
       });
     });

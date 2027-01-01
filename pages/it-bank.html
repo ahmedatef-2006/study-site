@@ -75,6 +75,20 @@
   var scoreEl = document.getElementById('score');
 
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  /* ترتيب عرض ثابت لكل سؤال (مش دايماً الإجابة الأولانية)، والإجابة بتفضل مربوطة بالخيار نفسه */
+  function ordOf(q){
+    if (q._ord) return q._ord;
+    var keys = q.o.map(function(_, k){ return k; });
+    var src = String(q.q || '') + '|' + q.n;
+    var h = 2166136261;
+    for (var j = 0; j < src.length; j++) { h ^= src.charCodeAt(j); h = Math.imul(h, 16777619) >>> 0; }
+    function rnd(){ h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }
+    for (var k = keys.length - 1; k > 0; k--) { var r = Math.floor(rnd() * (k + 1)), t = keys[k]; keys[k] = keys[r]; keys[r] = t; }
+    q._ord = keys;
+    return keys;
+  }
+  function letterOf(q, i){ var p = ordOf(q).indexOf(i); return p < 0 ? '?' : String.fromCharCode(65 + p); }
   function byN(n){ for(var i=0;i<BANK.length;i++) if(BANK[i].n===n) return BANK[i]; return null; }
 
   function partsBar(){
@@ -104,19 +118,19 @@
     root.innerHTML = list.map(function(q){
       var s = state[q.n] || null;
       var multi = q.a.length > 1;
-      var opts = q.o.map(function(t,i){
+      var opts = ordOf(q).map(function(i,pos){
         var cls = 'opt';
         if(s && s.done){
           if(q.a.indexOf(i)>=0) cls += ' ok';
           else if(s.sel && s.sel.indexOf(i)>=0) cls += ' bad';
         } else if(s && s.sel && s.sel.indexOf(i)>=0) cls += ' sel';
-        return '<button class="'+cls+'" data-n="'+q.n+'" data-i="'+i+'"'+(s&&s.done?' disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(t)+'</button>';
+        return '<button class="'+cls+'" data-n="'+q.n+'" data-i="'+i+'"'+(s&&s.done?' disabled':'')+'>'+String.fromCharCode(65+pos)+'. '+esc(q.o[i])+'</button>';
       }).join('');
       return '<div class="bq" id="q'+q.n+'">'+
         '<div class="qhead"><span class="num">Q'+q.n+'</span><span class="tag">قسم '+q.part+'</span><span>'+esc(q.pt||'')+'</span></div>'+
         '<p class="stem">'+esc(q.q)+'</p>'+opts+
         (multi && !(s&&s.done) ? '<button class="verify" data-verify="'+q.n+'">تحقق</button>' : '')+
-        '<div class="state '+((s&&s.done)?(s.ok?'ok':'bad'):'')+'">'+((s&&s.done)?(s.ok?'✓ صح':'✗ غلط — الإجابة الصح: '+q.a.map(function(i){return String.fromCharCode(65+i);}).join(' + ')):'')+'</div>'+
+        '<div class="state '+((s&&s.done)?(s.ok?'ok':'bad'):'')+'">'+((s&&s.done)?(s.ok?'✓ صح':'✗ غلط — الإجابة الصح: '+q.a.map(function(i){return letterOf(q, i);}).join(' + ')):'')+'</div>'+
         ((s&&s.done)?'<div class="expl on">'+esc(q.w)+'</div>':'')+
       '</div>';
     }).join('');

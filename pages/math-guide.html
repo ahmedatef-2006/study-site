@@ -17,7 +17,8 @@
   <section class="hero">
     <h1>الرياضة — Mathematics</h1>
     <p class="sub">تسع محاضرات: الجبر الأساسي والتحليل والتربيعية والمتجهات وأربع أجزاء مصفوفات والأعداد المركبة. كل محاضرة فيها شرح مفهوم مفهوم، أمثلة محلولة، ٣٠ سؤال اختيار، و٥ أسئلة كتابة.</p>
-    <p><a class="btn" href="math-exam.html">ليلة الامتحان</a></p>
+    <p id="mathTotals" class="sub" style="margin-top:6px"></p>
+    <p><a class="btn" href="math-exam.html">ليلة الامتحان</a> <a class="btn" href="math-bank.html">بنك الأسئلة</a> <a class="btn" href="math-summary.html">الملخصات</a></p>
   </section>
   <section class="card">
     <h2>المحاضرات</h2>
@@ -25,6 +26,7 @@
   </section>
 </main>
 <footer class="site"><div class="wrap">الشرح من إعدادنا وملفات الدكتور هي المرجع · أرقام الصفحات من ملف الـ PDF</div></footer>
+<script src="../assets/js/content-index.js?v=3"></script>
 <script src="../assets/js/math/lec-01.js"></script>
 <script src="../assets/js/math/lec-02.js"></script>
 <script src="../assets/js/math/lec-03.js"></script>
@@ -43,6 +45,17 @@
     a.innerHTML = '<div class="n">المحاضرة '+n+'</div><b>'+L.title+'</b><p class="sub">'+(L.coverage||[]).length+' هدف · '+(L.mcq||[]).length+' سؤال · '+(L.written||[]).length+' كتابة</p>';
     hub.appendChild(a);
   });
+  /* المجموع الحقيقي من فهرس المحتوى — مش رقم مكتوب بالإيد */
+  var ci = window.CONTENT_INDEX && window.CONTENT_INDEX.subjects && window.CONTENT_INDEX.subjects.math;
+  if (ci && ci.questions) {
+    var q = ci.questions, parts = [];
+    if (q.mcq) parts.push(q.mcq + ' اختيار');
+    if (q.tf) parts.push(q.tf + ' صح/خطأ');
+    if (q.written) parts.push(q.written + ' كتابة');
+    if (q.qa) parts.push(q.qa + ' سؤال/إجابة');
+    document.getElementById('mathTotals').textContent =
+      'إجمالي المادة دلوقتي: ' + (q.mcq + q.tf + q.written + q.qa) + ' سؤال (' + parts.join(' · ') + ') — من ٩ محاضرات وبنك الرياضة.';
+  }
 })();
 </script>
 </body></html>

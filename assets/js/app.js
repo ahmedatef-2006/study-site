@@ -275,7 +275,7 @@ function mapCells(s){
     ['صفحات الشرح',c.guideUnits||0,'وحدات كاملة'],
     ['امتحان تجريبي',s.mock?'متاح':'—','إعدادات تدريبية'],
     ['ليلة الامتحان',s.night?'متاح':'قيد التجهيز',''],
-    ['آخر ساعة',s.extras.lastHour?'متاح':'قيد التجهيز','']
+    ['آخر ساعة',s.extras.lastHour?(s.lastHourIsNight?'ليلة الامتحان':'متاح'):'قيد التجهيز','']
   ];
   return cells.filter(x=>x[1]!==0&&x[1]!=='0').map(([t,v,sub])=>{
     const off=v==='قيد التجهيز'||v==='—';
@@ -297,7 +297,7 @@ function renderSubject(){
   const quick=[
     `<a class="btn btn-primary" href="${cta}">${pr.quiz?'استكمال المذاكرة':'ابدأ المذاكرة'}</a>`,
     s.mock?`<a class="btn btn-ghost" href="${HUB.simHref(sid)}">محاكاة الفاينل</a>`:'',
-    s.extras.lastHour?`<a class="btn btn-ghost" href="${pageBase()}last-hour.html">ملخص آخر ساعة</a>`:'',
+    s.lastHour?`<a class="btn btn-ghost" href="${pageBase()}${s.lastHour.replace(/^pages\//,'')}">${s.lastHourIsNight?'مراجعة ليلة الامتحان':'ملخص آخر ساعة'}</a>`:'',
     s.extras.lastLecture?`<a class="btn btn-ghost" href="${pageBase()}last-lecture-en.html">مراجعة آخر محاضرة</a>`:'',
     s.night?`<a class="btn btn-ghost" href="${pageBase()}${s.night.replace(/^pages\//,'')}">ليلة الامتحان</a>`:'',
     s.guideHub&&s.counts.guideUnits?`<a class="btn btn-ghost" href="${s.guideHub}">الشرح الكامل (${s.counts.guideUnits} وحدات)</a>`:'',
@@ -382,7 +382,7 @@ function renderSubject(){
         <div class="bank-list">${rows}${none}</div></div>`;
     },
     mock:()=>`<div class="panel"><h3>امتحان تجريبي — ${s.name}</h3>
-      <p class="hint">${s.mock?s.mock.questions+' سؤال من بنك المادة، بمؤقت، والإجابة بتتصحح في الآخر.':'لسه مفيش أسئلة كفاية لامتحان تجريبي.'}</p>
+      <p class="hint">${s.mock?(s.mockDraw?('المحاكاة بتسحب '+s.mockDraw+' سؤال من '+s.mock.questions+' سؤال متاح في بنك المادة'):('المحاكاة بتسحب من '+s.mock.questions+' سؤال في بنك المادة'))+('، بمؤقت، والإجابة بتتصحح في الآخر.'):'لسه مفيش أسئلة كفاية لامتحان تجريبي.'}</p>
       <div class="note">إعدادات المحاكاة: أسئلة من بنك المحاضرات، مدة ٤٥ دقيقة، تصحيح تلقائي للاختيار من متعدد.
         توزيع الدرجات الرسمي للمادة مش مؤكد — دي محاكاة تدريبية.</div>
       <div class="hero-actions">${s.mock?`<a class="btn btn-primary" href="${HUB.simHref(sid)}">ابدأ المحاكاة</a>`:''}

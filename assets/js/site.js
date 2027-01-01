@@ -175,8 +175,19 @@
   var SIM_PAGE = { english: 'exam-english.html', programming: 'exam-programming.html' };
   function simHref(sid) { return (IN_PAGES ? '' : 'pages/') + (SIM_PAGE[sid] || ('exam.html?s=' + sid)); }
 
-  /* صفحات ليلة الامتحان الجاهزة (بتتضاف هنا لما الصفحة تتنشر) */
-  var NIGHT = { data: 'pages/data-exam.html' };
+  /* صفحات ليلة الامتحان — الست مواد ليها صفحة منشورة */
+  var NIGHT = {
+    data: 'pages/data-exam.html', it: 'pages/it-exam.html', math: 'pages/math-exam.html',
+    ppcs: 'pages/ppc-exam.html', programming: 'pages/prog-exam.html', english: 'pages/en-exam.html'
+  };
+  /* آخر ساعة: صفحة مستقلة لكل مادة، واللي ملهاش صفحة آخر ساعة بتروح لصفحة ليلة الامتحان */
+  var LASTHOUR = {
+    english: 'pages/en-last.html', programming: 'pages/prog-last.html',
+    it: 'pages/it-last.html', ppcs: 'pages/ppc-last.html',
+    data: 'pages/data-exam.html', math: 'pages/math-exam.html'
+  };
+  /* عدد الأسئلة اللي المحاكاة المتخصصة بتسحبها فعلًا من بنك المادة */
+  var SIM_DRAW = { english: 60, programming: 40 };
 
   /* صفحات الدليل المتخصص لكل مادة (لو موجودة) */
   var GUIDE_HUB = { programming: 'pages/prog.html', it: 'pages/it-guide.html', data: 'pages/data-guide.html' };
@@ -261,9 +272,12 @@
         guideHub: GUIDE_HUB[s.id] || null,
         pdfBankHref: PDF_BANK[s.id] || null,
         mock: counts.quizBanks ? { questions: counts.quizMcq + counts.quizWritten } : null,
+        mockDraw: SIM_DRAW[s.id] || null,
         night: NIGHT[s.id] || null,
+        lastHour: LASTHOUR[s.id] || null,
+        lastHourIsNight: LASTHOUR[s.id] === NIGHT[s.id],
         extras: {
-          lastHour: s.id === 'english' || s.id === 'programming',
+          lastHour: !!LASTHOUR[s.id],
           lastLecture: s.id === 'english',
           nightBefore: !!NIGHT[s.id],
           guide: !!GUIDE_HUB[s.id]
@@ -407,11 +421,12 @@
           });
         });
         if (days <= 3 && s.mock) {
+          var drawn = s.mockDraw || Math.min(30, s.mock.questions);
           tasks.push({
             id: 'mock|' + s.id, kind: 'mock', accent: s.accent,
-            title: 'امتحان تجريبي — ' + s.name,
-            sub: s.mock.questions + ' سؤال من بنك المادة · إعدادات تدريبية',
-            minutes: 40, href: examHref(s.id), cta: 'ابدأ الامتحان'
+            title: 'محاكاة الفاينل — ' + s.name,
+            sub: drawn + ' سؤال من بنك المادة (' + s.mock.questions + ' متاح) · إعدادات تدريبية',
+            minutes: 40, href: simHref(s.id), cta: 'ابدأ المحاكاة'
           });
         }
       }
@@ -486,6 +501,7 @@
     daysTo: daysTo, fmtDate: fmtDate, fmtTime: fmtTime, humanLeft: humanLeft,
     build: build, updates: updates,
     subjectHref: subjectHref, lessonHref: lessonHref, quizHref: quizHref, examHref: examHref, simHref: simHref, fileUrl: fileUrl,
+    lastHourHref: function (sid) { return LASTHOUR[sid] || null; },
     KIND_LABEL: KIND_LABEL,
     study: {
       stateOf: stateOf, quizResult: quizResult, readAt: readAt, reviewCount: reviewCount,

@@ -19,7 +19,7 @@ function loadSite() {
   for (const f of fs.readdirSync(path.join(ROOT, 'assets/js/en')).sort()) {
     if (/\.js$/.test(f) && f !== 'app.js') files.push('assets/js/en/' + f);
   }
-  for (const dir of ['prog', 'data', 'it']) {
+  for (const dir of ['prog', 'data', 'it', 'math', 'ppc']) {
     for (const f of fs.readdirSync(path.join(ROOT, 'assets/js', dir)).sort()) {
       if (/^lec-.*\.js$/.test(f)) files.push('assets/js/' + dir + '/' + f);
     }
@@ -31,6 +31,7 @@ function loadSite() {
     ;globalThis.__SITE = {
       SUBJECTS: SUBJECTS, QUIZZES: QUIZZES, LESSONS: LESSONS, DEADLINES: DEADLINES,
       PROG: window.PROG || {}, DATA: window.DATA || {}, IT: window.IT || {},
+      MATH: window.MATH || {}, PPC: window.PPC || {},
       IT_BANK: window.IT_BANK || [], EN: window.EN || {}
     };`, ctx);
   return ctx.__SITE;
@@ -99,9 +100,14 @@ function typeOf(q) {
 const UNIT_MAP = {
   data: { '01': 1, '02': 2, '04': 3, '05': 4, '06': 5, '06b': 6, '07': 7 },
   it: { '01': 1, '02': 2, '05': 5, '06': 6, '07': 8 },
-  programming: { '01': 1, '02': 2, '03': 3, '04': 4, '05': 5, '06': 6, '07': 7, '08': 8 }
+  programming: { '01': 1, '02': 2, '03': 3, '04': 4, '05': 5, '06': 6, '07': 7, '08': 8 },
+  /* الرياضة: ملفات الدكتور مرقّمة ١–١١، ووحدات الشرح ١–٩. الربط بالعنوان بس (ملف ٠٢ وملفات
+     الأوراق ٠٥/٠٦ مش مربوطة لأن العنوان مش مطابق لوحدة). */
+  math: { '01': 1, '03': 3, '04': 4, '07': 7, '08': 8, '09': 9, '10': 5, '11': 6 },
+  /* PP&C: ٠٢ و٠٥ عناوينهم مختلفة عن وحدات الشرح، فمش مربوطين */
+  ppcs: { '01': 1, '03': 3, '04': 4 }
 };
-const GUIDE_PREFIX = { data: 'data', it: 'it', programming: 'prog' };
+const GUIDE_PREFIX = { data: 'data', it: 'it', programming: 'prog', math: 'math', ppcs: 'ppc' };
 
 const KIND_OF = [
   ['توتوريال', 'tutorial'], ['سكشن', 'section'], ['لاب', 'lab'], ['تمارين', 'sheet'],
@@ -118,7 +124,7 @@ function kindOf(meta) {
 /* ---------- بناء الفهرس ---------- */
 function build() {
   const S = loadSite();
-  const guideBanks = { programming: S.PROG, data: S.DATA, it: S.IT };
+  const guideBanks = { programming: S.PROG, data: S.DATA, it: S.IT, math: S.MATH, ppcs: S.PPC };
   const guideIndex = { programming: S.PROG_INDEX, data: S.DATA_INDEX, it: S.IT_INDEX };
   const out = { subjects: {}, totals: {}, duplicates: [] };
   const seenQ = new Map();

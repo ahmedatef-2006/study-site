@@ -35,15 +35,19 @@
   <div class="lh-tabs" id="tabs">
     <button data-s="english" class="on">Technical English (٢ يناير)</button>
     <button data-s="programming">Programming (٤ يناير)</button>
+    <button data-s="it">IT (٩ يناير)</button>
+    <button data-s="math">Mathematics (١٢ يناير)</button>
+    <button data-s="data">Data (١٤ يناير)</button>
+    <button data-s="ppcs">PP&amp;C (١٧ يناير)</button>
   </div>
 
   <div id="body"></div>
 </main>
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>ملخص مركّز — مش بديل عن المحاضرات.</span></div></footer>
 <script src="../assets/js/data.js?v=12"></script>
-<script src="../assets/js/content-index.js?v=2"></script>
-<script src="../assets/js/site.js?v=6"></script>
-<script src="../assets/js/app.js?v=18"></script>
+<script src="../assets/js/content-index.js?v=3"></script>
+<script src="../assets/js/site.js?v=7"></script>
+<script src="../assets/js/app.js?v=19"></script>
 <script>
 (function(){
   var EN = [
@@ -115,7 +119,33 @@
     ]}
   ];
 
+  /* المواد اللي ملهاش ملخص مكتوب هنا: بنوصّلها لصفحتها الحقيقية بدل ما نألف محتوى */
+  var LINKED = {
+    it:     { page: 'it-last.html',   kind: 'آخر ساعة',       note: 'ملخص آخر ساعة كامل من محتوى المحاضرات الثمانية.' },
+    ppcs:   { page: 'ppc-last.html',  kind: 'آخر ساعة',       note: 'ملخص آخر ساعة كامل: القوايم اللي بتتكرر وخطة الإجابة.' },
+    data:   { page: 'data-exam.html', kind: 'ليلة الامتحان',   note: 'مفيش صفحة آخر ساعة منفصلة للداتا — المراجعة الكاملة في صفحة ليلة الامتحان.' },
+    math:   { page: 'math-exam.html', kind: 'ليلة الامتحان',   note: 'مفيش صفحة آخر ساعة منفصلة للرياضة — المراجعة الكاملة في صفحة ليلة الامتحان.' }
+  };
+
+  function subjName(sid){
+    var b = (window.HUB && HUB.build) ? HUB.build().subjects : [];
+    for (var i = 0; i < b.length; i++) if (b[i].id === sid) return b[i].name;
+    return sid;
+  }
+
+  function linkedBlock(which){
+    var L = LINKED[which]; if (!L) return '';
+    var sim = (window.HUB && HUB.simHref) ? HUB.simHref(which) : ('exam.html?s=' + which);
+    return '<div class="lh"><div class="card ok"><h3>' + subjName(which) + ' — ' + L.kind + '</h3>' +
+      '<ul><li>' + L.note + '</li><li>الصفحة فيها المحتوى الكامل، مش ملخص مختصر زي الإنجليزي والبرمجة فوق.</li></ul>' +
+      '<div class="hero-actions" style="margin-top:12px">' +
+      '<a class="btn btn-primary" href="' + L.page + '">افتح ' + L.kind + '</a>' +
+      '<a class="btn btn-ghost" href="' + sim + '">محاكاة الفاينل</a>' +
+      '<a class="btn btn-ghost" href="review.html">راجع غلطاتك</a></div></div></div>';
+  }
+
   function render(which){
+    if (LINKED[which]) { document.getElementById('body').innerHTML = linkedBlock(which); return; }
     var blocks = which === 'english' ? EN : PR;
     document.getElementById('body').innerHTML = '<div class="lh">' + blocks.map(function(b){
       return '<div class="card ' + b.cls + '"><h3>' + b.t + '</h3><ul>' +
@@ -123,7 +153,7 @@
     }).join('') + '</div>' +
     '<div class="card" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center">' +
     '<div><b style="font-size:14px">جاهز تجرّب؟</b><div style="color:var(--muted);font-size:12.5px">امتحان تجريبي على المادة دي بمؤقّت</div></div>' +
-    '<div class="hero-actions"><a class="btn btn-primary" href="exam.html?s=' + which + '">امتحان تجريبي</a>' +
+    '<div class="hero-actions"><a class="btn btn-primary" href="' + ((window.HUB && HUB.simHref) ? HUB.simHref(which) : ('exam.html?s=' + which)) + '">محاكاة الفاينل</a>' +
     '<a class="btn btn-ghost" href="review.html">راجع غلطاتك</a></div></div>';
   }
 

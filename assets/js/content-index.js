@@ -479,11 +479,11 @@ window.CONTENT_INDEX = {
    "units": [
     {
      "n": "01",
-     "unit": null,
+     "unit": 1,
      "title": "التعبيرات والحدود والرموز التجميعية",
      "kind": "lecture",
      "file": "files/mathematics/01-lecture-1.pdf",
-     "guide": null,
+     "guide": "pages/math-01.html",
      "lesson": true,
      "quiz": 9,
      "quizMcq": 9,
@@ -503,11 +503,11 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "03",
-     "unit": null,
+     "unit": 3,
      "title": "المعادلات التربيعية",
      "kind": "lecture",
      "file": "files/mathematics/03-quadratic-equations.pdf",
-     "guide": null,
+     "guide": "pages/math-03.html",
      "lesson": true,
      "quiz": 9,
      "quizMcq": 9,
@@ -515,11 +515,11 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "04",
-     "unit": null,
+     "unit": 4,
      "title": "المتجهات وتطبيقاتها",
      "kind": "lecture",
      "file": "files/mathematics/04-vectors.pdf",
-     "guide": null,
+     "guide": "pages/math-04.html",
      "lesson": true,
      "quiz": 10,
      "quizMcq": 10,
@@ -551,11 +551,11 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "07",
-     "unit": null,
+     "unit": 7,
      "title": "محاضرة 7 عند الدكتور: المصفوفات (الجزء 3) — حل الأنظمة بالمقلوب",
      "kind": "lecture",
      "file": "files/mathematics/07-matrices-part-3.pdf",
-     "guide": null,
+     "guide": "pages/math-07.html",
      "lesson": true,
      "quiz": 9,
      "quizMcq": 9,
@@ -563,11 +563,11 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "08",
-     "unit": null,
+     "unit": 8,
      "title": "محاضرة 8 عند الدكتور: المصفوفات (الجزء 4) — حل الأنظمة",
      "kind": "lecture",
      "file": "files/mathematics/08-matrices-part-4.pdf",
-     "guide": null,
+     "guide": "pages/math-08.html",
      "lesson": true,
      "quiz": 9,
      "quizMcq": 9,
@@ -575,11 +575,11 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "09",
-     "unit": null,
+     "unit": 9,
      "title": "محاضرة 9 عند الدكتور: الأعداد الحقيقية والمركبة",
      "kind": "lecture",
      "file": "files/mathematics/09-lecture-9.pdf",
-     "guide": null,
+     "guide": "pages/math-09.html",
      "lesson": true,
      "quiz": 9,
      "quizMcq": 9,
@@ -587,11 +587,11 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "10",
-     "unit": null,
+     "unit": 5,
      "title": "المصفوفات (١) — Lec 5 Matrices",
      "kind": "lecture",
      "file": "files/mathematics/lec-05-matrices.pdf",
-     "guide": null,
+     "guide": "pages/math-05.html",
      "lesson": false,
      "quiz": 8,
      "quizMcq": 8,
@@ -599,18 +599,25 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "11",
-     "unit": null,
+     "unit": 6,
      "title": "المصفوفات (٢) — Lec 6 Matrices Part 2",
      "kind": "lecture",
      "file": "files/mathematics/lec-06-matrices-2.pdf",
-     "guide": null,
+     "guide": "pages/math-06.html",
      "lesson": false,
      "quiz": 8,
      "quizMcq": 8,
      "quizWritten": 0
     }
    ],
-   "guideOnly": [],
+   "guideOnly": [
+    {
+     "unit": 2,
+     "title": "التحليل (Factoring) — وتدريب مكثّف",
+     "href": "pages/math-02.html",
+     "mcq": 30
+    }
+   ],
    "counts": {
     "files": 15,
     "lectures": 9,
@@ -620,18 +627,18 @@ window.CONTENT_INDEX = {
     "summaries": 3,
     "other": 1,
     "explanations": 9,
-    "guideUnits": 0,
+    "guideUnits": 9,
     "quizBanks": 11,
     "quizMcq": 101,
     "quizWritten": 0,
-    "guideMcq": 0,
-    "guideWritten": 0,
+    "guideMcq": 270,
+    "guideWritten": 45,
     "pdfBank": 0,
     "englishBank": 0,
     "mathBank": 157,
-    "uniqueMcq": 99,
+    "uniqueMcq": 361,
     "uniqueTf": 1,
-    "uniqueWritten": 0,
+    "uniqueWritten": 45,
     "uniqueShort": 0,
     "uniqueQa": 157,
     "sources": {
@@ -639,6 +646,12 @@ window.CONTENT_INDEX = {
       "mcq": 99,
       "tf": 1,
       "written": 0,
+      "qa": 0
+     },
+     "guide": {
+      "mcq": 262,
+      "tf": 0,
+      "written": 45,
       "qa": 0
      },
      "mathbank": {
@@ -650,10 +663,10 @@ window.CONTENT_INDEX = {
     }
    },
    "questions": {
-    "total": 257,
-    "mcq": 99,
+    "total": 564,
+    "mcq": 361,
     "tf": 1,
-    "written": 0,
+    "written": 45,
     "short": 0,
     "qa": 157
    }
@@ -897,11 +910,11 @@ window.CONTENT_INDEX = {
    "units": [
     {
      "n": "01",
-     "unit": null,
+     "unit": 1,
      "title": "مهارات التوظيف (Employability Skills)",
      "kind": "lecture",
      "file": "files/ppcs/01-employability-skills.pdf",
-     "guide": null,
+     "guide": "pages/ppc-01.html",
      "lesson": true,
      "quiz": 11,
      "quizMcq": 11,
@@ -921,11 +934,11 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "03",
-     "unit": null,
+     "unit": 3,
      "title": "اتجاهات التواصل في المؤسسة",
      "kind": "lecture",
      "file": "files/ppcs/03-communication-flow.pdf",
-     "guide": null,
+     "guide": "pages/ppc-03.html",
      "lesson": true,
      "quiz": 9,
      "quizMcq": 9,
@@ -933,11 +946,11 @@ window.CONTENT_INDEX = {
     },
     {
      "n": "04",
-     "unit": null,
+     "unit": 4,
      "title": "العمل الجماعي والتعاون",
      "kind": "lecture",
      "file": "files/ppcs/04-teamwork.pdf",
-     "guide": null,
+     "guide": "pages/ppc-04.html",
      "lesson": true,
      "quiz": 9,
      "quizMcq": 9,
@@ -968,7 +981,20 @@ window.CONTENT_INDEX = {
      "quizWritten": 0
     }
    ],
-   "guideOnly": [],
+   "guideOnly": [
+    {
+     "unit": 2,
+     "title": "التواصل التنظيمي والتواصل الرقمي",
+     "href": "pages/ppc-02.html",
+     "mcq": 30
+    },
+    {
+     "unit": 5,
+     "title": "التفكير الإبداعي وحل المشكلات",
+     "href": "pages/ppc-05.html",
+     "mcq": 30
+    }
+   ],
    "counts": {
     "files": 9,
     "lectures": 5,
@@ -978,18 +1004,18 @@ window.CONTENT_INDEX = {
     "summaries": 2,
     "other": 2,
     "explanations": 5,
-    "guideUnits": 0,
+    "guideUnits": 5,
     "quizBanks": 5,
     "quizMcq": 47,
     "quizWritten": 0,
-    "guideMcq": 0,
-    "guideWritten": 0,
+    "guideMcq": 150,
+    "guideWritten": 25,
     "pdfBank": 0,
     "englishBank": 0,
     "mathBank": 0,
-    "uniqueMcq": 46,
+    "uniqueMcq": 196,
     "uniqueTf": 1,
-    "uniqueWritten": 0,
+    "uniqueWritten": 25,
     "uniqueShort": 0,
     "uniqueQa": 0,
     "sources": {
@@ -998,14 +1024,20 @@ window.CONTENT_INDEX = {
       "tf": 1,
       "written": 0,
       "qa": 0
+     },
+     "guide": {
+      "mcq": 150,
+      "tf": 0,
+      "written": 25,
+      "qa": 0
      }
     }
    },
    "questions": {
-    "total": 47,
-    "mcq": 46,
+    "total": 222,
+    "mcq": 196,
     "tf": 1,
-    "written": 0,
+    "written": 25,
     "short": 0,
     "qa": 0
    }
@@ -1021,18 +1053,18 @@ window.CONTENT_INDEX = {
   "summaries": 8,
   "other": 39,
   "explanations": 45,
-  "guideUnits": 23,
+  "guideUnits": 37,
   "quizBanks": 48,
   "quizMcq": 502,
   "quizWritten": 3,
-  "guideMcq": 690,
-  "guideWritten": 115,
+  "guideMcq": 1110,
+  "guideWritten": 185,
   "pdfBank": 120,
   "englishBank": 138,
   "mathBank": 157,
-  "uniqueMcq": 1397,
+  "uniqueMcq": 1809,
   "uniqueTf": 30,
-  "uniqueWritten": 118,
+  "uniqueWritten": 188,
   "uniqueQa": 157,
   "uniqueShort": 3,
   "sources": {
@@ -1043,9 +1075,9 @@ window.CONTENT_INDEX = {
     "qa": 0
    },
    "guide": {
-    "mcq": 682,
+    "mcq": 1094,
     "tf": 0,
-    "written": 115,
+    "written": 185,
     "qa": 0
    },
    "pdf": {
@@ -1067,10 +1099,10 @@ window.CONTENT_INDEX = {
     "qa": 0
    }
   },
-  "questions": 1702,
+  "questions": 2184,
   "typeConflicts": 0,
-  "duplicates": 17,
-  "duplicatesExact": 6
+  "duplicates": 21,
+  "duplicatesExact": 10
  },
  "duplicates": [
   {
@@ -1152,6 +1184,46 @@ window.CONTENT_INDEX = {
    "sameAns": false,
    "sameCount": true,
    "text": "(2 + 3i)(1 − 4i)؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-07#11",
+   "again": "math/guide-07#12",
+   "kind": "mcq",
+   "sameOpts": false,
+   "sameAns": false,
+   "sameCount": true,
+   "text": "بنفس النظام، قيمة Δ₂؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-09#8",
+   "again": "math/guide-09#9",
+   "kind": "mcq",
+   "sameOpts": true,
+   "sameAns": false,
+   "sameCount": true,
+   "text": "إيه z − z̄؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-09#4",
+   "again": "math/guide-09#11",
+   "kind": "mcq",
+   "sameOpts": true,
+   "sameAns": false,
+   "sameCount": true,
+   "text": "i³ بيساوي إيه؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/09#5",
+   "again": "math/guide-09#14",
+   "kind": "mcq",
+   "sameOpts": false,
+   "sameAns": false,
+   "sameCount": true,
+   "text": "(2+3i)(1+4i)؟"
   },
   {
    "subject": "english",
@@ -1255,6 +1327,46 @@ window.CONTENT_INDEX = {
    "sameAns": true,
    "sameCount": true,
    "text": "إيه ناتج 15 % 4؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-01#17",
+   "again": "math/guide-02#10",
+   "kind": "mcq",
+   "sameOpts": false,
+   "sameAns": true,
+   "sameCount": true,
+   "text": "إيه تحليل 12x + 8؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-01#18",
+   "again": "math/guide-02#11",
+   "kind": "mcq",
+   "sameOpts": false,
+   "sameAns": true,
+   "sameCount": true,
+   "text": "إيه تحليل 15x²y − 10xy²؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-01#28",
+   "again": "math/guide-02#14",
+   "kind": "mcq",
+   "sameOpts": false,
+   "sameAns": true,
+   "sameCount": true,
+   "text": "قيمة 3x + 2y عند x = 4 و y = −1؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-02#5",
+   "again": "math/guide-06#24",
+   "kind": "mcq",
+   "sameOpts": false,
+   "sameAns": true,
+   "sameCount": true,
+   "text": "(A+B)(C+D) بتساوي إيه؟"
   },
   {
    "subject": "english",

@@ -153,14 +153,15 @@
       if(k!==c.a) byK(k).classList.add('wrong');
       const ex=document.getElementById('cex'); ex.style.display='block';
       ex.innerHTML=`<b>${k===c.a?'صح ✓':'الإجابة الصح: '+c.o[c.a]}</b><br>${c.w||''}`;
-      if(k===c.a){const p=store.get('check',{});p[key]=1;store.set('check',p);}
+      if(k===c.a){ if(window.HUB) HUB.study.markCheck(sid,lid); else {const p=store.get('check',{});p[key]=1;store.set('check',p);} }
       markRead();
     });
     markRead();
   }
+  /* فتح الدرس = قراءة بس. الإتقان بيتسجل من الاختبار، مش من فتح الصفحة. */
   function markRead(){
+    if(window.HUB){ HUB.study.markRead(sid,lid); return; }
     const r=store.get('read',{});(r[sid]=r[sid]||{})[lid]=Date.now();store.set('read',r);
-    try{ if(typeof markDone==='function') markDone(sid,lid); }catch(e){}
   }
   render();
 })();

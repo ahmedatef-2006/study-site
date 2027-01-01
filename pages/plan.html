@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>خطة النهاردة — منصة الدفعة</title>
+<title>خطة المذاكرة — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=9">
+<link rel="stylesheet" href="../assets/css/app.css?v=10">
 <style>
 .today{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:18px}
-.today .big{font-size:26px;font-weight:800}
+.today .big{font-size:24px;font-weight:800}
 .todo{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);
  border-radius:14px;background:var(--card);margin-bottom:10px}
 .todo.done{opacity:.55}
@@ -31,16 +31,12 @@
 </style>
 </head>
 <body>
-<header class="site-head"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
-  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="plan.html" class="active">خطة النهاردة</a><a href="last-hour.html">آخر ساعة</a><a href="last-lecture-en.html">آخر محاضرة</a><a href="recent.html">آخر التحديثات</a><a href="review.html">اللي غلطت فيه</a><a href="login.html">دخول</a></nav>
-  <button class="icon-btn" id="themeBtn">◐</button>
-</div></header>
+<header class="site-head"><div class="wrap" data-head></div></header>
 <main class="wrap">
-  <section class="hero" style="padding-bottom:6px">
+  <section class="hero home-hero">
     <span class="eyebrow">● ماشية على تواريخ الفاينلز</span>
-    <h1>خطة <span class="grad">النهاردة</span></h1>
-    <p class="lead">مهام بسيطة لكل يوم، مرتّبة حسب أقرب امتحان. علّم على اللي خلصته وهيتمسح من قدامك، والحالة محفوظة على المتصفح ده.</p>
+    <h1>خطة <span class="grad">المذاكرة</span></h1>
+    <p class="lead" style="font-size:15px">مهام النهاردة على حسب أقرب امتحان وتقدمك وأخطائك. علّم على اللي خلصته، والحالة محفوظة على المتصفح ده.</p>
   </section>
 
   <div class="today">
@@ -54,116 +50,78 @@
     </div>
   </div>
 
-  <section>
-    <div class="sec-head"><div><h2>مهام النهاردة</h2><p>كل مهمة مربوطة بدرس أو اختبار جاهز</p></div>
+  <section class="sec-tight">
+    <div class="sec-head"><div><h2>مهام النهاردة</h2><p id="todayTotal">كل مهمة مربوطة بدرس أو اختبار جاهز</p></div>
       <button class="chip" id="resetBtn">ابدأ اليوم من جديد</button></div>
     <div id="tasks"></div>
   </section>
 
-  <section>
+  <section class="sec-tight">
     <div class="sec-head"><div><h2>الفاينلز اللي جاية</h2><p>الأيام الباقية على كل امتحان</p></div></div>
     <div id="exams"></div>
   </section>
 </main>
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>التقدم محفوظ على المتصفح ده فقط.</span></div></footer>
 <script src="../assets/js/data.js?v=10"></script>
+<script src="../assets/js/quizzes.js?v=12"></script>
 <script src="../assets/js/lessons.js?v=11"></script>
-<script src="../assets/js/app.js?v=10"></script>
+<script src="../assets/js/site.js?v=1"></script>
+<script src="../assets/js/app.js?v=11"></script>
 <script>
 (function(){
-  var today = new Date();
-  var key = 'plan:' + today.getFullYear() + '-' + (today.getMonth()+1) + '-' + today.getDate();
-  var state = store.get(key, {});
+  var today=new Date();
+  var key='plan:'+today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+  var state=store.get(key,{});
+  var tasks=HUB.study.todayTasks();
 
-  var exams = DEADLINES.filter(function(d){ return d.type === 'exam' && daysTo(d.date) >= 0; })
-    .sort(function(a,b){ return new Date(a.date) - new Date(b.date); });
+  var AR_MONTH=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var AR_DAY=['الأحد','الاتنين','الثلاثا','الأربعا','الخميس','الجمعة','السبت'];
+  document.getElementById('todayDate').textContent=AR_DAY[today.getDay()]+' '+today.getDate()+' '+AR_MONTH[today.getMonth()];
 
-  var AR_MONTH = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  var AR_DAY = ['الأحد','الاتنين','الثلاثا','الأربعا','الخميس','الجمعة','السبت'];
-  document.getElementById('todayDate').textContent = AR_DAY[today.getDay()] + ' ' + today.getDate() + ' ' + AR_MONTH[today.getMonth()];
-
-  // بناء مهام النهاردة: نبدأ بأقرب امتحان، وناخد المحاضرات اللي لسه مش متخطية
-  var read = store.get('read', {}), check = store.get('check', {});
-  var tasks = [];
-  exams.forEach(function(d, ei){
-    var s = SUBJECTS.find(function(x){ return x.id === d.subject; });
-    if(!s) return;
-    var left = d && daysTo(d.date);
-    var pending = (s.lectures || []).filter(function(l){
-      var seen = (read[s.id]||{})[l.n], ok = (check[s.id]||{})[l.n];
-      return !ok || !seen;
-    });
-    // كل ما الامتحان يقرب، ناخد محاضرات أكتر في اليوم
-    var quota = left <= 3 ? 3 : left <= 7 ? 2 : 1;
-    if(ei > 0 && tasks.length >= 5) return;
-    pending.slice(0, quota).forEach(function(l){
-      tasks.push({
-        id: s.id + '|' + l.n,
-        s: s,
-        l: l,
-        title: 'راجع ' + s.name + ' — المحاضرة ' + l.n + ': ' + l.title,
-        sub: 'فاضل ' + left + ' يوم على فاينل ' + (d.title || s.name) + ' · ' + (d.room || '')
-      });
-    });
-  });
-  // مهمة امتحان تجريبي لو متاح
-  if(exams.length && exams[0].subject === 'programming'){
-    tasks.unshift({id:'mock|programming', s:{id:'programming', name:'البرمجة'}, title:'اعمل امتحان البرمجة التجريبي (٤٠ سؤال · ٦٠ دقيقة)', sub:'بشكل الفاينل — أقرب امتحان', mock:'exam-programming.html'});
-  } else if(exams.length && exams[0].subject === 'english'){
-    tasks.unshift({id:'mock|english', s:{id:'english', name:'الإنجليزي'}, title:'اعمل امتحان الإنجليزي التجريبي (٦٠ سؤال)', sub:'بشكل الفاينل — أقرب امتحان', mock:'exam-english.html'});
-  }
-  if(!tasks.length){
-    tasks.push({id:'free', s:{id:'', name:''}, title:'مفيش فاينلز جاية على الجدول', sub:'راجع أي مادة من صفحة المواد'});
-  }
+  var totalMin=tasks.reduce(function(a,t){return a+(t.minutes||0)},0);
+  document.getElementById('todayTotal').textContent=tasks.length+' مهمة · حوالي '+Math.round(totalMin/5)*5+' دقيقة مذاكرة';
 
   function render(){
-    var box = document.getElementById('tasks');
-    var doneCount = tasks.filter(function(t){ return state[t.id]; }).length;
-    document.getElementById('todayCount').textContent = doneCount + ' من ' + tasks.length + ' خلصوا';
-    document.getElementById('todayBar').style.width = (tasks.length ? (doneCount/tasks.length*100) : 0) + '%';
-    document.getElementById('todayHint').textContent = doneCount === tasks.length && tasks.length
-      ? 'خلصت خطة النهاردة ✓ — ارتاح أو راجع غلطاتك من صفحة «اللي غلطت فيه».'
+    var box=document.getElementById('tasks');
+    var doneCount=tasks.filter(function(t){return state[t.id]}).length;
+    document.getElementById('todayCount').textContent=doneCount+' من '+tasks.length+' خلصوا';
+    document.getElementById('todayBar').style.width=(tasks.length?(doneCount/tasks.length*100):0)+'%';
+    document.getElementById('todayHint').textContent=doneCount===tasks.length&&tasks.length
+      ? 'خلصت خطة النهاردة ✓ — ارتاح أو راجع غلطاتك من صفحة «مراجعة أخطائي».'
       : 'الهدف: تخلصهم قبل ما تنام. علّم على كل مهمة تخلصها.';
-    box.innerHTML = tasks.map(function(t){
-      var isDone = !!state[t.id];
-      var acts = '';
-      if(t.mock){
-        acts = '<div class="t-acts"><a class="q" href="'+t.mock+'">افتح الامتحان</a></div>';
-      } else if(t.l){
-        acts = '<div class="t-acts"><a href="lesson.html?s='+t.s.id+'&l='+t.l.n+'">الشرح</a>'+
-               '<a class="q" href="quiz.html?s='+t.s.id+'&l='+t.l.n+'">اختبر نفسك</a></div>';
-      }
+    box.innerHTML=tasks.map(function(t){
+      var isDone=!!state[t.id];
+      var acts='<div class="t-acts"><a class="q" href="'+t.href+'">'+t.cta+'</a>'+
+        (t.quizHref?'<a href="'+t.quizHref+'">اختبر نفسك</a>':'')+'</div>';
       return '<div class="todo'+(isDone?' done':'')+'" data-id="'+t.id+'">'+
         '<input type="checkbox" '+(isDone?'checked':'')+' aria-label="خلصت المهمة">'+
-        '<div class="t-body"><span class="t-title">'+t.title+'</span><span class="t-sub">'+t.sub+'</span>'+acts+'</div></div>';
-    }).join('');
+        '<div class="t-body"><span class="t-title">'+t.title+'</span>'+
+        '<span class="t-sub">'+t.sub+'</span>'+acts+'</div></div>';
+    }).join('')||'<div class="note">مفيش مهام دلوقتي — افتح أي مادة وابدأ من أول محاضرة.</div>';
     box.querySelectorAll('.todo input').forEach(function(cb){
-      cb.onchange = function(){
-        var id = cb.closest('.todo').dataset.id;
-        if(cb.checked) state[id] = 1; else delete state[id];
-        store.set(key, state);
-        render();
+      cb.onchange=function(){
+        var id=cb.closest('.todo').dataset.id;
+        if(cb.checked) state[id]=1; else delete state[id];
+        store.set(key,state); render();
       };
     });
   }
-
-  document.getElementById('resetBtn').onclick = function(){
+  document.getElementById('resetBtn').onclick=function(){
     if(!confirm('تبدأ خطة النهاردة من الأول؟')) return;
-    state = {}; store.set(key, state); render();
+    state={}; store.set(key,state); render();
   };
 
-  document.getElementById('exams').innerHTML = exams.map(function(d){
-    var s = SUBJECTS.find(function(x){ return x.id === d.subject; }) || {name:d.title};
-    var left = daysTo(d.date);
-    var cls = left <= 3 ? 'now' : left <= 7 ? 'soon' : '';
+  var exams=DEADLINES.filter(function(d){return d.type==='exam'&&daysTo(d.date)>=0})
+    .sort(function(a,b){return new Date(a.date)-new Date(b.date)});
+  document.getElementById('exams').innerHTML=exams.map(function(d){
+    var s=SUBJECTS.find(function(x){return x.id===d.subject})||{name:d.title};
+    var left=daysTo(d.date);
+    var cls=left<=3?'now':left<=7?'soon':'';
     return '<div class="exam-row"><span><b>'+s.name+'</b> · '+d.date+' · '+d.time+'–'+d.end+' · '+d.room+'</span>'+
-      '<span class="'+cls+'">'+(left === 0 ? 'النهاردة' : 'فاضل '+left+' يوم')+'</span></div>';
-  }).join('') || '<div class="note">مفيش امتحانات جاية.</div>';
+      '<span class="'+cls+'">'+(left===0?'النهاردة':'فاضل '+left+' يوم')+'</span></div>';
+  }).join('')||'<div class="note">مفيش امتحانات جاية.</div>';
 
   render();
 })();
 </script>
 </body></html>
-
-
-

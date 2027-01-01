@@ -3,36 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المواعيد — منصة الدفعة</title>
+<title>الامتحانات — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=9">
+<link rel="stylesheet" href="../assets/css/app.css?v=10">
 </head>
 <body>
-<header class="site-head"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
-  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html" class="active">المواعيد</a><a href="plan.html">خطة النهاردة</a><a href="last-hour.html">آخر ساعة</a><a href="last-lecture-en.html">آخر محاضرة</a><a href="recent.html">آخر التحديثات</a><a href="review.html">اللي غلطت فيه</a><a href="login.html">دخول</a></nav>
-  <button class="icon-btn" id="themeBtn">◐</button>
-</div></header>
+<header class="site-head"><div class="wrap" data-head></div></header>
 <main class="wrap">
-  <section class="hero" style="padding-bottom:10px">
+  <section class="hero home-hero">
     <span class="eyebrow">● الفاينلز — ٢ يناير لحد ١٧ يناير</span>
-    <h1>المواعيد <span class="grad">مرتبة يوم بيوم</span></h1>
-    <p class="lead">ست امتحانات فاينلز، باليوم والوقت والقاعة. ضيفهم لتقويم موبايلك وهتوصلك تنبيهات لوحدك.</p>
+    <h1>الامتحانات <span class="grad">مرتبة يوم بيوم</span></h1>
+    <p class="lead" style="font-size:15px;margin-bottom:16px">ست امتحانات فاينلز، باليوم والوقت والقاعة، والعداد الباقي لكل واحد. ضيفهم لتقويم موبايلك وهتوصلك تنبيهات لوحدك.</p>
     <div class="hero-actions">
       <button class="btn btn-primary" id="icsBtn">أضف كل المواعيد للتقويم (.ics)</button>
-      <a class="btn btn-ghost" href="exam-programming.html">امتحان البرمجة التجريبي (٤٠ سؤال)</a>
-      <a class="btn btn-ghost" href="exam-english.html">امتحان الإنجليزي التجريبي (٦٠ سؤال)</a>
-      <a class="btn btn-ghost" href="last-hour.html">ملخص آخر ساعة (إنجليزي وبرمجة)</a>
-      <a class="btn btn-ghost" href="exam.html?s=math">امتحان رياضة تجريبي</a>
-      <a class="btn btn-ghost" href="exam.html?s=it">امتحان IT تجريبي</a>
-      <a class="btn btn-ghost" href="exam.html?s=data">امتحان داتا تجريبي</a>
-      <a class="btn btn-ghost" href="exam.html?s=ppcs">امتحان PP&amp;C تجريبي</a>
-      <a class="btn btn-ghost" href="../index.html">المواد</a>
+      <a class="btn btn-ghost" href="plan.html">خطة المذاكرة</a>
     </div>
   </section>
-  <section><div class="note" id="stamp"></div><div class="timeline" id="timeline"></div></section>
-  <section>
-    <div class="sec-head"><div><h2>خطة المذاكرة</h2><p>قبل كل موعد، ذاكر من الموقع مباشرة</p></div></div>
+
+  <section class="sec-tight"><div id="countdown"></div></section>
+
+  <section class="sec-tight">
+    <div class="sec-head"><div><h2>كل المواعيد</h2><p>اليوم والوقت والقاعة لكل امتحان</p></div></div>
+    <div class="note" id="stamp"></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="sec-head"><div><h2>مراجعة كل مادة</h2><p>من هنا تروح للمادة نفسها: الشرح، بنك الأسئلة، والامتحان التجريبي</p></div></div>
     <div class="subjects" id="plan"></div>
   </section>
 </main>
@@ -40,22 +37,28 @@
 <script src="../assets/js/data.js?v=10"></script>
 <script src="../assets/js/quizzes.js?v=12"></script>
 <script src="../assets/js/lessons.js?v=11"></script>
-<script src="../assets/js/app.js?v=10"></script>
+<script src="../assets/js/site.js?v=1"></script>
+<script src="../assets/js/app.js?v=11"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   const plan=document.getElementById('plan'); if(!plan) return;
-  plan.innerHTML=DEADLINES.filter(d=>['exam','quiz'].includes(d.type)).map(d=>{
-    const s=SUBJECTS.find(x=>x.id===d.subject); if(!s) return '';
-    return `<a class="subject-card" style="--accent:${s.accent}" href="${s.id}.html">
+  const subs=HUB.build().subjects.slice().sort((a,b)=>{
+    const da=a.exam?HUB.examStart(a.exam).getTime():9e15, db=b.exam?HUB.examStart(b.exam).getTime():9e15;
+    return da-db;
+  });
+  plan.innerHTML=subs.map(s=>{
+    const ex=s.exam;
+    const line=ex?`${fmtDate(ex.date)} · ${fmtTime(ex)}${ex.room?' · قاعة '+ex.room:''}`:'مفيش موعد مسجل';
+    const left=ex?HUB.humanLeft(HUB.examStart(ex)-Date.now()):'';
+    return `<div class="subject-card" style="--accent:${s.accent}">
       <div class="top"><div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]||''}</svg></div>
       <span class="code">${s.code}</span></div>
-      <div><h3>${s.name}</h3><p>${d.title} — ${fmtDate(d.date)}${d.time?' · '+fmtTime(d):''}${d.room?' · قاعة '+d.room:''}</p></div>
-      <div class="foot"><span>${s.lectures.length} ملف للمراجعة</span><span class="go">ذاكر ←</span></div></a>`}).join('');
+      <div><h3>${s.name}</h3><p>${line}${left?' · '+left:''}</p></div>
+      <div class="sc-line"><span class="sc-counts">${s.totals.lectures} محاضرة · ${s.totals.questions} سؤال</span></div>
+      <div class="foot"><a class="chip" href="${s.id}.html">مراجعة المادة</a>
+        ${s.mock?`<a class="chip quiz" href="exam.html?s=${s.id}">امتحان تجريبي</a>`:''}</div>
+    </div>`;
+  }).join('');
 });
 </script>
 </body></html>
-
-
-
-
-

@@ -60,7 +60,8 @@
     document.getElementById('next').classList.remove('hidden');
   }
   function done(){
-    markDone(sid,lid);
+    if(window.HUB) HUB.study.markQuiz(sid,lid,score,bank.length);
+    else markDone(sid,lid);
     const pct=Math.round(score/bank.length*100);
     shell.innerHTML=`<div class="q-card score"><div class="big">${pct}%</div>
       <p style="color:var(--muted);margin:4px 0 20px">${score} صح من ${bank.length} — ${pct>=80?'جاهز للمحاضرة دي':pct>=50?'محتاج مراجعة سريعة':'راجع المحاضرة تاني'}</p>

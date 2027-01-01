@@ -20,8 +20,12 @@ function themeInit(){
     document.documentElement.dataset.theme=n; store.set('theme',n);
   };
 }
+/* توافق للخلف: صفحات قديمة بتنادي markDone */
 function progress(){return store.get('progress',{})}
-function markDone(sub,lec){const p=progress();(p[sub]=p[sub]||{})[lec]=1;store.set('progress',p);try{const r=store.get('read',{});(r[sub]=r[sub]||{})[lec]=Date.now();store.set('read',r)}catch(e){}}
+function markDone(sub,lec){
+  const p=progress();(p[sub]=p[sub]||{})[lec]=p[sub][lec]||1;store.set('progress',p);
+  if(window.HUB) HUB.study.markRead(sub,lec);
+}
 function subjById(id){return SUBJECTS.find(s=>s.id===id)}
 function fmtDate(iso){const d=new Date(iso+'T00:00:00');return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}
 function daysTo(iso){const d=new Date(iso+'T00:00:00');const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
@@ -36,71 +40,290 @@ function clockHTML(ms){const p=cdParts(ms);
   return [['يوم',p.d],['ساعة',p.h],['دقيقة',p.m],['ثانية',p.s]]
     .map(([l,v])=>`<span class="cd-unit"><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`).join('')}
 function pageBase(){return location.pathname.indexOf('/pages/')>-1?'':'pages/'}
+const H=()=>window.HUB;
 
+/* ===== الرئيسية ===== */
+function homeStats(){
+  const t=HUB.build().totals;
+  return [
+    [HUB.build().subjects.length,'مادة'],
+    [t.files,'ملف'],
+    [t.questions,'سؤال'],
+    [t.lessons,'شرح جاهز']
+  ];
+}
+function renderStats(){
+  const st=$('#stats'); if(!st) return;
+  st.innerHTML=homeStats().map(([v,l])=>`<span class="stat-item"><b>${v}</b>${l}</span>`).join('<i>·</i>');
+}
+function renderResume(){
+  const box=$('#resume'); if(!box) return;
+  const last=HUB.study.lastActivity();
+  const newStudent=!last;
+  if(newStudent){
+    box.innerHTML=`<div class="resume-card new">
+      <div class="rc-head"><span class="rc-eyebrow">كمّل مذاكرتك</span></div>
+      <h2>لسه ما بدأتش</h2>
+      <p>اختار مادة من الست تحت، وابدأ من أول محاضرة — كل محاضرة وراها اختبار قصير بيقولك إيه اللي محتاج تراجعه.</p>
+      <div class="rc-actions"><a class="btn btn-primary" href="#subjects">ابدأ المذاكرة</a>
+      <a class="btn btn-ghost" href="${pageBase()}exams.html">شوف جدول الامتحانات</a></div></div>`;
+    return;
+  }
+  const s=HUB.build().subjects.find(x=>x.id===last.sid);
+  const lec=s&&s.lectures.find(l=>l.n===last.n);
+  if(!s||!lec){box.innerHTML='';return}
+  const st=HUB.study.stateOf(last.sid,last.n);
+  const when=timeAgo(last.at);
+  const href=lec.lesson?HUB.lessonHref(s.id,lec.n):HUB.fileUrl(s.id,lec.file);
+  const activity=last.kind==='quiz'
+    ? 'آخر نشاط: اختبار '+(lec.quiz?lec.title:'الدرس')+(last.total?` · ${Math.round(last.score/last.total*100)}%`:'')
+    : 'آخر نشاط: فتح الدرس';
+  box.innerHTML=`<div class="resume-card" style="--accent:${s.accent}">
+    <div class="rc-head"><span class="rc-eyebrow">كمّل مذاكرتك</span>
+      <span class="rc-when">${activity} · ${when}</span></div>
+    <h2>${s.name} — ${HUB.KIND_LABEL[lec.kind]} ${lec.n}: ${lec.title}</h2>
+    <p><span class="stu ${st.cls}">${st.label}</span>
+      ${lec.quiz?`<span class="rc-dot">·</span> ${lec.quiz} سؤال في المحاضرة`:'<span class="rc-dot">·</span> الاختبار لسه مش جاهز'}</p>
+    <div class="rc-actions">
+      <a class="btn btn-primary" href="${href}">استكمال المذاكرة</a>
+      ${lec.quiz?`<a class="btn btn-ghost" href="${HUB.quizHref(s.id,lec.n)}">اختبر نفسك</a>`:''}
+      <a class="btn btn-ghost" href="${HUB.subjectHref(s.id)}">كل محاضرات ${s.name}</a>
+    </div></div>`;
+}
+function timeAgo(ts){
+  const m=Math.round((Date.now()-ts)/60000);
+  if(m<2) return 'دلوقتي';
+  if(m<60) return 'قبل '+m+' دقيقة';
+  const h=Math.round(m/60); if(h<24) return 'قبل '+h+' ساعة';
+  const d=Math.round(h/24); return d===1?'امبارح':'قبل '+d+' يوم';
+}
+function renderNextExamHome(){
+  const box=$('#next-exam'); if(!box) return;
+  const nx=HUB.nextExam();
+  if(!nx){ box.innerHTML=`<div class="panel"><h3>مفيش امتحانات جاية</h3><p class="hint">جدول الفاينلز خلص — بالتوفيق في النتيجة.</p><a class="btn btn-ghost" href="${pageBase()}exams.html">جدول الامتحانات</a></div>`; return; }
+  const s=HUB.subjById(nx.subject)||{name:nx.title,accent:'#6E8BFF',id:nx.subject};
+  const left=HUB.examStart(nx)-Date.now();
+  const night=HUB.build().subjects.find(x=>x.id===s.id);
+  box.innerHTML=`<div class="next-exam" style="--accent:${s.accent}">
+    <div class="ne-main">
+      <div class="ne-top"><span class="tag exam">فاينل</span><span class="ne-sub">${s.name}</span></div>
+      <h2>${nx.title}</h2>
+      <div class="ne-when">${fmtDate(nx.date)} · ${fmtTime(nx)}${nx.room?' · قاعة '+nx.room:''}</div>
+    </div>
+    <div class="ne-side">
+      <span class="ne-left">${HUB.humanLeft(left)}</span>
+      <div class="ne-actions">
+        <a class="btn btn-primary" href="${HUB.subjectHref(s.id)}">مراجعة المادة</a>
+        ${night&&night.extras.nightBefore?`<a class="btn btn-ghost" href="${pageBase()}exams.html">ليلة الامتحان</a>`:''}
+        <a class="btn btn-ghost" href="${pageBase()}exams.html">كل المواعيد</a>
+      </div>
+    </div></div>`;
+}
+function renderTodayHome(){
+  const box=$('#today'); if(!box) return;
+  const tasks=HUB.study.todayTasks(4);
+  if(!tasks.length){box.innerHTML='';return}
+  box.innerHTML=`<div class="sec-head"><div><h2>أذاكر إيه النهاردة؟</h2>
+      <p>${tasks.length} مهام على حسب أقرب امتحان وتقدمك</p></div>
+      <a class="chip" href="${pageBase()}plan.html">افتح خطة المذاكرة ←</a></div>
+    <div class="task-list">${tasks.map(t=>`<div class="task" style="--accent:${t.accent}">
+      <div class="t-ico">${t.kind==='review'?'↺':t.kind==='mock'?'⌛':'▸'}</div>
+      <div class="t-body"><b>${t.title}</b><span>${t.sub}</span></div>
+      <div class="t-acts"><a class="chip quiz" href="${t.href}">${t.cta}</a></div>
+    </div>`).join('')}</div>`;
+}
 function subjectCard(s){
-  const n=s.lectures.length, qs=Object.values(QUIZZES[s.id]||{}).length;
-  const p=progress()[s.id]||{}, done=Object.keys(p).length;
-  return `<a class="subject-card" href="pages/${s.id}.html" style="--accent:${s.accent}">
+  const pr=HUB.study.subjectProgress(s.id);
+  const ex=s.exam;
+  const examLine=ex?`فاينل ${fmtDate(ex.date).replace(/^ال/,'')}`:'';
+  const stateLine=s.totals.lessons<s.totals.lectures
+    ? `الشرح: ${s.totals.lessons} من ${s.totals.lectures} محاضرة`
+    : `${s.totals.lessons} شرح جاهز`;
+  return `<a class="subject-card" href="${HUB.subjectHref(s.id)}" style="--accent:${s.accent}">
     <div class="top"><div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]||ICONS.code}</svg></div>
     <span class="code">${s.code}</span></div>
     <div><h3>${s.name}</h3><p>${s.blurb}</p></div>
-    <div class="foot"><span>${n} ملف · ${qs} اختبار</span><span class="go">${done?`✓ ${done}/${n}`:'افتح ←'}</span></div>
+    <div class="sc-line">${examLine?`<span class="sc-exam">${examLine}</span>`:''}
+      <span class="sc-counts">${s.totals.lectures} محاضرة · ${s.totals.questions} سؤال</span></div>
+    <div class="bar"><i style="width:${pr.pct}%"></i></div>
+    <div class="foot"><span>${stateLine}</span><span class="go">${pr.quiz?`✓ ${pr.quiz}/${pr.total}`:'افتح ←'}</span></div>
   </a>`;
 }
 function renderHome(){
   const box=$('#subjectCards'); if(!box)return;
-  box.innerHTML=SUBJECTS.map(subjectCard).join('');
-  const lec=SUBJECTS.reduce((a,s)=>a+s.lectures.length,0);
-  let q=0; for(const k in QUIZZES) for(const l in QUIZZES[k]) q+=QUIZZES[k][l].length;
-  const st=$('#stats');
-  const finals=upcomingExams().length;
-  if(st) st.innerHTML=[['#',SUBJECTS.length,'مواد'],['#',lec,'ملف ومحاضرة'],['#',q,'سؤال اختبار'],['#',finals,'امتحان فاينل جاي']]
-    .map(([_,v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  box.innerHTML=HUB.build().subjects.map(subjectCard).join('');
 }
-function renderNext(el){
-  if(!el)return;
-  const up=DEADLINES.filter(d=>daysTo(d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];
-  if(!up){el.innerHTML='';return}
-  const s=subjById(up.subject), d=daysTo(up.date);
-  el.innerHTML=`<div class="note" style="border-color:${s?s.accent:'var(--brand)'}">
-    <b>أقرب موعد:</b> ${up.title} — ${fmtDate(up.date)}${d===0?' (النهارده)':' ('+d+' يوم)'}
-    <a href="pages/exams.html" style="color:var(--brand);font-weight:800"> كل المواعيد ←</a></div>`;
+function renderErrors(){
+  const box=$('#my-errors'); if(!box) return;
+  const r=HUB.study.reviewStats();
+  if(!r.pending){
+    box.innerHTML=`<div class="err-card ok">
+      <div><b>مفيش أسئلة غلط مسجلة</b><p>أي سؤال تغلط فيه في اختبار أو امتحان تجريبي بيتسجل هنا لحد ما تجاوبه صح مرتين.</p></div>
+      <a class="chip" href="${pageBase()}review.html">صفحة المراجعة</a></div>`;
+    return;
+  }
+  box.innerHTML=`<div class="err-card">
+    <div class="ec-main"><b>${r.pending===1?'سؤال واحد محتاج مراجعة':r.pending===2?'سؤالين محتاجين مراجعة':r.pending+' أسئلة محتاجة مراجعة'}</b>
+      <p>${r.bySubject.slice(0,3).map(x=>`<span class="ec-sub" style="--accent:${x.accent}">${x.name} ${x.count}</span>`).join(' ')}</p></div>
+    <a class="btn btn-primary" href="${pageBase()}review.html">راجع أخطائي</a></div>`;
+}
+function renderUpdates(){
+  const box=$('#updates'); if(!box) return;
+  const rows=HUB.updates(4);
+  if(!rows.length){box.innerHTML='';return}
+  box.innerHTML=`<div class="sec-head"><div><h2>آخر الإضافات</h2><p>اللي اتجهّز في المحتوى — من تواريخ المراجعة الفعلية</p></div>
+      <a class="chip" href="${pageBase()}recent.html">عرض الكل ←</a></div>
+    <div class="upd-list">${rows.map(r=>`<a class="upd" href="${r.href}" style="--accent:${r.accent}">
+      <span class="u-sub">${r.name}</span>
+      <span class="u-what">${r.lessons} شرح + ${r.questions} سؤال</span>
+      <span class="u-date">${r.date}</span></a>`).join('')}</div>`;
+}
+
+/* ===== صفحة المادة ===== */
+function stateChip(item){
+  if(item.state==='full') return '<span class="cstate cs-full">متاح بالكامل</span>';
+  if(item.state==='partial') return item.lesson
+    ? '<span class="cstate cs-quiz">الاختبار قيد التجهيز</span>'
+    : '<span class="cstate cs-exp">الشرح قيد التجهيز</span>';
+  return '<span class="cstate cs-file">الملف الأصلي متاح</span>';
+}
+function lectureRow(s,item){
+  const st=item.core?HUB.study.stateOf(s.id,item.n):null;
+  const acts=[];
+  if(item.lesson) acts.push(`<a class="chip" href="${HUB.lessonHref(s.id,item.n)}">الشرح</a>`);
+  else if(item.guide) acts.push(`<a class="chip" href="${item.guide}">الشرح</a>`);
+  acts.push(`<a class="chip" href="${HUB.fileUrl(s.id,item.file)}" target="_blank" rel="noopener">الملف</a>`);
+  if(item.core){
+    acts.push(item.quiz
+      ? `<a class="chip quiz" href="${HUB.quizHref(s.id,item.n)}">اختبر نفسك</a>`
+      : '<span class="chip is-off" aria-disabled="true">الاختبار قريب</span>');
+  }
+  return `<div class="lec-row" style="--accent:${s.accent}">
+    <div class="num">${item.n||'·'}</div>
+    <div class="lr-body">
+      <b>${item.title}</b>
+      <div class="lr-meta"><span class="k">${HUB.KIND_LABEL[item.kind]||'ملف'}</span>
+        <span>≈ ${item.minutes} دقيقة</span>${stateChip(item)}</div>
+    </div>
+    <div class="lr-acts">${st?`<span class="stu ${st.cls}">${st.label}</span>`:''}${acts.join('')}</div></div>`;
+}
+function mapCells(s){
+  const byKind={};
+  s.items.forEach(i=>{byKind[i.kind]=(byKind[i.kind]||0)+1});
+  const cells=[
+    ['محاضرات',s.totals.lectures,s.totals.lessonsCore+' مشروحة'],
+    ['سكاشن ولابات',(byKind.section||0)+(byKind.lab||0)+(byKind.tutorial||0),'ملفات وسكاشن'],
+    ['تمارين وورق عمل',(byKind.sheet||0)+(byKind.drill||0),'تدريبات'],
+    ['ملخصات ومراجعات',(byKind.summary||0)+(byKind.reference||0),'قبل الامتحان'],
+    ['بنك الأسئلة',s.totals.questions,s.totals.quizzes+' اختبار'],
+    ['امتحان تجريبي',s.mock?'متاح':'—','إعدادات تدريبية'],
+    ['ليلة الامتحان',s.extras.nightBefore?'متاح':'قيد التجهيز',''],
+    ['آخر ساعة',s.extras.lastHour?'متاح':'قيد التجهيز','']
+  ];
+  return cells.filter(c=>c[1]!==0&&c[1]!=='0').map(([t,v,sub])=>{
+    const off=v==='قيد التجهيز'||v==='—';
+    return `<div class="map-cell${off?' off':''}"><b>${v}</b><span>${t}</span>${sub?`<i>${sub}</i>`:''}</div>`;
+  }).join('');
 }
 function renderSubject(){
   const root=$('#subject'); if(!root)return;
-  const s=subjById(root.dataset.subject); if(!s)return;
+  const sid=root.dataset.subject;
+  const s=HUB.build().subjects.find(x=>x.id===sid);
+  if(!s){root.innerHTML='<div class="panel"><h3>المادة مش موجودة</h3></div>';return}
   document.title=`${s.name} — ${SITE.name}`;
   document.documentElement.style.setProperty('--accent',s.accent);
-  const done=progress()[s.id]||{};
-  const items=s.lectures.map(l=>{
-    const hasQ=(QUIZZES[s.id]||{})[l.n];
-    const hasL=!!(typeof LESSONS!=='undefined'&&LESSONS[s.id+':'+l.n]);
-    return `<div class="lecture" data-search="${(l.title+' '+s.name+' '+l.n).toLowerCase()}">
-      <div class="num">${l.n}</div>
-      <div class="body"><b><a href="lesson.html?s=${s.id}&l=${l.n}">${l.title}</a></b><span>${l.meta}${done[l.n]?' · <span class="done">تم الاختبار ✓</span>':''}</span></div>
-      <div class="acts">
-        ${hasL?`<a class="chip" href="lesson.html?s=${s.id}&l=${l.n}">الشرح</a>`:''}
-        <a class="chip" href="../${l.file}" target="_blank" rel="noopener">الملف</a>
-        ${hasQ?`<a class="chip quiz" href="quiz.html?s=${s.id}&l=${l.n}">اختبر نفسك</a>`:''}
-      </div></div>`}).join('');
-  const extra=(s.extra||[]).map(e=>`<div class="lecture"><div class="num">·</div>
-      <div class="body"><b>${e.title}</b><span>${e.meta}</span></div>
-      <div class="acts"><a class="chip" href="${/^https?:/i.test(e.file)?e.file:'../'+e.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
+  const pr=HUB.study.subjectProgress(sid);
+  const nx=HUB.study.nextLecture(sid);
+  const ex=s.exam;
+  const exLine=ex?`${fmtDate(ex.date)} · ${fmtTime(ex)}${ex.room?' · قاعة '+ex.room:''} · ${HUB.humanLeft(HUB.examStart(ex)-Date.now())}`:'مفيش امتحان مسجل';
+  const cta=nx?(nx.lesson?HUB.lessonHref(sid,nx.n):HUB.fileUrl(sid,nx.file)):'#lectures';
+  const quick=[
+    `<a class="btn btn-primary" href="${cta}">${pr.quiz?'استكمال المذاكرة':'ابدأ المذاكرة'}</a>`,
+    s.mock?`<a class="btn btn-ghost" href="${HUB.examHref(sid)}">امتحان تجريبي</a>`:'',
+    s.extras.lastHour?`<a class="btn btn-ghost" href="${pageBase()}last-hour.html">ملخص آخر ساعة</a>`:'',
+    s.extras.lastLecture?`<a class="btn btn-ghost" href="${pageBase()}last-lecture-en.html">مراجعة آخر محاضرة</a>`:'',
+    s.extras.guide&&sid==='programming'?`<a class="btn btn-ghost" href="prog.html">الشرح الكامل (8 محاضرات)</a>`:'',
+    s.extras.guide&&sid==='it'?`<a class="btn btn-ghost" href="it-guide.html">الشرح الكامل (8 محاضرات)</a>`:''
+  ].filter(Boolean).join('');
   root.innerHTML=`
-    <div class="subject-hero" style="--accent:${s.accent}">
-      <div class="icon" style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px;background:color-mix(in srgb,${s.accent} 20%,transparent);border:1px solid color-mix(in srgb,${s.accent} 40%,transparent)"><svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:${s.accent};fill:none;stroke-width:1.7">${ICONS[s.icon]||''}</svg></div>
-      <div class="code">${s.code}</div><h1>${s.name}</h1><p>${s.blurb}</p>
-      <div class="pills"><span class="pill">${s.en}</span><span class="pill">${s.lectures.length} ملف</span>
-      <span class="pill">${Object.keys(QUIZZES[s.id]||{}).length} اختبار</span></div>
+    <div class="subj-head" style="--accent:${s.accent}">
+      <div class="sh-main">
+        <div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]||''}</svg></div>
+        <div>
+          <span class="code">${s.code} · ${s.en}</span>
+          <h1>${s.name}</h1>
+          <p>${s.blurb}</p>
+        </div>
+      </div>
+      <div class="sh-meta">
+        <span class="pill">${ex?'📅 فاينل: '+exLine:'📅 مفيش امتحان مسجل'}</span>
+        <span class="pill">${s.items.length} ملف · ${s.totals.lessons} شرح · ${s.totals.questions} سؤال</span>
+        <span class="pill">${pr.quiz} من ${pr.total} اختبار محلول</span>
+      </div>
+      <div class="sh-actions">${quick}</div>
+      <div class="bar" style="margin-top:14px"><i style="width:${pr.pct}%"></i></div>
     </div>
-    <section><div class="sec-head"><h2>المحاضرات والملفات</h2>
-      <p>اضغط "اختبر نفسك" بعد كل محاضرة</p></div>
-      <div class="searchbar"><span>🔎</span><input id="q" placeholder="دوّر على محاضرة…"></div>
-      <div class="lectures" id="lecList">${items}${extra?'<div class="sec-head" style="margin-top:26px"><h2 style="font-size:19px">ملفات إضافية</h2></div>'+extra:''}</div>
+
+    <section class="map-sec">
+      <div class="sec-head"><div><h2>خريطة المنهج</h2>
+        <p>حالة تجهيز المحتوى — مستقلة عن تقدمك أنت</p></div></div>
+      <div class="map-grid">${mapCells(s)}</div>
+      <div class="legend-states">
+        <span class="cstate cs-full">متاح بالكامل</span>
+        <span class="cstate cs-file">الملف الأصلي متاح</span>
+        <span class="cstate cs-exp">الشرح قيد التجهيز</span>
+        <span class="cstate cs-quiz">الاختبار قيد التجهيز</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="tabs" role="tablist">
+        <button class="on" data-tab="lectures" role="tab">المحاضرات (${s.lectures.length})</button>
+        <button data-tab="files" role="tab">السكاشن والملفات (${s.files.length})</button>
+        <button data-tab="bank" role="tab">بنك الأسئلة (${s.totals.questions})</button>
+        <button data-tab="mock" role="tab">الامتحان التجريبي</button>
+      </div>
+      <div id="tabBody"></div>
     </section>`;
-  const q=$('#q'); if(q) q.oninput=()=>{const v=q.value.trim().toLowerCase();
-    $$('#lecList .lecture').forEach(el=>{el.style.display=(!v||(el.dataset.search||'').includes(v))?'':'none'})};
+
+  const bodies={
+    lectures:()=>`<div class="lectures">${s.lectures.map(l=>lectureRow(s,l)).join('')}</div>`,
+    files:()=>{
+      const extra=REVIEW.filter(r=>r.sub===s.name).map(r=>`<div class="lec-row">
+        <div class="num">★</div><div class="lr-body"><b>${r.title}</b>
+        <div class="lr-meta"><span class="k">ملف مراجعة</span><span>${r.meta}</span></div></div>
+        <div class="lr-acts"><a class="chip" href="${r.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
+      return `<div class="lectures">${s.files.map(l=>lectureRow(s,l)).join('')}${extra}</div>`;
+    },
+    bank:()=>{
+      const rows=s.lectures.filter(l=>l.quiz).map(l=>{
+        const st=HUB.study.stateOf(sid,l.n);
+        return `<div class="bank-row"><div><b>${HUB.KIND_LABEL[l.kind]} ${l.n}: ${l.title}</b>
+          <span>${l.quiz} سؤال · <span class="stu ${st.cls}">${st.label}</span></span></div>
+          <a class="chip quiz" href="${HUB.quizHref(sid,l.n)}">ابدأ</a></div>`;
+      }).join('');
+      const none=s.lectures.filter(l=>!l.quiz).map(l=>`<div class="bank-row off"><div><b>${HUB.KIND_LABEL[l.kind]} ${l.n}: ${l.title}</b>
+          <span>الاختبار قيد التجهيز</span></div><span class="chip is-off">قريب</span></div>`).join('');
+      return `<div class="panel"><h3>${s.totals.questions} سؤال في ${s.totals.quizzes} اختبار</h3>
+        <p class="hint">كل اختبار على محاضرة واحدة: اختيار من متعدد${s.totals.written?' + '+s.totals.written+' سؤال كتابة':''}، وبيتسجل تقدمك وتغلطاتك أوتوماتيك.</p>
+        <div class="bank-list">${rows}${none}</div></div>`;
+    },
+    mock:()=>`<div class="panel"><h3>امتحان تجريبي — ${s.name}</h3>
+      <p class="hint">${s.mock?s.mock.questions+' سؤال من بنك المادة، بمؤقت، والإجابة بتتصحح في الآخر.':'لسه مفيش أسئلة كفاية لامتحان تجريبي.'}</p>
+      <div class="note">إعدادات المحاكاة: أسئلة من بنك المحاضرات، مدة ٤٥ دقيقة، تصحيح تلقائي للاختيار من متعدد.
+        توزيع الدرجات الرسمي للمادة مش مؤكد — دي محاكاة تدريبية.</div>
+      <div class="hero-actions">${s.mock?`<a class="btn btn-primary" href="${HUB.examHref(sid)}">ابدأ الامتحان</a>`:''}
+      <a class="btn btn-ghost" href="${pageBase()}review.html">راجع أخطائك</a></div>
+      <div class="note" style="margin-top:18px">ليلة الامتحان: <b>قيد التجهيز</b> — هتتضاف كصفحة لكل مادة.</div></div>`
+  };
+  function draw(tab){
+    $('#tabBody').innerHTML=(bodies[tab]||bodies.lectures)();
+    $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  }
+  $$('.tabs button').forEach(b=>b.onclick=()=>draw(b.dataset.tab));
+  draw('lectures');
 }
+/* ===== المواعيد ===== */
 function renderExams(){
   const box=$('#timeline'); if(!box)return;
   const LABEL={exam:'فاينل',quiz:'كويز',due:'تسليم',disc:'مناقشة'};
@@ -114,7 +337,7 @@ function renderExams(){
         <div style="flex:1"><b>${d.title}</b><span>${s?s.name:''}${when?' · '+when:''}${d.note?' — '+d.note:''}</span></div>
         <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
         <span class="tag ${d.type}">${LABEL[d.type]||d.type}</span>
-        ${s?`<a class="chip" style="font-size:11.5px;padding:5px 10px" href="${s.id}.html">ملفات المراجعة</a>`:''}</div></div>`}).join('');
+        ${s?`<a class="chip" style="font-size:11.5px;padding:5px 10px" href="${s.id}.html">مراجعة المادة</a>`:''}</div></div>`}).join('');
     const dd=daysTo(date), over=examEnd(groups[date][0]).getTime()<Date.now();
     return `<div class="day-group"><div class="day-head"><b>${fmtDate(date)}</b>
       <span class="cd">${over?'عدّى':dd===0?'النهارده':dd===1?'بكرة':'بعد '+dd+' يوم'}</span></div>${items}</div>`}).join('');
@@ -188,58 +411,33 @@ function downloadICS(){
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mawaid-elde3a.ics'; a.click();
 }
 
-function renderNow(){
-  const el=$('#now'); if(!el) return;
-  const read=store.get('read',{}), check=store.get('check',{});
-  const up=DEADLINES.filter(d=>daysTo(d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
-  const near=up[0];
-  let html='';
-  if(near){
-    const s=subjById(near.subject);
-    if(s){
-      const todo=s.lectures.filter(l=>!((check[s.id]||{})[l.n])).slice(0,3);
-      html+=`<div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-bottom:14px">
-        <b style="font-size:15px">أقرب موعد: ${near.title} — ${fmtDate(near.date)}</b>
-        <p style="color:var(--muted);font-size:13.5px;margin:6px 0 12px">${todo.length?'ابدأ من المحاضرات اللي لسه مااختبرتش فيها:':'كل محاضرات المادة دي اتخطت في الاختبارات — راجع الملخصات قبل الموعد.'}</p>
-        <div class="lectures">${todo.map(l=>`<div class="lecture" style="--accent:${s.accent}">
-          <div class="num">${l.n}</div><div class="body"><b><a href="pages/lesson.html?s=${s.id}&l=${l.n}">${l.title}</a></b><span>${s.name}</span></div>
-          <div class="acts"><a class="chip" href="pages/lesson.html?s=${s.id}&l=${l.n}">اشرحها</a></div></div>`).join('')}</div></div>`;
-    }
-  }
-  const weak=store.get('weak',[]);
-  if(weak.length) html+=`<div class="note">عندك ${weak.length} سؤال غلط محفوظ — <a href="pages/review.html" style="color:var(--brand);font-weight:800">راجع نقاط ضعفك ←</a></div>`;
-  el.innerHTML=html;
-}
+/* ===== البحث ===== */
 function renderSearch(){
   const inp=$('#searchInput'); if(!inp) return;
   const box=$('#searchResults');
   const items=[];
-  SUBJECTS.forEach(s=>{
-    const L0=(typeof LESSONS!=='undefined')?LESSONS:null;
-    s.lectures.forEach(l=>{
-      const L=L0?L0[s.id+':'+l.n]:null;
-      const terms=(L&&L.terms?L.terms.map(t=>Array.isArray(t)?t[0]+' '+t[1]:((t.w||'')+' '+(t.ar||''))).join(' '):'');
-      items.push({t:l.title,s:s.name,href:`pages/lesson.html?s=${s.id}&l=${l.n}`,hay:(l.title+' '+s.name+' '+s.en+' '+(s.keywords||'')+' '+l.n+' '+terms).toLowerCase()});
-    });
-    (s.extra||[]).forEach(e=>{
-      items.push({t:e.title,s:s.name+' · ملف',href:'pages/'+s.id+'.html',hay:(e.title+' '+s.name+' '+(s.keywords||'')).toLowerCase()});
+  HUB.build().subjects.forEach(s=>{
+    s.items.forEach(it=>{
+      const L=(typeof LESSONS!=='undefined')&&it.n?LESSONS[s.id+':'+it.n]:null;
+      const terms=L&&L.terms?L.terms.map(t=>Array.isArray(t)?t[0]+' '+(t[1]||''):((t.w||'')+' '+(t.ar||''))).join(' '):'';
+      items.push({
+        t:it.title, s:s.name+' · '+(HUB.KIND_LABEL[it.kind]||'ملف'), accent:s.accent,
+        href:it.core&&it.lesson?HUB.lessonHref(s.id,it.n):HUB.fileUrl(s.id,it.file),
+        hay:(it.title+' '+s.name+' '+s.en+' '+(s.keywords||'')+' '+it.n+' '+terms).toLowerCase()
+      });
     });
   });
   inp.oninput=()=>{
     const v=inp.value.trim().toLowerCase();
     if(!v){box.innerHTML='';return}
     const hits=items.filter(i=>i.hay.includes(v)).slice(0,8);
-    box.innerHTML=hits.length?hits.map(h=>`<a class="lecture" href="${h.href}"><div class="num">↗</div>
-      <div class="body"><b>${h.t}</b><span>${h.s}</span></div></a>`).join('')
-      :'<div class="note">مفيش نتايج — جرّب كلمة تانية أو بالإنجليزي.</div>';
+    box.innerHTML=hits.length?hits.map(h=>`<a class="lec-row" href="${h.href}" style="--accent:${h.accent}">
+      <div class="num">↗</div><div class="lr-body"><b>${h.t}</b><div class="lr-meta"><span>${h.s}</span></div></div></a>`).join('')
+      :`<div class="note">مفيش نتايج لـ«${v}» — جرّب كلمة تانية أو بالإنجليزي.</div>`;
   };
 }
 
-function renderReview(){
-  const el=$('#review'); if(!el)return;
-  el.innerHTML=REVIEW.map(r=>`<div class="lecture"><div class="num">★</div>
-    <div class="body"><b>${r.title}</b><span>${r.sub} · ${r.meta}</span></div>
-    <div class="acts"><a class="chip" href="${r.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
-}
-document.addEventListener('DOMContentLoaded',()=>{themeInit();renderHome();renderSubject();renderExams();renderReview();renderNow();renderSearch();renderCountdown()});
-
+document.addEventListener('DOMContentLoaded',()=>{
+  themeInit();renderStats();renderResume();renderNextExamHome();renderTodayHome();
+  renderHome();renderErrors();renderUpdates();renderSubject();renderExams();renderSearch();renderCountdown();
+});

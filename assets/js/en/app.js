@@ -32,12 +32,19 @@
     var ex = qEl.querySelector('.explain'); if(!ex) return;
     ex.hidden = false;
     var q = qEl._q || {};
-    ex.innerHTML = '<b>'+(clicked===a?'صح ✓':'الإجابة الصح: '+esc(opts[a].textContent.trim()))+'</b><br>'+esc(q.w||'')+
-      whyList(key, q) +
+    ex.innerHTML = isoQ('<b>'+(clicked===a?'صح ✓':'الإجابة الصح: '+esc(opts[a].textContent.trim()))+'</b><br>'+esc(q.w||'')+
+      whyList(key, q)) +
       (q.skill?'<div class="mini" style="margin-top:6px">المهارة: '+esc(q.skill)+' · <a href="#enDict">قاموس الكلمات</a></div>':'');
   }
 
   function L(t){ return '<span dir="ltr" class="en">'+t+'</span>'; }
+
+  /* عزل أي نص إنجليزي محصور بين «» جوه جملة عربي */
+  function isoQ(html){
+    return String(html).replace(/«([^»]{1,160})»/g, function(m,p){
+      return /[A-Za-z]/.test(p) ? '<span class="isoq">«'+p+'»</span>' : m;
+    });
+  }
 
   /* ---------- النطق ---------- */
   var voiceOn = ('speechSynthesis' in window);
@@ -80,8 +87,8 @@
     h += '<div class="card" id="enSummary"><h2>١) ملخص الحصة وحالة النسخة</h2>';
     h += '<p>دي حصة مراجعة مش شرح جديد: مراجعة تمرين الكتابة، وبعدها تدريب على نمط الفاينل. الصفحة دي بتجمع كل حاجة في مكان واحد، وكل عنصر معلّم بمصدره.</p>';
     h += '<table><tbody>';
-    h += '<tr><th>حالة النسخة</th><td>'+esc(m.version)+' · '+badge('official')+' ' + badge('practice') + ' ' + badge('need') + '</td></tr>';
-    h += '<tr><th>الامتحان (الموعد الرسمي)</th><td><b>'+esc(m.examDate)+'</b> — '+(m.dateNote||'')+'</td></tr>';
+    h += '<tr><th>حالة النسخة</th><td><span class="dt">'+esc(m.version)+'</span> '+badge('official')+' ' + badge('practice') + ' ' + badge('need') + '</td></tr>';
+    h += '<tr><th>الامتحان (الموعد الرسمي)</th><td><b class="dt">'+esc(m.examDate)+'</b> — '+(m.dateNote||'')+'</td></tr>';
     m.format.forEach(function(f){ h += '<tr><th>'+esc(f.k)+'</th><td>'+esc(f.v)+'</td></tr>'; });
     h += '</tbody></table></div>';
 

@@ -24,6 +24,8 @@
 .enx .opt .k{flex:0 0 22px;height:22px;border-radius:7px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800}
 .enx .opt.right{border-color:var(--en-ok);background:color-mix(in srgb,var(--en-ok) 12%,transparent)}
 .enx .opt.wrong{border-color:var(--en-bad);background:color-mix(in srgb,var(--en-bad) 12%,transparent)}
+.enx .dt{direction:rtl;unicode-bidi:isolate}
+.enx .isoq{unicode-bidi:isolate}
 .enx .explain{display:block;margin-top:10px;font-size:13.2px;line-height:1.9;color:#B9C4DE;border-top:1px dashed var(--en-line);padding-top:9px}
 .enx .explain[hidden]{display:none!important}
 .enx .explain .why-bad{margin-top:6px;color:var(--muted)}
@@ -87,7 +89,6 @@
   .enx .sheet{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
 }
 
-/* أزرار النطق (بطيء/عادي) + YouGlish */
 .enx .say-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .enx .say-row .spk{font-family:inherit;font-size:11px;font-weight:700;padding:5px 8px;border-radius:8px;cursor:pointer;
   border:1px solid color-mix(in srgb,var(--en-acc) 34%,transparent);

@@ -326,6 +326,9 @@ body.nav-open{overflow:hidden}
 .rc-eyebrow{font-size:12.5px;font-weight:800;color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);
   border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);padding:5px 12px;border-radius:999px}
 .rc-when{font-size:12.5px;color:var(--muted)}
+.rc-sub{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  padding:4px 10px;border-radius:8px}
 .resume-card h2{margin:12px 0 6px;font-size:clamp(18px,2.6vw,24px);font-weight:800;letter-spacing:-.4px;line-height:1.4}
 .resume-card p{margin:0 0 14px;color:var(--muted);font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rc-dot{color:var(--muted-2)}

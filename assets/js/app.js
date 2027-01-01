@@ -81,13 +81,14 @@ function renderResume(){
   box.innerHTML=`<div class="resume-card" style="--accent:${s.accent}">
     <div class="rc-head"><span class="rc-eyebrow">كمّل مذاكرتك</span>
       <span class="rc-when">${activity} · ${when}</span></div>
-    <h2>${s.name} — ${HUB.KIND_LABEL[lec.kind]} ${lec.n}: ${lec.title}</h2>
+    <span class="rc-sub" style="--accent:${s.accent}">${s.name}</span>
+    <h2>${HUB.KIND_LABEL[lec.kind]} ${lec.n}: ${lec.title}</h2>
     <p><span class="stu ${st.cls}">${st.label}</span>
       ${lec.quiz?`<span class="rc-dot">·</span> ${lec.quiz} سؤال في المحاضرة`:'<span class="rc-dot">·</span> الاختبار لسه مش جاهز'}</p>
     <div class="rc-actions">
       <a class="btn btn-primary" href="${href}">استكمال المذاكرة</a>
       ${lec.quiz?`<a class="btn btn-ghost" href="${HUB.quizHref(s.id,lec.n)}">اختبر نفسك</a>`:''}
-      <a class="btn btn-ghost" href="${HUB.subjectHref(s.id)}">كل محاضرات ${s.name}</a>
+      <a class="btn btn-ghost" href="${HUB.subjectHref(s.id)}">كل محاضرات المادة</a>
     </div></div>`;
 }
 function timeAgo(ts){
@@ -106,7 +107,7 @@ function renderNextExamHome(){
   const night=HUB.build().subjects.find(x=>x.id===s.id);
   box.innerHTML=`<div class="next-exam" style="--accent:${s.accent}">
     <div class="ne-main">
-      <div class="ne-top"><span class="tag exam">فاينل</span><span class="ne-sub">${s.name}</span></div>
+      <div class="ne-top"><span class="tag exam">فاينل</span>${String(nx.title).indexOf(String(s.name))>-1?'':`<span class="ne-sub">${s.name}</span>`}</div>
       <h2>${nx.title}</h2>
       <div class="ne-when">${fmtDate(nx.date)} · ${fmtTime(nx)}${nx.room?' · قاعة '+nx.room:''}</div>
     </div>
@@ -114,7 +115,7 @@ function renderNextExamHome(){
       <span class="ne-left">${HUB.humanLeft(left)}</span>
       <div class="ne-actions">
         <a class="btn btn-primary" href="${HUB.subjectHref(s.id)}">مراجعة المادة</a>
-        ${night&&night.extras.nightBefore?`<a class="btn btn-ghost" href="${pageBase()}exams.html">ليلة الامتحان</a>`:''}
+        ${night&&night.night?`<a class="btn btn-ghost" href="${pageBase()}${night.night.replace(/^pages\//,'')}">ليلة الامتحان</a>`:''}
         <a class="btn btn-ghost" href="${pageBase()}exams.html">كل المواعيد</a>
       </div>
     </div></div>`;
@@ -135,7 +136,7 @@ function renderTodayHome(){
 function subjectCard(s){
   const pr=HUB.study.subjectProgress(s.id);
   const ex=s.exam;
-  const examLine=ex?`فاينل ${fmtDate(ex.date).replace(/^ال/,'')}`:'';
+  const examLine=ex?`فاينل ${fmtDate(ex.date)}`:'';
   const stateLine=s.totals.lessons<s.totals.lectures
     ? `الشرح: ${s.totals.lessons} من ${s.totals.lectures} محاضرة`
     : `${s.totals.lessons} شرح جاهز`;
@@ -217,7 +218,7 @@ function mapCells(s){
     ['ملخصات ومراجعات',(byKind.summary||0)+(byKind.reference||0),'قبل الامتحان'],
     ['بنك الأسئلة',s.totals.questions,s.totals.quizzes+' اختبار'],
     ['امتحان تجريبي',s.mock?'متاح':'—','إعدادات تدريبية'],
-    ['ليلة الامتحان',s.extras.nightBefore?'متاح':'قيد التجهيز',''],
+    ['ليلة الامتحان',s.night?'متاح':'قيد التجهيز',''],
     ['آخر ساعة',s.extras.lastHour?'متاح':'قيد التجهيز','']
   ];
   return cells.filter(c=>c[1]!==0&&c[1]!=='0').map(([t,v,sub])=>{
@@ -242,6 +243,7 @@ function renderSubject(){
     s.mock?`<a class="btn btn-ghost" href="${HUB.examHref(sid)}">امتحان تجريبي</a>`:'',
     s.extras.lastHour?`<a class="btn btn-ghost" href="${pageBase()}last-hour.html">ملخص آخر ساعة</a>`:'',
     s.extras.lastLecture?`<a class="btn btn-ghost" href="${pageBase()}last-lecture-en.html">مراجعة آخر محاضرة</a>`:'',
+    s.night?`<a class="btn btn-ghost" href="${pageBase()}${s.night.replace(/^pages\//,'')}">ليلة الامتحان</a>`:'',
     s.extras.guide&&sid==='programming'?`<a class="btn btn-ghost" href="prog.html">الشرح الكامل (8 محاضرات)</a>`:'',
     s.extras.guide&&sid==='it'?`<a class="btn btn-ghost" href="it-guide.html">الشرح الكامل (8 محاضرات)</a>`:''
   ].filter(Boolean).join('');
@@ -250,7 +252,7 @@ function renderSubject(){
       <div class="sh-main">
         <div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]||''}</svg></div>
         <div>
-          <span class="code">${s.code} · ${s.en}</span>
+          <span class="code">${s.code}</span>
           <h1>${s.name}</h1>
           <p>${s.blurb}</p>
         </div>
@@ -289,7 +291,7 @@ function renderSubject(){
   const bodies={
     lectures:()=>`<div class="lectures">${s.lectures.map(l=>lectureRow(s,l)).join('')}</div>`,
     files:()=>{
-      const extra=REVIEW.filter(r=>r.sub===s.name).map(r=>`<div class="lec-row">
+      const extra=REVIEW.filter(r=>r.sid===s.id||r.sub===s.name).map(r=>`<div class="lec-row">
         <div class="num">★</div><div class="lr-body"><b>${r.title}</b>
         <div class="lr-meta"><span class="k">ملف مراجعة</span><span>${r.meta}</span></div></div>
         <div class="lr-acts"><a class="chip" href="${r.file}" target="_blank" rel="noopener">افتح</a></div></div>`).join('');
@@ -314,7 +316,7 @@ function renderSubject(){
         توزيع الدرجات الرسمي للمادة مش مؤكد — دي محاكاة تدريبية.</div>
       <div class="hero-actions">${s.mock?`<a class="btn btn-primary" href="${HUB.examHref(sid)}">ابدأ الامتحان</a>`:''}
       <a class="btn btn-ghost" href="${pageBase()}review.html">راجع أخطائك</a></div>
-      <div class="note" style="margin-top:18px">ليلة الامتحان: <b>قيد التجهيز</b> — هتتضاف كصفحة لكل مادة.</div></div>`
+      <div class="note" style="margin-top:18px">${s.night?`ليلة الامتحان: <b><a href="${pageBase()}${s.night.replace(/^pages\//,'')}" style="color:var(--brand);font-weight:800">افتح صفحة ليلة الامتحان ←</a></b>`:'ليلة الامتحان: <b>قيد التجهيز</b> — هتتضاف كصفحة لكل مادة.'}</div></div>`
   };
   function draw(tab){
     $('#tabBody').innerHTML=(bodies[tab]||bodies.lectures)();
@@ -423,7 +425,7 @@ function renderSearch(){
       items.push({
         t:it.title, s:s.name+' · '+(HUB.KIND_LABEL[it.kind]||'ملف'), accent:s.accent,
         href:it.core&&it.lesson?HUB.lessonHref(s.id,it.n):HUB.fileUrl(s.id,it.file),
-        hay:(it.title+' '+s.name+' '+s.en+' '+(s.keywords||'')+' '+it.n+' '+terms).toLowerCase()
+        hay:(it.title+' '+s.name+' '+s.en+' '+s.code+' '+(s.keywords||'')+' '+it.n+' '+terms).toLowerCase()
       });
     });
   });

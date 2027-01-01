@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الأسئلة اللي غلطت فيها — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=10">
+<link rel="stylesheet" href="../assets/css/app.css?v=11">
 </head>
 <body>
 <header class="site-head"><div class="wrap" data-head></div></header>
@@ -30,17 +30,17 @@
   </section>
 
   <section id="enRev">
-    <div class="sec-head"><div><h2>غلطات الإنجليزي (بال مهارة)</h2><p id="enRevCnt">…</p></div>
-      <button class="chip" id="enRevClear">امسح سجل الإنجليزي</button></div>
+    <div class="sec-head"><div><h2>غلطات Technical English (بال مهارة)</h2><p id="enRevCnt">…</p></div>
+      <button class="chip" id="enRevClear">امسح سجل Technical English</button></div>
     <div id="enRevBox"></div>
   </section>
 </main>
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>التقدم محفوظ على المتصفح ده فقط.</span></div></footer>
-<script src="../assets/js/data.js?v=10"></script>
+<script src="../assets/js/data.js?v=12"></script>
 <script src="../assets/js/quizzes.js?v=12"></script>
 <script src="../assets/js/lessons.js?v=11"></script>
-<script src="../assets/js/site.js?v=1"></script>
-<script src="../assets/js/app.js?v=11"></script>
+<script src="../assets/js/site.js?v=2"></script>
+<script src="../assets/js/app.js?v=13"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   const box=document.getElementById('revBox');
@@ -150,8 +150,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     var rev=get(), box=document.getElementById('enRevBox'), cnt=document.getElementById('enRevCnt');
     var list=Object.keys(rev).map(function(k){ return rev[k]; });
     if(!cnt) return;
-    cnt.textContent = list.length ? (list.length+' سؤال إنجليزي مسجل · المتقن: '+list.filter(function(x){return (x.right||0)>=2;}).length) : 'مفيش أسئلة إنجليزي مسجلة';
-    if(!list.length){ box.innerHTML='<div class="panel"><h3>مفيش غلطات إنجليزي</h3><p class="hint">اختبر نفسك في صفحة آخر محاضرة — أي سؤال تغلط فيه هيظهر هنا.</p><a class="btn btn-primary" href="last-lecture-en.html">افتح المراجعة</a></div>'; return; }
+    cnt.textContent = list.length ? (list.length+' سؤال Technical English مسجل · المتقن: '+list.filter(function(x){return (x.right||0)>=2;}).length) : 'مفيش أسئلة Technical English مسجلة';
+    if(!list.length){ box.innerHTML='<div class="panel"><h3>مفيش غلطات Technical English</h3><p class="hint">اختبر نفسك في صفحة آخر محاضرة — أي سؤال تغلط فيه هيظهر هنا.</p><a class="btn btn-primary" href="last-lecture-en.html">افتح المراجعة</a></div>'; return; }
     var h='<table><thead><tr><th>المهارة</th><th>السؤال</th><th>الإجابة الصح</th><th>المراجعة</th><th></th></tr></thead><tbody>';
     list.sort(function(a,b){ return (a.t||0)-(b.t||0); }).forEach(function(x){
       var n=x.right||0, stage = n>=2?'متقن':(n===1?'مراجعة تانية':'أول مراجعة');
@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   document.addEventListener('DOMContentLoaded', function(){
     var c=document.getElementById('enRevClear');
-    if(c) c.onclick=function(){ if(confirm('تمسح سجل غلطات الإنجليزي؟')){ set({}); draw(); } };
+    if(c) c.onclick=function(){ if(confirm('تمسح سجل غلطات Technical English؟')){ set({}); draw(); } };
     draw();
   });
 })();

@@ -8,8 +8,8 @@ const SITE = {
 
 const SUBJECTS = [
   {
-    id: "programming", name: "البرمجة", en: "Programming I (Python)", code: "FAC112",
-    accent: "#5B8CFF", icon: "code", keywords: "python loop list function file قوائم دوال ملفات خوارزمية",
+    id: "programming", name: "Programming", en: "Programming I (Python)", code: "FAC112",
+    accent: "#5B8CFF", icon: "code", keywords: "python loop list function file programming برمجة قوائم دوال ملفات خوارزمية",
     blurb: "بايثون من الصفر: الخوارزميات، المتغيرات، الشروط، الحلقات، الدوال، الملفات، والقوائم.",
     lectures: [
       {n:"01", title:"حل المشكلات والخوارزميات", file:"files/programming/01-problem-solving-algorithms.pdf", meta:"محاضرة · PDF"},
@@ -36,8 +36,8 @@ const SUBJECTS = [
     ]
   },
   {
-    id: "data", name: "أساسيات البيانات", en: "Data Fundamentals", code: "AID125",
-    accent: "#22C39B", icon: "database", keywords: "pandas csv json cleaning preprocessing excel تنظيف بيانات",
+    id: "data", name: "Data Fundamental", en: "Data Fundamentals", code: "AID125",
+    accent: "#22C39B", icon: "database", keywords: "pandas csv json cleaning preprocessing excel data fundamentals داتا بيانات تنظيف",
     blurb: "البيانات من أول ما بتتجمع لحد ما تتنضّف وتتحوّل لتحليل وقرار.",
     lectures: [
       {n:"01", title:"مقدمة في البيانات ودورة حياتها", file:"files/data-fundamentals/01-introduction-to-data-lifecycle.pdf", meta:"محاضرة · PDF"},
@@ -62,8 +62,8 @@ const SUBJECTS = [
     ]
   },
   {
-    id: "it", name: "أساسيات تكنولوجيا المعلومات", en: "IT Essentials", code: "ICT112",
-    accent: "#FFA93C", icon: "cpu", keywords: "hardware ram cpu motherboard esd هاردوير مكونات",
+    id: "it", name: "IT Essential", en: "IT Essentials", code: "ICT112",
+    accent: "#FFA93C", icon: "cpu", keywords: "hardware ram cpu motherboard esd it essentials ict112 هاردوير مكونات شبكات",
     blurb: "من الـ IT كوظيفة لحد مكونات الكمبيوتر، السلامة، والصيانة الوقائية.",
     lectures: [
       {n:"01", title:"مقدمة في أنظمة الحوسبة", file:"files/it-essentials/01-it-essentials.pdf", meta:"محاضرة · PDF"},
@@ -85,8 +85,8 @@ const SUBJECTS = [
     ]
   },
   {
-    id: "math", name: "الرياضيات", en: "Mathematics for Technicians", code: "MATH",
-    accent: "#B07BFF", icon: "sigma", keywords: "matrices matrix determinant مصفوفات محددات تفاضل تكامل limits derivatives",
+    id: "math", name: "Mathematics", en: "Mathematics for Technicians", code: "MATH",
+    accent: "#B07BFF", icon: "sigma", keywords: "matrices matrix determinant mathematics math رياضيات مصفوفات محددات تفاضل تكامل limits derivatives",
     blurb: "التعبيرات والحدود، المعادلات التربيعية، والمتجهات وتطبيقاتها.",
     lectures: [
       {n:"01", title:"التعبيرات والحدود والرموز التجميعية", file:"files/mathematics/01-lecture-1.pdf", meta:"محاضرة · PDF"},
@@ -109,9 +109,10 @@ const SUBJECTS = [
     ]
   },
   {
-    id: "english", name: "الإنجليزي والصيني", en: "English & Chinese", code: "LANG",
+    id: "english", name: "Technical English", en: "English & Chinese", code: "LANG",
     accent: "#FF6B9A", icon: "globe",
     blurb: "الأزمنة، القراءة والاستماع، الملكية، ونطق الكلمات.",
+    keywords: "english technical english chinese grammar tenses pronunciation إنجليزي صيني قواعد نطق",
     lectures: [
       {n:"01", title:"الأزمنة الحاضرة (Present Tenses)", file:"files/english-chinese/present-tenses.pdf", meta:"محاضرة · PDF"},
       {n:"02", title:"القراءة والاستماع والأزمنة الماضية", file:"files/english-chinese/reading-listening-past-tenses.pdf", meta:"محاضرة · PDF"},
@@ -139,9 +140,10 @@ const SUBJECTS = [
     ]
   },
   {
-    id: "ppcs", name: "المهارات المهنية والتواصل", en: "Professional Practice & Communication", code: "PPCS",
+    id: "ppcs", name: "Professional Practice & Communication", en: "Professional Practice & Communication", code: "PPCS",
     accent: "#4FD1E0", icon: "chat",
     blurb: "مهارات التوظيف، دورة التواصل، اتجاهات التواصل في المؤسسة، والعمل الجماعي.",
+    keywords: "pp&c ppc ppcs professional practice communication employability teamwork مهارات مهنية تواصل عمل جماعي",
     lectures: [
       {n:"01", title:"مهارات التوظيف (Employability Skills)", file:"files/ppcs/01-employability-skills.pdf", meta:"محاضرة · PDF"},
       {n:"02", title:"دورة التواصل (Communication Cycle)", file:"files/ppcs/02-communication-cycle.pdf", meta:"محاضرة · PDF"},
@@ -172,12 +174,12 @@ const DEADLINES = [
 
 /* ملفات المراجعة السريعة */
 const REVIEW = [
-  {title:"إجابات أسئلة AID125", sub:"أساسيات البيانات", file:"files/review/aid125-questions-and-answers.pdf", meta:"PDF"},
-  {title:"شيت ملاحظات المادة", sub:"أساسيات البيانات", file:"files/review/data-fundamentals-observation-sheet.pdf", meta:"PDF"},
-  {title:"كبسولة تقفيل IT Essentials (شابتر 1–4)", sub:"أساسيات تكنولوجيا المعلومات", file:"files/review/it-essentials-capsule-ch1-4.pdf", meta:"PDF"},
-  {title:"ملخص الميدتيرم", sub:"الرياضيات", file:"files/review/math-midterm-summary.pdf", meta:"PDF"},
-  {title:"بنك أسئلة الرياضيات", sub:"الرياضيات", file:"files/review/math-question-bank.pdf", meta:"PDF"},
-  {title:"شيت فك الأقواس والتحليل", sub:"الرياضيات", file:"files/review/expanding-and-factoring-sheet.pdf", meta:"PDF"}
+  {title:"إجابات أسئلة AID125", sid:"data", sub:"Data Fundamental", file:"files/review/aid125-questions-and-answers.pdf", meta:"PDF"},
+  {title:"شيت ملاحظات المادة", sid:"data", sub:"Data Fundamental", file:"files/review/data-fundamentals-observation-sheet.pdf", meta:"PDF"},
+  {title:"كبسولة تقفيل IT Essentials (شابتر 1–4)", sid:"it", sub:"IT Essential", file:"files/review/it-essentials-capsule-ch1-4.pdf", meta:"PDF"},
+  {title:"ملخص الميدتيرم", sid:"math", sub:"Mathematics", file:"files/review/math-midterm-summary.pdf", meta:"PDF"},
+  {title:"بنك أسئلة الرياضيات", sid:"math", sub:"Mathematics", file:"files/review/math-question-bank.pdf", meta:"PDF"},
+  {title:"شيت فك الأقواس والتحليل", sid:"math", sub:"Mathematics", file:"files/review/expanding-and-factoring-sheet.pdf", meta:"PDF"}
 ];
 
 

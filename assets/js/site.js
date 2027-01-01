@@ -172,6 +172,9 @@
   function subjectHref(sid) { return (IN_PAGES ? '' : 'pages/') + sid + '.html'; }
   function examHref(sid) { return (IN_PAGES ? '' : 'pages/') + 'exam.html?s=' + sid; }
 
+  /* صفحات ليلة الامتحان الجاهزة (بتتضاف هنا لما الصفحة تتنشر) */
+  var NIGHT = { data: 'pages/data-exam.html' };
+
   var _cache = null;
   function build() {
     if (_cache) return _cache;
@@ -217,10 +220,11 @@
         files: items.filter(function (i) { return !i.core; }),
         quizLectures: Object.keys(qz).filter(function (k) { return qz[k] && qz[k].length; }).length,
         mock: mockAvailable ? { questions: Object.keys(qz).reduce(function (a, k) { return a + (qz[k] || []).length; }, 0) } : null,
+        night: NIGHT[s.id] || null,
         extras: {
           lastHour: s.id === 'english' || s.id === 'programming',
           lastLecture: s.id === 'english',
-          nightBefore: false,
+          nightBefore: !!NIGHT[s.id],
           guide: items.filter(function (i) { return i.guide; }).length > 0 || s.id === 'programming' || s.id === 'it'
         },
         totals: { files: files, lectures: lec, lessons: les, lessonsCore: lesCore, questions: qcount, written: written, minutes: mins }
@@ -344,8 +348,8 @@
         s.lectures.filter(function (l) { return !stateOf(s.id, l.n).quiz; }).slice(0, quota).forEach(function (l) {
           tasks.push({
             id: s.id + '|' + l.n, kind: 'lecture', accent: s.accent,
-            title: s.name + ' — ' + KIND_LABEL[l.kind] + ' ' + l.n + ': ' + l.title,
-            sub: 'فاضل ' + days + ' يوم على ' + (next.title || s.name) + ' · ≈' + l.minutes + ' دقيقة',
+            title: KIND_LABEL[l.kind] + ' ' + l.n + ': ' + l.title,
+            sub: s.name + ' · فاضل ' + days + ' يوم على الامتحان · ≈' + l.minutes + ' دقيقة',
             minutes: l.minutes,
             href: l.lesson ? lessonHref(s.id, l.n) : fileUrl(s.id, l.file),
             quizHref: l.quiz ? quizHref(s.id, l.n) : null,
@@ -368,7 +372,7 @@
         if (!l) return;
         tasks.push({
           id: s.id + '|' + l.n, kind: 'lecture', accent: s.accent,
-          title: s.name + ' — ' + l.title, sub: 'ابدأ من هنا · ≈' + l.minutes + ' دقيقة',
+          title: KIND_LABEL[l.kind] + ' ' + l.n + ': ' + l.title, sub: s.name + ' · ابدأ من هنا · ≈' + l.minutes + ' دقيقة',
           minutes: l.minutes, href: l.lesson ? lessonHref(s.id, l.n) : fileUrl(s.id, l.file),
           quizHref: l.quiz ? quizHref(s.id, l.n) : null, cta: 'ابدأ'
         });

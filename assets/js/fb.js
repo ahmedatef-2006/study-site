@@ -72,18 +72,24 @@
     quizDone: function (subject, lesson, score, total) {
       var u = auth.currentUser;
       if (!u) return Promise.resolve();
-      var key = subject + ':' + lesson;
-      var patch = { lastActive: NTU.FieldValue.serverTimestamp() };
-      patch['quizzesDone.' + key.replace(/\./g, '_')] = { score: score, total: total, at: Date.now() };
-      return db.collection('users').doc(u.uid).set(patch, { merge: true }).catch(function () {});
+      var key = (subject + ':' + lesson).replace(/\./g, '_');
+      var q = {};
+      q[key] = { score: score, total: total, at: Date.now() };
+      return db.collection('users').doc(u.uid).set({
+        quizzesDone: q,
+        lastActive: NTU.FieldValue.serverTimestamp()
+      }, { merge: true }).catch(function () {});
     },
 
     examDone: function (examId, score, total) {
       var u = auth.currentUser;
       if (!u) return Promise.resolve();
-      var patch = { lastActive: NTU.FieldValue.serverTimestamp() };
-      patch['examsDone.' + examId] = { score: score, total: total, at: Date.now() };
-      return db.collection('users').doc(u.uid).set(patch, { merge: true }).catch(function () {});
+      var e = {};
+      e[examId] = { score: score, total: total, at: Date.now() };
+      return db.collection('users').doc(u.uid).set({
+        examsDone: e,
+        lastActive: NTU.FieldValue.serverTimestamp()
+      }, { merge: true }).catch(function () {});
     },
 
     allUsers: function () {
@@ -106,3 +112,4 @@
     }
   };
 })();
+

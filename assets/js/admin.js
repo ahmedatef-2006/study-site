@@ -3,6 +3,9 @@ const REPO={owner:'ahmedatef-2006',repo:'study-site',branch:'main',path:'assets/
 let MODEL=null;
 function loadModel(){
   MODEL=store.get('adminModel',null)||JSON.parse(JSON.stringify({SITE,SUBJECTS,DEADLINES}));
+  // نحتفظ بالحاجات اللي اللوحة مش بتعدّلها (REVIEW و UPDATED) عشان ما نمسحهاش وقت النشر
+  if(typeof REVIEW!=='undefined') MODEL.REVIEW=MODEL.REVIEW||JSON.parse(JSON.stringify(REVIEW));
+  if(typeof UPDATED!=='undefined') MODEL.UPDATED=MODEL.UPDATED||UPDATED;
   drawAll();
 }
 function saveLocal(){store.set('adminModel',MODEL);toast('اتحفظ على المتصفح')}
@@ -37,7 +40,9 @@ function drawDeadlines(){
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function serialize(){
   const J=o=>JSON.stringify(o,null,1);
-  return `/* بيانات المنصة — آخر تعديل من لوحة الإدارة */\nconst SITE = ${J(MODEL.SITE)};\n\nconst SUBJECTS = ${J(MODEL.SUBJECTS)};\n\nconst DEADLINES = ${J(MODEL.DEADLINES)};\n`;
+  const review = (MODEL.REVIEW && MODEL.REVIEW.length) ? `\nconst REVIEW = ${J(MODEL.REVIEW)};\n` : '';
+  const updated = MODEL.UPDATED ? `\nconst UPDATED = ${J(MODEL.UPDATED)};\n` : '';
+  return `/* بيانات المنصة — آخر تعديل من لوحة الإدارة */\nconst SITE = ${J(MODEL.SITE)};\n\nconst SUBJECTS = ${J(MODEL.SUBJECTS)};\n\nconst DEADLINES = ${J(MODEL.DEADLINES)};\n` + review + updated;
 }
 async function publish(){
   const token=document.getElementById('token').value.trim();
@@ -69,3 +74,4 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('dlBtn').onclick=download;
   document.getElementById('resetBtn').onclick=()=>{localStorage.removeItem('adminModel');location.reload()};
 });
+

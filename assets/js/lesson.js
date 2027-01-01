@@ -102,9 +102,10 @@
   function check(){
     if(!L||!L.check) return '';
     const c=L.check, ok=passed[key];
+    const order=c.o.map((_,k)=>k).sort(()=>Math.random()-0.5);
     return `<div class="check" id="chk"><h2>اختبر نفسك ${ok?'· <span style="color:var(--ok);font-size:13px">تم ✓</span>':''}</h2>
       <p style="margin:0 0 12px">${c.q}</p>
-      <div class="opts">${c.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="opts">${order.map((oi,pos)=>`<button class="opt" data-k="${oi}"><span class="k">${'أبجد'[pos]}</span><span>${c.o[oi]}</span></button>`).join('')}</div>
       <div class="explain" id="cex"></div></div>`;
   }
   function render(){
@@ -145,9 +146,10 @@
     const c=L&&L.check; if(!c) return;
     root.querySelectorAll('#chk .opt').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.k, opts=root.querySelectorAll('#chk .opt');
+      const byK=idx=>Array.prototype.find.call(opts,x=>+x.dataset.k===idx);
       if(root.dataset.answered) return; root.dataset.answered='1';
-      opts[c.a].classList.add('correct');
-      if(k!==c.a) opts[k].classList.add('wrong');
+      byK(c.a).classList.add('correct');
+      if(k!==c.a) byK(k).classList.add('wrong');
       const ex=document.getElementById('cex'); ex.style.display='block';
       ex.innerHTML=`<b>${k===c.a?'صح ✓':'الإجابة الصح: '+c.o[c.a]}</b><br>${c.w||''}`;
       if(k===c.a){const p=store.get('check',{});p[key]=1;store.set('check',p);}
@@ -160,4 +162,5 @@
   }
   render();
 })();
+
 

@@ -17,13 +17,14 @@
   function draw(){
     answered=false;
     const q=bank[i];
+    const order=q.t==='short'?[]:q.o.map((_,k)=>k).sort(()=>Math.random()-0.5);
     shell.innerHTML=`<div class="q-progress"><i style="width:${(i/bank.length)*100}%"></i></div>
       <div class="q-card">
         <div class="q-meta">سؤال ${i+1} من ${bank.length}</div>
         <h2>${q.q}</h2>
         ${q.t==='short'?`<div class="field"><label>اكتب إجابتك</label><input id="shortIn" autocomplete="off" placeholder="إجابتك…"></div>
           <button class="btn btn-primary" id="shortGo">شوف إجابتك</button>`
-        :`<div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>`}
+        :`<div class="opts">${order.map((oi,pos)=>`<button class="opt" data-k="${oi}"><span class="k">${'أبجد'[pos]}</span><span>${q.o[oi]}</span></button>`).join('')}</div>`}
         <div class="explain" id="ex"></div>
         <div class="q-foot"><span style="color:var(--muted);font-size:13px">النتيجة: ${score}</span>
           <button class="btn btn-primary hidden" id="next">${i===bank.length-1?'النتيجة':'التالي'}</button></div>
@@ -46,8 +47,9 @@
   function pick(k){
     if(answered)return; answered=true;
     const q=bank[i], opts=shell.querySelectorAll('.opt');
-    opts[q.a].classList.add('correct');
-    if(k!==q.a){ opts[k].classList.add('wrong');
+    const byK=idx=>Array.prototype.find.call(opts,b=>+b.dataset.k===idx);
+    byK(q.a).classList.add('correct');
+    if(k!==q.a){ byK(k).classList.add('wrong');
       const w=store.get('weak',[]);
       if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){ w.push({s:sid,l:lid,q:q.q,correct:q.o[q.a]}); if(w.length>80) w.shift(); store.set('weak',w); }
       const rv=store.get('rev',{}); const rk=sid+'|'+lid+'|'+i; const cur=rv[rk]||{s:sid,l:lid,i:i,right:0}; cur.right=0; cur.t=Date.now(); rv[rk]=cur; store.set('rev',rv);
@@ -70,3 +72,4 @@
   }
   draw();
 })();
+

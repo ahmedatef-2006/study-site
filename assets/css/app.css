@@ -45,7 +45,16 @@ img,svg{max-width:100%;display:block}
 .icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);
   color:var(--text);display:grid;place-items:center;cursor:pointer;font-size:16px}
 .icon-btn:hover{border-color:var(--line-2)}
-@media (max-width:860px){.head-nav{display:none}.site-head .wrap{height:62px}}
+@media (max-width:860px){
+  /* الموبايل: الناف بيبقى صف بيتحرّك أفقيًا بدل ما يختفي */
+  .site-head .wrap{height:auto;min-height:62px;flex-wrap:wrap;gap:8px;padding-block:8px}
+  .head-nav{display:flex;order:3;width:100%;margin-inline-start:0;gap:6px;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    padding:2px 2px 6px;mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+  .head-nav::-webkit-scrollbar{display:none}
+  .head-nav a{flex:0 0 auto;white-space:nowrap;padding:8px 13px;font-size:13.5px;background:var(--card);border:1px solid var(--line)}
+  .head-nav a.active{background:color-mix(in srgb,var(--brand) 16%,transparent);border-color:var(--brand)}
+}
 /* ===== Hero ===== */
 .hero{padding:56px 0 6px;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand);
@@ -272,3 +281,4 @@ section{padding:44px 0}
 .rec-list{margin:10px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:7px}
 .rec-list li{font-size:12.8px;line-height:1.75;color:var(--muted)}
 .rec-list li::marker{color:var(--accent)}
+

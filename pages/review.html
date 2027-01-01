@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الأسئلة اللي غلطت فيها — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=8">
+<link rel="stylesheet" href="../assets/css/app.css?v=9">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
-  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="login.html">دخول</a><a href="recent.html">آخر التحديثات</a><a href="review.html" class="active">اللي غلطت فيه</a></nav>
+  <nav class="head-nav"><a href="index.html">المواد</a><a href="exams.html">المواعيد</a><a href="plan.html">خطة النهاردة</a><a href="last-hour.html">آخر ساعة</a><a href="recent.html">آخر التحديثات</a><a href="review.html" class="active">اللي غلطت فيه</a><a href="login.html">دخول</a></nav>
   <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">◐</button>
 </div></header>
 <main class="wrap">
@@ -34,10 +34,10 @@
   </section>
 </main>
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>التقدم محفوظ على المتصفح ده فقط.</span></div></footer>
-<script src="../assets/js/data.js?v=9"></script>
-<script src="../assets/js/quizzes.js?v=10"></script>
-<script src="../assets/js/lessons.js?v=10"></script>
-<script src="../assets/js/app.js?v=8"></script>
+<script src="../assets/js/data.js?v=10"></script>
+<script src="../assets/js/quizzes.js?v=12"></script>
+<script src="../assets/js/lessons.js?v=11"></script>
+<script src="../assets/js/app.js?v=9"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   const box=document.getElementById('revBox');
@@ -47,8 +47,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   function items(){
     return Object.keys(rev).map(k=>Object.assign({k},rev[k]))
-      .filter(x=>{ const b=bankOf(x.s,x.l); return b[x.i] && b[x.i].q; })
-      .sort((a,b)=>(b.t||0)-(a.t||0));
+      .filter(x=>{ const b=bankOf(x.s,x.l); const q=b[x.i]; return q && q.q && Array.isArray(q.o) && q.o.length>1; })
+      .sort((a,b)=>(a.t||0)-(b.t||0));
   }
 
   function save(){ store.set('rev',rev); }
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="q-progress"><i style="width:${pct}%"></i></div>
       <div class="q-meta">${s.name} · المحاضرة ${lec.n} — ${lec.title} · محتاج تجاوبه صح ${need===1?'كمان مرة':'كمان مرتين'}</div>
       <h2>${q.q}</h2>
-      <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="opts">${q.o.map((_,k)=>k).sort(()=>Math.random()-0.5).map((oi,pos)=>`<button class="opt" data-k="${oi}"><span class="k">${'أبجد'[pos]}</span><span>${q.o[oi]}</span></button>`).join('')}</div>
       <div class="explain" id="ex"></div>
       <div class="q-foot">
         <span style="color:var(--muted);font-size:13px">${left.length} سؤال فاضل في القائمة</span>
@@ -99,14 +99,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(answered) return; answered=true;
       const k=+b.dataset.k, opts=box.querySelectorAll('.opt');
-      opts[q.a].classList.add('correct');
+      const byK=idx=>Array.prototype.find.call(opts,x=>+x.dataset.k===idx);
+      byK(q.a).classList.add('correct');
       const ex=document.getElementById('ex'); ex.style.display='block';
       const cur=rev[x.k]||Object.assign({},x);
       if(k===q.a){
         cur.right=(cur.right||0)+1; cur.t=Date.now(); rev[x.k]=cur; save();
         ex.innerHTML=`<b>صح ✓</b> ${cur.right>=2?'— اتشال من القائمة، جبته صح مرتين.':'— باقي مرة واحدة.'}<br>${q.w||''}`;
       }else{
-        opts[k].classList.add('wrong');
+        byK(k).classList.add('wrong');
         cur.right=0; cur.t=Date.now(); rev[x.k]=cur; save();
         ex.innerHTML=`<b>الإجابة الصح: ${q.o[q.a]}</b><br>${q.w||''}<div style="margin-top:6px;color:var(--muted)">السؤال هيرجعلك تاني — لازم تجاوبه صح مرتين ورا بعض.</div>`;
       }
@@ -137,6 +138,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 </body></html>
+
 
 
 

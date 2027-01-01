@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الامتحان التجريبي — إنجليزي — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=8">
+<link rel="stylesheet" href="../assets/css/app.css?v=9">
 <style>
 .exam-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
 .exam-tabs button{font-family:inherit;font-size:13px;font-weight:800;padding:9px 14px;border-radius:999px;
@@ -19,7 +19,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
-  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="login.html">دخول</a><a href="recent.html">آخر التحديثات</a><a href="english.html">الإنجليزي</a></nav>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="plan.html">خطة النهاردة</a><a href="last-hour.html">آخر ساعة</a><a href="recent.html">آخر التحديثات</a><a href="review.html">اللي غلطت فيه</a><a href="login.html">دخول</a></nav>
   <button class="icon-btn" id="themeBtn">◐</button>
 </div></header>
 <main class="wrap">
@@ -38,9 +38,9 @@
   </div>
 </main>
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>الأسئلة من ملخص المادة ومراجعة MCQ.</span></div></footer>
-<script src="../assets/js/data.js?v=9"></script>
-<script src="../assets/js/quizzes.js?v=10"></script>
-<script src="../assets/js/app.js?v=8"></script>
+<script src="../assets/js/data.js?v=10"></script>
+<script src="../assets/js/quizzes.js?v=12"></script>
+<script src="../assets/js/app.js?v=9"></script>
 <script>
 (function(){
   var all=(QUIZZES.english||{})["12"]||[];
@@ -57,7 +57,7 @@
     box.innerHTML='<div class="q-progress"><i style="width:'+((i/bank.length)*100)+'%"></i></div>'+
       '<div class="q-card"><div class="q-meta">سؤال '+(i+1)+' من '+bank.length+' · القسم '+(part==='a'?'١':part==='b'?'٢':'٣')+'</div>'+
       '<h2>'+q.q+'</h2><div class="opts">'+
-      q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'"><span class="k">'+('أبجد'[k])+'</span><span>'+o+'</span></button>'}).join('')+
+      q.o.map(function(_,k){return k}).sort(function(){return Math.random()-0.5}).map(function(oi,pos){ var o=q.o[oi];return '<button class="opt" data-k="'+oi+'"><span class="k">'+('أبجد'[pos])+'</span><span>'+o+'</span></button>'}).join('')+
       '</div><div class="explain" id="ex"></div><div class="q-foot"><span style="color:var(--muted);font-size:13px">النتيجة: '+score+'</span>'+
       '<button class="btn btn-primary hidden" id="next">'+(i===bank.length-1?'النتيجة':'التالي')+'</button></div></div>';
     box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
@@ -66,8 +66,8 @@
   function pick(k){
     if(answered) return; answered=true;
     var bank=parts[part], q=bank[i], opts=box.querySelectorAll('.opt');
-    opts[q.a].classList.add('correct');
-    if(k!==q.a) opts[k].classList.add('wrong');
+    var byK=function(idx){return Array.prototype.find.call(opts,function(x){return +x.dataset.k===idx;})}; byK(q.a).classList.add('correct');
+    if(k!==q.a) byK(k).classList.add('wrong');
     var ex=document.getElementById('ex'); ex.style.display='block';
     ex.innerHTML='<b>'+(k===q.a?'صح ✓':'الإجابة الصح: '+q.o[q.a])+'</b><br>'+(q.w||'');
     if(k===q.a) score++;
@@ -87,9 +87,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="../assets/js/fb.js"></script>
-<script src="../assets/js/tracker.js"></script>
+<script src="../assets/js/fb.js?v=11"></script>
+<script src="../assets/js/tracker.js?v=11"></script>
 </body></html>
+
 
 
 

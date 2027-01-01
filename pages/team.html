@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة المتابعة — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=8">
+<link rel="stylesheet" href="../assets/css/app.css?v=9">
 <style>
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0 22px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -34,7 +34,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="../index.html"><span class="mark">د</span><span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>
-  <nav class="head-nav"><a href="../index.html">المواد</a><a href="plan.html">خطة النهاردة</a><a href="exams.html">المواعيد</a></nav>
+  <nav class="head-nav"><a href="../index.html">المواد</a><a href="exams.html">المواعيد</a><a href="plan.html">خطة النهاردة</a><a href="last-hour.html">آخر ساعة</a><a href="recent.html">آخر التحديثات</a><a href="review.html">اللي غلطت فيه</a><a href="login.html">دخول</a></nav>
   <button class="icon-btn" id="themeBtn">◐</button>
 </div></header>
 <main class="wrap">
@@ -57,6 +57,10 @@
       <button class="chip" id="reload">تحديث</button></div>
     <div class="rows" id="rows"></div>
 
+    <div class="sec-head" style="margin-top:26px"><div><h2>صندوق الاقتراحات</h2><p id="subSug">اقتراحات التيم</p></div>
+      <button class="chip" id="reloadSug">تحديث</button></div>
+    <div class="rows" id="sugs"></div>
+
     <div class="danger">
       <b style="font-size:14px">امسح كل بيانات الطلبة</b>
       <p class="hint" style="margin:6px 0 12px">بيمسح كل حسابات الطلبة وتقدمهم من قاعدة البيانات (حسابك كأدمن بيفضل). مفيش رجوع بعد المسح.</p>
@@ -69,13 +73,18 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="../assets/js/data.js?v=9"></script>
-<script src="../assets/js/fb.js"></script>
+<script src="../assets/js/data.js?v=10"></script>
+<script src="../assets/js/fb.js?v=11"></script>
 <script>
 (function(){
   var SUBJ = {};
   try { (SUBJECTS||[]).forEach(function(s){ SUBJ[s.id] = s.name; }); } catch(e){}
 
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
   function fmtAgo(ts){
     if(!ts) return 'لسه';
     var d = ts.toDate ? ts.toDate() : new Date(ts);
@@ -87,14 +96,22 @@
     return 'من ' + Math.round(h/24) + ' يوم';
   }
   function avgQuiz(u){
-    var q = u.quizzesDone || {}, n = 0, sum = 0;
+    var q = quizMap(u), n = 0, sum = 0;
     Object.keys(q).forEach(function(k){ var v = q[k]||{}; if(v.total){ sum += (v.score||0)/v.total; n++; } });
     return n ? Math.round(sum/n*100) : null;
+  }
+  function quizMap(u){
+    var q = {}, src = u.quizzesDone || {};
+    Object.keys(src).forEach(function(k){ if(src[k] && typeof src[k] === 'object') q[k] = src[k]; });
+    Object.keys(u).forEach(function(k){
+      if(k.indexOf('quizzesDone.') === 0) q[k.slice('quizzesDone.'.length)] = u[k];
+    });
+    return q;
   }
   function subjectStats(u){
     var out = {};
     (u.lessonsOpened||[]).forEach(function(k){ var s = String(k).split(':')[0]; out[s] = out[s] || {lessons:0, scoreSum:0, scoreN:0}; out[s].lessons++; });
-    var q = u.quizzesDone || {};
+    var q = quizMap(u);
     Object.keys(q).forEach(function(k){
       var s = String(k).split(':')[0], v = q[k]||{};
       out[s] = out[s] || {lessons:0, scoreSum:0, scoreN:0};
@@ -137,16 +154,16 @@
       var detail = Object.keys(stats).map(function(s){
         var st = stats[s];
         var avg = st.scoreN ? Math.round(st.scoreSum/st.scoreN*100) + '%' : '—';
-        return '<div class="dline"><span>' + (SUBJ[s]||s) + '</span><span><b>' + st.lessons + '</b> محاضرة · كويزات <b>' + avg + '</b></span></div>';
+        return '<div class="dline"><span>' + esc(SUBJ[s]||s) + '</span><span><b>' + st.lessons + '</b> محاضرة · كويزات <b>' + avg + '</b></span></div>';
       }).join('') || '<div class="dline">لسه مفتحش حاجة</div>';
 
       return '<div class="row" data-i="' + i + '">' +
-        '<div class="top"><div><div class="nm">' + (u.name || 'بدون اسم') + '</div>' +
-        '<div class="cd">كود ' + (u.code || '—') + ' · آخر نشاط ' + fmtAgo(u.lastActive) + '</div></div>' +
+        '<div class="top"><div><div class="nm">' + esc(u.name || 'بدون اسم') + '</div>' +
+        '<div class="cd">كود ' + esc(u.code || '—') + ' · آخر نشاط ' + fmtAgo(u.lastActive) + '</div></div>' +
         '<span class="tag ' + tagCls + '">' + tagTxt + '</span></div>' +
         '<div class="meta"><span><b>' + lessons + '</b> محاضرة</span>' +
         '<span>كويزات: <b>' + (aq === null ? '—' : aq + '%') + '</b></span>' +
-        '<span>أضعف مادة: <b>' + (worst ? (SUBJ[worst.s]||worst.s) + ' (' + Math.round(worst.p*100) + '%)' : '—') + '</b></span></div>' +
+        '<span>أضعف مادة: <b>' + (worst ? esc(SUBJ[worst.s]||worst.s) + ' (' + Math.round(worst.p*100) + '%)' : '—') + '</b></span></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="detail">' + detail + '</div></div>';
     }).join('');
@@ -170,11 +187,33 @@
       .catch(function(e){ alert('حصلت مشكلة: ' + e.message); });
   };
 
+  function loadSugs(){
+    var box = document.getElementById('sugs');
+    box.innerHTML = '<div class="note">بنحمّل…</div>';
+    NTU.db.collection('suggestions').orderBy('at','desc').limit(50).get().then(function(snap){
+      var rows = [];
+      snap.forEach(function(d){ rows.push(d.data()); });
+      document.getElementById('subSug').textContent = rows.length ? rows.length + ' اقتراح' : 'مفيش اقتراحات لسه';
+      box.innerHTML = rows.length ? rows.map(function(r){
+        var d = r.at && r.at.toDate ? r.at.toDate().toLocaleString('ar-EG') : '';
+        var tag = r.status === 'done' ? 'ok' : 'warn';
+        return '<div class="row"><div class="top"><div><div class="nm">' + esc(r.kind||'اقتراح') + (r.subject? ' · '+esc(r.subject) : '') + '</div>' +
+          '<div class="cd">كود ' + esc(r.code||'—') + ' · ' + esc(d) + '</div></div>' +
+          '<span class="tag ' + tag + '">' + (r.status==='done'?'اتظبط':'جديد') + '</span></div>' +
+          '<div style="margin-top:8px;font-size:13.5px;line-height:1.75">' + esc(r.text||'') + '</div></div>';
+      }).join('') : '<div class="note">مفيش اقتراحات لسه.</div>';
+    }).catch(function(e){
+      box.innerHTML = '<div class="note">مش قادر أجيب الاقتراحات: ' + (e.code||e.message) + '</div>';
+    });
+  }
+  document.getElementById('reloadSug').onclick = loadSugs;
+
   NTU.auth.onAuthStateChanged(function(u){
     if(u && NTU.isAdminUser(u)){
       document.getElementById('gate').style.display = 'none';
       document.getElementById('app').style.display = '';
       load();
+      loadSugs();
     } else {
       document.getElementById('gate').style.display = '';
       document.getElementById('app').style.display = 'none';
@@ -183,4 +222,3 @@
 })();
 </script>
 </body></html>
-

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخص المادة — PP&C · NCTU</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B6CFF'/><text x='50' y='70' font-size='48' text-anchor='middle' fill='white' font-family='monospace'>P</text></svg>">
+<link rel="stylesheet" href="../assets/css/ppc.css">
+</head>
+<body>
+<header class="top noprint"><div class="wrap">
+  <a class="brand" href="ppc.html">PP&amp;C · NCTU<small>منصة الدفعة · NCTU</small></a>
+  <span class="spacer"></span>
+  <a class="btn" href="ppc.html">كل المحاضرات</a>
+</div></header>
+<main class="wrap" id="sum"></main>
+<footer class="site"><div class="wrap">ملخص مبني على ملخص الـ٦ صفحات وعلى المحاضرات الخمس · أرقام الصفحات من ملف الـ PDF</div></footer>
+<script src="../assets/js/ppc/summary.js"></script>
+<script>
+(function(){
+  var S = window.PPC_SUMMARY, root = document.getElementById('sum');
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var html = '<section class="hero"><h1>'+esc(S.title)+'</h1><p class="sub">'+esc(S.sub)+'</p></section>';
+  html += '<section class="card"><h2>مرجع سريع</h2><table class="cov"><thead><tr><th>الموضوع</th><th>الخلاصة</th></tr></thead><tbody>'+
+    S.quick.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td dir="auto">'+esc(r[1])+'</td></tr>'; }).join('')+'</tbody></table></section>';
+  S.sections.forEach(function(s){
+    html += '<section class="card"><h2>'+esc(s.n)+') '+esc(s.t)+'</h2><p class="sub">'+esc(s.src)+'</p><ul class="must">'+
+      s.items.map(function(i){ return '<li>'+esc(i)+'</li>'; }).join('')+'</ul></section>';
+  });
+  root.innerHTML = html;
+})();
+</script>
+</body></html>

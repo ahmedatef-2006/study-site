@@ -129,4 +129,14 @@ footer.site{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;colo
 .fg-box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
 .fg-tri{fill:color-mix(in srgb,var(--acc) 12%,var(--card));stroke:var(--acc);stroke-width:2}
 .fg-dot{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 4}
+@media(max-width:560px){
+  header.top .wrap{height:auto;min-height:52px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:8px}
+  .brand{font-size:13px;line-height:1.35;max-width:100%}
+  .brand small{font-size:10px}
+  header.top .btn{font-size:12px;padding:5px 9px}
+  .hero h1{font-size:22px}
+  .hero .sub{font-size:13px}
+  .legend{font-size:12px}
+  .bankbar .chip{font-size:12px;padding:5px 9px}
+}
 @media(max-width:700px){ .fg-svg{min-width:540px} .fig::after{content:"الشكل أوسع من الشاشة — اسحبه أفقيًا تشوفه كله";display:block;font-size:12px;color:var(--mut);margin-top:6px} }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأسايمنتين محلولين — PP&C · NCTU</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B6CFF'/><text x='50' y='70' font-size='48' text-anchor='middle' fill='white' font-family='monospace'>P</text></svg>">
+<link rel="stylesheet" href="../assets/css/ppc.css">
+</head>
+<body>
+<header class="top noprint"><div class="wrap">
+  <a class="brand" href="ppc.html">PP&amp;C · NCTU<small>منصة الدفعة · NCTU</small></a>
+  <span class="spacer"></span>
+  <a class="btn" href="ppc.html">كل المحاضرات</a>
+</div></header>
+<main class="wrap" id="assign"></main>
+<footer class="site"><div class="wrap">الحلول نموذجية للتدريب · اكتب تقريرك بكلامك واذكر المصادر · أرقام الصفحات من ملف الـ PDF</div></footer>
+<script src="../assets/js/ppc/assignments.js"></script>
+<script>
+(function(){
+  var A = window.PPC_ASSIGN, root = document.getElementById('assign');
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var html = '<section class="hero"><h1>الأسايمنتين محلولين</h1><p class="sub">'+esc(A.intro)+'</p>'+
+    '<div class="legend"><span>أسايمنت ١: LO1 · P1 P2 P3 M1 D1</span><span>أسايمنت ٢: LO2 + LO3 · P4–P9 M2 M3 D2 D3</span></div></section>';
+  A.blocks.forEach(function(b){
+    html += '<section class="card" id="'+b.id+'"><h2>'+esc(b.title)+'</h2><p class="sub">'+esc(b.meta)+'</p>'+
+      '<div class="warnbox"><b>السيناريو:</b> '+esc(b.scenario)+'</div>';
+    b.tasks.forEach(function(t){
+      html += '<div class="q"><div class="qh"><span class="tag">'+esc(t.code)+'</span><span class="pg">'+esc(t.pages)+'</span></div>'+
+        '<div><b>'+esc(t.q)+'</b></div>'+
+        '<details><summary>الإجابة النموذجية</summary><p>'+esc(t.answer)+'</p></details></div>';
+    });
+    (b.supplements||[]).forEach(function(s){
+      html += '<div class="q"><div class="qh"><span class="tag">إضافة</span></div><div><b>'+esc(s.title)+'</b></div>'+
+        '<div class="warnbox" style="margin-top:8px">'+esc(s.note)+'</div><p>'+esc(s.body)+'</p></div>';
+    });
+    html += '</section>';
+  });
+  root.innerHTML = html;
+})();
+</script>
+</body></html>

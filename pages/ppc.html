@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PP&C · NCTU — منصة الدفعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B6CFF'/><text x='50' y='70' font-size='48' text-anchor='middle' fill='white' font-family='monospace'>P</text></svg>">
+<link rel="stylesheet" href="../assets/css/ppc.css">
+</head>
+<body>
+<header class="top noprint"><div class="wrap">
+  <a class="brand" href="ppc.html">PP&amp;C · NCTU<small>منصة الدفعة · NCTU</small></a>
+  <span class="spacer"></span>
+  <a class="btn" href="../index.html">الرئيسية</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>الممارسة المهنية ومهارات التواصل — PP&amp;C</h1>
+    <p class="sub">خمس محاضرات: المهارات الوظيفية والتواصل · التواصل في العمل والفرق · العرض والتقديم · البحث والأخلاق المهنية · المشروع والتقييم. كل محاضرة فيها شرح مفهوم مفهوم بالمصري، جدول تغطية بأرقام صفحات ملف الدكتور، ٣٠ سؤال اختيار، و٥ أسئلة كتابة، وحل الأسايمنتات.</p>
+    <p><a class="btn" href="ppc-exam.html">ليلة الامتحان</a> <a class="btn" href="ppc-last.html">آخر ساعة</a></p>
+  </section>
+  <section class="card">
+    <h2>المحاضرات</h2>
+    <div class="hub" id="hub"></div>
+  </section>
+  <section class="card">
+    <h2>ملفات مساندة</h2>
+    <div class="hub">
+      <a class="card" href="ppc-summary.html"><div class="n">ملخص</div><b>ملخص المادة (٦ صفحات)</b><p class="sub">خلاصة المحاضرات الخمس في صفحة واحدة</p></a>
+      <a class="card" href="ppc-assignments.html"><div class="n">أسايمنتات</div><b>الأسايمنتين محلولين</b><p class="sub">Assignment 1 (LO1) وAssignment 2 (LO2)</p></a>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">الشرح من إعدادنا وملفات الدكتور هي المرجع · أرقام الصفحات من ملف الـ PDF</div></footer>
+<script src="../assets/js/ppc/lec-01.js"></script>
+<script src="../assets/js/ppc/lec-02.js"></script>
+<script src="../assets/js/ppc/lec-03.js"></script>
+<script src="../assets/js/ppc/lec-04.js"></script>
+<script src="../assets/js/ppc/lec-05.js"></script>
+<script>
+(function(){
+  var hub = document.getElementById('hub'), D = window.PPC || {};
+  Object.keys(D).sort().forEach(function(n){
+    var L = D[n], a = document.createElement('a');
+    a.className = 'card'; a.href = 'ppc-'+n+'.html';
+    a.innerHTML = '<div class="n">المحاضرة '+n+'</div><b>'+L.title+'</b><p class="sub">'+(L.coverage||[]).length+' هدف · '+(L.mcq||[]).length+' سؤال · '+(L.written||[]).length+' كتابة</p>';
+    hub.appendChild(a);
+  });
+})();
+</script>
+</body></html>

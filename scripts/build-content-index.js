@@ -69,6 +69,22 @@ const JSON_BANKS = [
   { file: 'assets/js/math/bank.js', global: 'MATH_BANK', subject: 'math', kind: 'qa', src: 'mathbank' }
 ];
 
+/* ---------- قرارات الأسئلة المتشابهة (مراجعة سؤالًا بسؤال) ----------
+   البصمة بتقارن نص السؤال بس. القايمة دي للأسئلة اللي نصها متطابق لكنها أسئلة مختلفة فعلًا
+   (الفرق في العملية الرياضية أو في القطعة أو في الجملة اللي بيتسأل عنها)، فبتتحسب منفصلة.
+   أي زوج مش في القايمة بيتحسب مرة واحدة لأنه نفس السؤال بصياغة تانية. */
+const KEEP_SEPARATE = {
+  'math/09#5|math/09#8': 'جمع مقابل ضرب: (2+3i)+(1−4i) مش (2+3i)(1−4i)',
+  'math/guide-07#11|math/guide-07#12': 'Δ₁ مقابل Δ₂ — قيم مختلفة',
+  'math/guide-09#8|math/guide-09#9': 'z+z̄ مقابل z−z̄ — ناتج مختلف',
+  'math/guide-09#4|math/guide-09#11': 'i² مقابل i³ — ناتج مختلف',
+  'math/09#5|math/guide-09#14': '(2+3i)+(1−4i) مقابل (2+3i)(1+4i) — سؤال مختلف',
+  'english/exam-bank#20|english/exam-bank#23': 'نفس الصيغة «Choose the correct sentence» لجملتين مختلفتين',
+  'english/reading-r2#2|english/reading-r5#2': '«The passage is mainly about» لقطعتين مختلفتين',
+  'english/exam-bank#14|english/reading-r5#5': '«most academic» على جمل مختلفة',
+  'english/reading-r3#5|english/reading-r6#5': '«nonacademic» على جمل مختلفة'
+};
+
 /* ---------- توحيد نص السؤال للمقارنة ---------- */
 function norm(t) {
   return String(t == null ? '' : t)
@@ -129,6 +145,7 @@ function build() {
   const out = { subjects: {}, totals: {}, duplicates: [] };
   const seenQ = new Map();
   out.typeConflicts = out.typeConflicts || [];
+  out.keptSeparate = out.keptSeparate || [];
   out.duplicatesExact = out.duplicatesExact || [];          // نسخة مطابقة: نفس النص + نفس الإجابة
   const totals = {
     subjects: 0, files: 0, lectures: 0, tutorials: 0, labs: 0, sheets: 0, summaries: 0, other: 0,
@@ -153,6 +170,24 @@ function build() {
     const sig = optSig(q);
     if (seenQ.has(k)) {
       const prev = seenQ.get(k);
+      /* زوج مختلف فعلًا: يتحسب سؤال جديد ويسجّل في keptSeparate بسبب */
+      const pairKey = prev.where + '|' + where;
+      if (KEEP_SEPARATE[pairKey] || KEEP_SEPARATE[where + '|' + prev.where]) {
+        out.keptSeparate = out.keptSeparate || [];
+        out.keptSeparate.push({ subject, first: prev.where, again: where, reason: KEEP_SEPARATE[pairKey] || KEEP_SEPARATE[where + '|' + prev.where], text: String(text).slice(0, 90) });
+        seenQ.set(k + '\u0002' + where, { where, kind, sig });
+        if (bucket) {
+          const t2 = kind === 'tf' ? 'tf' : (kind === 'written' || kind === 'short') ? 'written' : kind === 'qa' ? 'qa' : 'mcq';
+          if (t2 === 'tf') bucket.uniqueTf++;
+          else if (t2 === 'written') bucket.uniqueWritten++;
+          else if (t2 === 'qa') bucket.uniqueQa++;
+          else bucket.uniqueMcq++;
+          if (kind === 'short') bucket.uniqueShort++;
+          const bs = bucket.sources[src || 'other'] = bucket.sources[src || 'other'] || { mcq: 0, tf: 0, written: 0, qa: 0 };
+          bs[t2]++;
+        }
+        return true;
+      }
       /* نفس السؤال بنوعين مختلفين = عدّ مزدوج محتمل — بنسجّله ونحسبه مرة واحدة بالنوع الأول */
       if (prev.kind !== kind) {
         out.typeConflicts.push({ subject, text: String(text).slice(0, 90), first: prev.where, firstKind: prev.kind, again: where, againKind: kind });
@@ -306,6 +341,38 @@ function build() {
     for (const k of Object.keys(c)) if (k in totals) totals[k] += c[k];
   }
 
+  /* ---------- أسئلة المحاكاة المتخصصة (نفس قواعد صفحات exam-english/exam-programming) ----------
+     بنحسبها هنا عشان الرئيسية وخطة المذاكرة يعرضوا نفس رقم الصفحة، مش رقم تاني. */
+  const S2 = S;
+  function simPool(list, filter) {
+    const seen = new Set();
+    let n = 0;
+    list.forEach((q) => {
+      if (!q || !q.q || !Array.isArray(q.o) || q.o.length < 2 || typeof q.a !== 'number') return;
+      if (q.o.some((o) => !String(o == null ? '' : o).trim())) return;
+      if (filter && !filter(q)) return;
+      const k = norm(q.q);
+      if (!k || seen.has(k)) return;
+      seen.add(k); n++;
+    });
+    return n;
+  }
+  out.sim = {};
+  {
+    const E = S.EN || {};
+    const enList = [];
+    ((S.QUIZZES || {}).english || {})['12'] && ((S.QUIZZES || {}).english || {})['12'].forEach((q) => enList.push(q));
+    (E.reading || []).forEach((r) => (r.qs || []).forEach((q) => enList.push(q)));
+    (E.examBank || []).forEach((q) => { if (String(q.type || '').toLowerCase() === 'tf' || /^true or false/i.test(String(q.q || ''))) enList.push(q); });
+    out.sim.english = { draw: 60, minutes: 60, pool: simPool(enList) };
+    const prList = [];
+    const QB = (S.QUIZZES || {}).programming || {};
+    Object.keys(QB).sort().forEach((l) => (QB[l] || []).forEach((q) => { if (q && q.t !== 'short') prList.push(q); }));
+    Object.keys(S.PROG || {}).sort().forEach((n) => (S.PROG[n].mcq || []).forEach((q) => prList.push(q)));
+    out.sim.programming = { draw: 40, minutes: 60, pool: simPool(prList) };
+  }
+  totals.sim = out.sim;
+
   totals.uniqueMcq = 0; totals.uniqueTf = 0; totals.uniqueWritten = 0; totals.uniqueShort = 0; totals.uniqueQa = 0; totals.sources = {};
   Object.values(out.subjects).forEach((s) => {
     totals.uniqueMcq += s.questions.mcq; totals.uniqueTf += s.questions.tf; totals.uniqueWritten += s.questions.written;
@@ -320,6 +387,7 @@ function build() {
   totals.typeConflicts = (out.typeConflicts || []).length;
   totals.duplicates = (out.duplicates || []).length;
   totals.duplicatesExact = (out.duplicatesExact || []).length;
+  totals.keptSeparate = (out.keptSeparate || []).length;
   out.totals = totals;
   return out;
 }

@@ -14,6 +14,7 @@
   var NAV = [
     { id: 'home', label: 'الرئيسية', href: 'index.html' },
     { id: 'subjects', label: 'المواد', href: 'index.html#subjects' },
+    { id: 'mystudy', label: 'مذاكرتي', href: 'pages/my-study.html' },
     { id: 'plan', label: 'خطة المذاكرة', href: 'pages/plan.html' },
     { id: 'exams', label: 'الامتحانات', href: 'pages/exams.html' },
     { id: 'review', label: 'مراجعة أخطائي', href: 'pages/review.html' }
@@ -186,8 +187,16 @@
     it: 'pages/it-last.html', ppcs: 'pages/ppc-last.html',
     data: 'pages/data-exam.html', math: 'pages/math-exam.html'
   };
-  /* عدد الأسئلة اللي المحاكاة المتخصصة بتسحبها فعلًا من بنك المادة */
-  var SIM_DRAW = { english: 60, programming: 40 };
+  function lastHourHref(sid) {
+    var pg = LASTHOUR[sid];
+    return pg ? (IN_PAGES ? '' : 'pages/') + pg.replace(/^pages\//, '') : null;
+  }
+
+  /* أرقام المحاكاة المتخصصة: بتتولد في content-index (نفس قواعد صفحات المحاكاة) */
+  function simInfo(sid) {
+    var idx = contentIndex();
+    return (idx && idx.sim && idx.sim[sid]) ? idx.sim[sid] : null;
+  }
 
   /* صفحات الدليل المتخصص لكل مادة (لو موجودة) */
   var GUIDE_HUB = { programming: 'pages/prog.html', it: 'pages/it-guide.html', data: 'pages/data-guide.html' };
@@ -272,7 +281,8 @@
         guideHub: GUIDE_HUB[s.id] || null,
         pdfBankHref: PDF_BANK[s.id] || null,
         mock: counts.quizBanks ? { questions: counts.quizMcq + counts.quizWritten } : null,
-        mockDraw: SIM_DRAW[s.id] || null,
+        mockDraw: (simInfo(s.id) || {}).draw || null,
+        mockPool: (simInfo(s.id) || {}).pool || null,
         night: NIGHT[s.id] || null,
         lastHour: LASTHOUR[s.id] || null,
         lastHourIsNight: LASTHOUR[s.id] === NIGHT[s.id],
@@ -395,6 +405,37 @@
   function todayTasks(limit) {
     var tasks = [], next = nextExam();
     var rev = reviewStats();
+
+    /* يوم الامتحان: مراجعة قصيرة + أخطاء سابقة، والمحاكاة الطويلة اختيارية */
+    if (next && daysTo(next.date) === 0) {
+      var sx = build().subjects.filter(function (x) { return x.id === next.subject; })[0];
+      if (sx) {
+        if (rev.pending) {
+          tasks.push({
+            id: 'review|wrong', kind: 'review', accent: '#FFB020',
+            title: 'راجع أخطاءك قبل الامتحان',
+            sub: (rev.pending === 1 ? 'سؤال واحد غلطت فيه' : rev.pending + ' سؤال غلطت فيهم') + ' · ١٥ دقيقة مراجعة هادية',
+            minutes: 15, href: (IN_PAGES ? '' : 'pages/') + 'review.html', cta: 'افتح المراجعة'
+          });
+        }
+        tasks.push({
+          id: 'lasthour|' + sx.id, kind: 'summary', accent: sx.accent,
+          title: (sx.lastHourIsNight ? 'مراجعة ليلة الامتحان — ' : 'ملخص آخر ساعة — ') + sx.name,
+          sub: 'قراءة سريعة بس، مفيش محتوى جديد · ٢٠ دقيقة',
+          minutes: 20, href: lastHourHref(sx.id), cta: 'افتح الملخص'
+        });
+        if (sx.mock) {
+          var drawn2 = sx.mockDraw || Math.min(30, sx.mock.questions);
+          tasks.push({
+            id: 'mock|' + sx.id, kind: 'mock', accent: sx.accent, optional: true,
+            title: 'محاكاة قصيرة (اختياري) — ' + sx.name,
+            sub: drawn2 + ' سؤال من ' + (sx.mockPool || sx.mock.questions) + ' متاح · لو عندك وقت زيادة بس',
+            minutes: 25, href: simHref(sx.id), cta: 'ابدأ المحاكاة'
+          });
+        }
+        return limit ? tasks.slice(0, limit) : tasks;
+      }
+    }
     if (rev.pending) {
       tasks.push({
         id: 'review|wrong', kind: 'review', accent: '#FFB020',
@@ -425,7 +466,7 @@
           tasks.push({
             id: 'mock|' + s.id, kind: 'mock', accent: s.accent,
             title: 'محاكاة الفاينل — ' + s.name,
-            sub: drawn + ' سؤال من بنك المادة (' + s.mock.questions + ' متاح) · إعدادات تدريبية',
+            sub: drawn + ' سؤال من ' + (s.mockPool || s.mock.questions) + ' متاح للمحاكاة · إعدادات تدريبية',
             minutes: 40, href: simHref(s.id), cta: 'ابدأ المحاكاة'
           });
         }
@@ -501,7 +542,7 @@
     daysTo: daysTo, fmtDate: fmtDate, fmtTime: fmtTime, humanLeft: humanLeft,
     build: build, updates: updates,
     subjectHref: subjectHref, lessonHref: lessonHref, quizHref: quizHref, examHref: examHref, simHref: simHref, fileUrl: fileUrl,
-    lastHourHref: function (sid) { return LASTHOUR[sid] || null; },
+    lastHourHref: lastHourHref,
     KIND_LABEL: KIND_LABEL,
     study: {
       stateOf: stateOf, quizResult: quizResult, readAt: readAt, reviewCount: reviewCount,

@@ -636,20 +636,20 @@ window.CONTENT_INDEX = {
     "pdfBank": 0,
     "englishBank": 0,
     "mathBank": 157,
-    "uniqueMcq": 361,
+    "uniqueMcq": 366,
     "uniqueTf": 1,
     "uniqueWritten": 45,
     "uniqueShort": 0,
     "uniqueQa": 157,
     "sources": {
      "quizzes": {
-      "mcq": 99,
+      "mcq": 100,
       "tf": 1,
       "written": 0,
       "qa": 0
      },
      "guide": {
-      "mcq": 262,
+      "mcq": 266,
       "tf": 0,
       "written": 45,
       "qa": 0
@@ -663,8 +663,8 @@ window.CONTENT_INDEX = {
     }
    },
    "questions": {
-    "total": 564,
-    "mcq": 361,
+    "total": 569,
+    "mcq": 366,
     "tf": 1,
     "written": 45,
     "short": 0,
@@ -875,7 +875,7 @@ window.CONTENT_INDEX = {
     "pdfBank": 0,
     "englishBank": 138,
     "mathBank": 0,
-    "uniqueMcq": 238,
+    "uniqueMcq": 242,
     "uniqueTf": 25,
     "uniqueWritten": 1,
     "uniqueShort": 1,
@@ -888,7 +888,7 @@ window.CONTENT_INDEX = {
       "qa": 0
      },
      "english": {
-      "mcq": 104,
+      "mcq": 108,
       "tf": 25,
       "written": 0,
       "qa": 0
@@ -896,8 +896,8 @@ window.CONTENT_INDEX = {
     }
    },
    "questions": {
-    "total": 264,
-    "mcq": 238,
+    "total": 268,
+    "mcq": 242,
     "tf": 25,
     "written": 1,
     "short": 1,
@@ -1062,20 +1062,32 @@ window.CONTENT_INDEX = {
   "pdfBank": 120,
   "englishBank": 138,
   "mathBank": 157,
-  "uniqueMcq": 1809,
+  "uniqueMcq": 1818,
   "uniqueTf": 30,
   "uniqueWritten": 188,
   "uniqueQa": 157,
+  "sim": {
+   "english": {
+    "draw": 60,
+    "minutes": 60,
+    "pool": 119
+   },
+   "programming": {
+    "draw": 40,
+    "minutes": 60,
+    "pool": 311
+   }
+  },
   "uniqueShort": 3,
   "sources": {
    "quizzes": {
-    "mcq": 491,
+    "mcq": 492,
     "tf": 5,
     "written": 3,
     "qa": 0
    },
    "guide": {
-    "mcq": 1094,
+    "mcq": 1098,
     "tf": 0,
     "written": 185,
     "qa": 0
@@ -1093,16 +1105,17 @@ window.CONTENT_INDEX = {
     "qa": 157
    },
    "english": {
-    "mcq": 104,
+    "mcq": 108,
     "tf": 25,
     "written": 0,
     "qa": 0
    }
   },
-  "questions": 2184,
+  "questions": 2193,
   "typeConflicts": 0,
-  "duplicates": 21,
-  "duplicatesExact": 10
+  "duplicates": 12,
+  "duplicatesExact": 10,
+  "keptSeparate": 9
  },
  "duplicates": [
   {
@@ -1176,56 +1189,6 @@ window.CONTENT_INDEX = {
    "text": "الـ Byte بيساوي كام بت؟"
   },
   {
-   "subject": "math",
-   "first": "math/09#5",
-   "again": "math/09#8",
-   "kind": "mcq",
-   "sameOpts": false,
-   "sameAns": false,
-   "sameCount": true,
-   "text": "(2 + 3i)(1 − 4i)؟"
-  },
-  {
-   "subject": "math",
-   "first": "math/guide-07#11",
-   "again": "math/guide-07#12",
-   "kind": "mcq",
-   "sameOpts": false,
-   "sameAns": false,
-   "sameCount": true,
-   "text": "بنفس النظام، قيمة Δ₂؟"
-  },
-  {
-   "subject": "math",
-   "first": "math/guide-09#8",
-   "again": "math/guide-09#9",
-   "kind": "mcq",
-   "sameOpts": true,
-   "sameAns": false,
-   "sameCount": true,
-   "text": "إيه z − z̄؟"
-  },
-  {
-   "subject": "math",
-   "first": "math/guide-09#4",
-   "again": "math/guide-09#11",
-   "kind": "mcq",
-   "sameOpts": true,
-   "sameAns": false,
-   "sameCount": true,
-   "text": "i³ بيساوي إيه؟"
-  },
-  {
-   "subject": "math",
-   "first": "math/09#5",
-   "again": "math/guide-09#14",
-   "kind": "mcq",
-   "sameOpts": false,
-   "sameAns": false,
-   "sameCount": true,
-   "text": "(2+3i)(1+4i)؟"
-  },
-  {
    "subject": "english",
    "first": "english/08#2",
    "again": "english/12#42",
@@ -1244,16 +1207,6 @@ window.CONTENT_INDEX = {
    "sameAns": false,
    "sameCount": true,
    "text": "operating system = ؟"
-  },
-  {
-   "subject": "english",
-   "first": "english/exam-bank#20",
-   "again": "english/exam-bank#23",
-   "kind": "mcq",
-   "sameOpts": false,
-   "sameAns": false,
-   "sameCount": true,
-   "text": "Choose the correct sentence."
   },
   {
    "subject": "english",
@@ -1284,39 +1237,74 @@ window.CONTENT_INDEX = {
    "sameAns": true,
    "sameCount": false,
    "text": "True or false: «The researchers repeated the experiment again» is nonacademic because of «"
+  }
+ ],
+ "typeConflicts": [],
+ "keptSeparate": [
+  {
+   "subject": "math",
+   "first": "math/09#5",
+   "again": "math/09#8",
+   "reason": "جمع مقابل ضرب: (2+3i)+(1−4i) مش (2+3i)(1−4i)",
+   "text": "(2 + 3i)(1 − 4i)؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-07#11",
+   "again": "math/guide-07#12",
+   "reason": "Δ₁ مقابل Δ₂ — قيم مختلفة",
+   "text": "بنفس النظام، قيمة Δ₂؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-09#8",
+   "again": "math/guide-09#9",
+   "reason": "z+z̄ مقابل z−z̄ — ناتج مختلف",
+   "text": "إيه z − z̄؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/guide-09#4",
+   "again": "math/guide-09#11",
+   "reason": "i² مقابل i³ — ناتج مختلف",
+   "text": "i³ بيساوي إيه؟"
+  },
+  {
+   "subject": "math",
+   "first": "math/09#5",
+   "again": "math/guide-09#14",
+   "reason": "(2+3i)+(1−4i) مقابل (2+3i)(1+4i) — سؤال مختلف",
+   "text": "(2+3i)(1+4i)؟"
+  },
+  {
+   "subject": "english",
+   "first": "english/exam-bank#20",
+   "again": "english/exam-bank#23",
+   "reason": "نفس الصيغة «Choose the correct sentence» لجملتين مختلفتين",
+   "text": "Choose the correct sentence."
   },
   {
    "subject": "english",
    "first": "english/reading-r2#2",
    "again": "english/reading-r5#2",
-   "kind": "mcq",
-   "sameOpts": false,
-   "sameAns": false,
-   "sameCount": true,
+   "reason": "«The passage is mainly about» لقطعتين مختلفتين",
    "text": "The passage is mainly about…"
   },
   {
    "subject": "english",
    "first": "english/exam-bank#14",
    "again": "english/reading-r5#5",
-   "kind": "mcq",
-   "sameOpts": false,
-   "sameAns": false,
-   "sameCount": true,
+   "reason": "«most academic» على جمل مختلفة",
    "text": "Which sentence is the most academic?"
   },
   {
    "subject": "english",
    "first": "english/reading-r3#5",
    "again": "english/reading-r6#5",
-   "kind": "mcq",
-   "sameOpts": false,
-   "sameAns": false,
-   "sameCount": true,
+   "reason": "«nonacademic» على جمل مختلفة",
    "text": "Which sentence is nonacademic?"
   }
  ],
- "typeConflicts": [],
  "duplicatesExact": [
   {
    "subject": "programming",
@@ -1418,5 +1406,17 @@ window.CONTENT_INDEX = {
    "sameCount": true,
    "text": "General AI is expected to…"
   }
- ]
+ ],
+ "sim": {
+  "english": {
+   "draw": 60,
+   "minutes": 60,
+   "pool": 119
+  },
+  "programming": {
+   "draw": 40,
+   "minutes": 60,
+   "pool": 311
+  }
+ }
 };

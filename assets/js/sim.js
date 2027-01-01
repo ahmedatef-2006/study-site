@@ -253,6 +253,12 @@
     st.usedSec = Math.min(cfg.minutes * 60, Math.round((Date.now() - st.startedAt) / 1000));
     st.byLec = byLec; st.byTopic = byTopic;
     save();
+    try {
+      var log = LS.get('simlog', []) || [];
+      log.push({ sid: cfg.sid, score: right, total: n, at: Date.now(), sec: st.usedSec });
+      if (log.length > 60) log = log.slice(-60);
+      LS.set('simlog', log);
+    } catch (e) {}
     results();
   }
   function recordWrong(q) {

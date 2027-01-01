@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>خطة المذاكرة — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=14">
+<link rel="stylesheet" href="../assets/css/app.css?v=15">
 <style>
 .today{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:18px}
@@ -32,6 +32,7 @@
 .budget button{font-family:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;
  border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
 .budget button.on{border-color:var(--brand);color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,transparent)}
+.opt-tag{font-size:10.5px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted);margin-inline-start:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -78,9 +79,9 @@
 <script src="../assets/js/data.js?v=12"></script>
 <script src="../assets/js/quizzes.js?v=15"></script>
 <script src="../assets/js/lessons.js?v=11"></script>
-<script src="../assets/js/content-index.js?v=3"></script>
-<script src="../assets/js/site.js?v=7"></script>
-<script src="../assets/js/app.js?v=19"></script>
+<script src="../assets/js/content-index.js?v=4"></script>
+<script src="../assets/js/site.js?v=8"></script>
+<script src="../assets/js/app.js?v=20"></script>
 <script>
 (function(){
   var today=new Date();
@@ -95,14 +96,25 @@
   var totalMin=tasks.reduce(function(a,t){return a+(t.minutes||0)},0);
   document.getElementById('todayTotal').textContent=tasks.length+' مهمة · حوالي '+Math.round(totalMin/5)*5+' دقيقة مذاكرة';
 
-  /* فلتر الوقت: بياخد المهام بالترتيب لحد ما الميزانية تخلص */
+  /* فلتر الوقت: المهام بالترتيب لحد ما الميزانية تخلص، والمهمة الطويلة بتتقسّم جزء قابل للتنفيذ */
   var budget=0;
   function fit(list){
     if(!budget) return list;
-    var out=[], sum=0;
+    var out=[], left=budget;
     list.forEach(function(t){
       var m=t.minutes||0;
-      if(!out.length || sum+m<=budget){ out.push(t); sum+=m; }
+      if(left<=0) return;
+      if(m<=left){ out.push(t); left-=m; return; }
+      if(left>=5){
+        var part={};
+        for(var k in t) part[k]=t[k];
+        part.minutes=left;
+        part.partial=true;
+        part.id=t.id+'|part'+left;
+        part.title='جزء من: '+t.title;
+        part.sub=(t.sub||'')+' · أول '+left+' دقيقة من '+m;
+        out.push(part); left=0;
+      }
     });
     return out;
   }
@@ -110,8 +122,9 @@
   function render(){
     var box=document.getElementById('tasks');
     var shown=fit(tasks);
+    var shownMin=shown.reduce(function(a,t){return a+(t.minutes||0);},0);
     document.getElementById('todayTotal').textContent=budget
-      ? (shown.length+' مهمة في حدود '+budget+' دقيقة · من أصل '+tasks.length+' مهمة النهاردة')
+      ? (shown.length+' مهمة · '+shownMin+' دقيقة من أصل '+budget+' · (النهاردة كله '+tasks.length+' مهمة)')
       : (tasks.length+' مهمة · حوالي '+Math.round(totalMin/5)*5+' دقيقة مذاكرة');
     var doneCount=shown.filter(function(t){return state[t.id]}).length;
     document.getElementById('todayCount').textContent=doneCount+' من '+shown.length+' خلصوا';
@@ -125,7 +138,7 @@
         (t.quizHref?'<a href="'+t.quizHref+'">اختبر نفسك</a>':'')+'</div>';
       return '<div class="todo'+(isDone?' done':'')+'" data-id="'+t.id+'">'+
         '<input type="checkbox" '+(isDone?'checked':'')+' aria-label="خلصت المهمة">'+
-        '<div class="t-body"><span class="t-title">'+t.title+'</span>'+
+        '<div class="t-body"><span class="t-title">'+t.title+(t.optional?' <span class="opt-tag">اختياري</span>':'')+(t.partial?' <span class="opt-tag">جزء</span>':'')+'</span>'+
         '<span class="t-sub">'+t.sub+'</span>'+acts+'</div></div>';
     }).join('')||'<div class="note">مفيش مهام دلوقتي — افتح أي مادة وابدأ من أول محاضرة.</div>';
     box.querySelectorAll('.todo input').forEach(function(cb){

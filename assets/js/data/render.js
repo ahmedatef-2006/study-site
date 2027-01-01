@@ -210,6 +210,29 @@
 
   root.innerHTML = head()+coverage()+concepts()+mcq()+written()+drills()+minute()+nav2();
 
+  /* ---------- تسجيل التقدم والأخطاء (نفس مفاتيح الموقع: read · rev) ---------- */
+  var SID = 'data';
+  function lsGet(k, d){ try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  (function markRead(){
+    var r = lsGet('read', {}) || {};
+    r[SID] = r[SID] || {};
+    if(!r[SID][n]) { r[SID][n] = Date.now(); lsSet('read', r); }
+  })();
+  function recordAnswer(qi, k, q){
+    try{
+      var key = SID + '|' + n + '|' + qi;
+      var rv = lsGet('rev', {}) || {};
+      if(k === q.a){
+        if(rv[key]){ rv[key].right = (rv[key].right || 0) + 1; rv[key].t = Date.now(); lsSet('rev', rv); }
+      } else {
+        rv[key] = rv[key] || { s: SID, l: n, i: qi, right: 0, t: Date.now() };
+        rv[key].right = 0; rv[key].t = Date.now();
+        lsSet('rev', rv);
+      }
+    }catch(e){}
+  }
+
   /* ---------- التفاعل ---------- */
   var answered = {};
   root.querySelectorAll('.opt').forEach(function(b){
@@ -223,6 +246,7 @@
         if(+o.getAttribute('data-k') === q.a) o.classList.add('correct');
         else if(+o.getAttribute('data-k') === k) o.classList.add('wrong');
       });
+      recordAnswer(qi, k, q);
       var e = document.getElementById('e'+qi);
       e.className = 'exp on';
       e.innerHTML = '<b>'+(k===q.a?'صح ✓':'الإجابة الصح: '+esc(q.o[q.a]))+'</b><br>'+rich(q.w||'')+

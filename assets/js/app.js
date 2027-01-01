@@ -382,7 +382,7 @@ function renderSubject(){
         <div class="bank-list">${rows}${none}</div></div>`;
     },
     mock:()=>`<div class="panel"><h3>امتحان تجريبي — ${s.name}</h3>
-      <p class="hint">${s.mock?(s.mockDraw?('المحاكاة بتسحب '+s.mockDraw+' سؤال من '+s.mock.questions+' سؤال متاح في بنك المادة'):('المحاكاة بتسحب من '+s.mock.questions+' سؤال في بنك المادة'))+('، بمؤقت، والإجابة بتتصحح في الآخر.'):'لسه مفيش أسئلة كفاية لامتحان تجريبي.'}</p>
+      <p class="hint">${s.mock?(s.mockDraw?('المحاكاة بتسحب '+s.mockDraw+' سؤال من '+s.mockPool+' سؤال مؤهل للمحاكاة في المادة'):('المحاكاة بتسحب من '+s.mock.questions+' سؤال في بنك المادة'))+('، بمؤقت، والإجابة بتتصحح في الآخر.'):'لسه مفيش أسئلة كفاية لامتحان تجريبي.'}</p>
       <div class="note">إعدادات المحاكاة: أسئلة من بنك المحاضرات، مدة ٤٥ دقيقة، تصحيح تلقائي للاختيار من متعدد.
         توزيع الدرجات الرسمي للمادة مش مؤكد — دي محاكاة تدريبية.</div>
       <div class="hero-actions">${s.mock?`<a class="btn btn-primary" href="${HUB.simHref(sid)}">ابدأ المحاكاة</a>`:''}

@@ -11,7 +11,15 @@
   function esc(s){
     return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function pg(x){ return x ? '<span class="pg">'+esc(x)+'</span>' : ''; }
+  /* رقم الصفحة: نفصل «ص.» ونلف الأرقام في عزل LTR عشان النطاق 30–39 مايتقلبش في RTL */
+  function pg(x){
+    if(!x) return '';
+    var t = String(x), m = t.match(/^(\S+)\s+(.+)$/);
+    if(m && /^[0-9\u0660-\u0669\u2013\-\u060C,\s]+$/.test(m[2])){
+      return '<span class="pg">'+esc(m[1])+' <span dir="ltr" style="unicode-bidi:isolate">'+esc(m[2])+'</span></span>';
+    }
+    return '<span class="pg">'+esc(t)+'</span>';
+  }
   function cell(x){ x = String(x==null?'':x); return /^[A-Za-z0-9]/.test(x) ? '<span dir="ltr" style="unicode-bidi:embed">'+esc(x)+'</span>' : esc(x); }
   /* يلف قطع الكود القصيرة جوه النص العربي باتجاه LTR عشان تتعرض صح */
   function rich(text){
@@ -78,6 +86,15 @@
   }
 
   /* ---------- الشرح ---------- */
+  function figHtml(id){
+    var F = (window.PROG_FIGS||{})[id]; if(!F) return '';
+    return '<figure class="fig" id="fig-'+esc(id)+'">'+
+      '<div class="fig-head"><b>'+esc(F.t||'')+'</b>'+pg(F.p)+'</div>'+
+      '<div class="fig-body">'+(F.svg||'')+'</div>'+
+      (F.cap?'<figcaption>'+rich(F.cap)+'</figcaption>':'')+
+    '</figure>';
+  }
+
   function concepts(){
     if(!L.concepts || !L.concepts.length) return '';
     var body = L.concepts.map(function(c,i){
@@ -96,6 +113,7 @@
         (c.code?'<pre><code>'+esc(c.code)+'</code></pre>':'')+
         (c.out?'<div class="out">'+esc(c.out)+'</div>':'')+
         trace+
+        ((c.figs&&c.figs.length)?c.figs.map(figHtml).join(''):(c.fig?figHtml(c.fig):''))+
         (c.note?'<p class="sub">'+rich(c.note)+'</p>':'')+
         (c.mistake?'<div class="warnbox"><b>الغلطة المشهورة:</b> '+rich(c.mistake)+'</div>':'')+
       '</div>';

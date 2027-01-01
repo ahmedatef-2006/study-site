@@ -106,3 +106,27 @@ footer.site{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;colo
   pre,.out{background:#f5f5f5;color:#000;border-color:#ccc}
   a{color:#000;text-decoration:none}
 }
+
+/* ===== الرسومات (SVG) ===== */
+.fig{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:12px}
+.fig-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
+.fig-body{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;direction:ltr}
+.fig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.85}
+.fg-svg{width:100%;max-width:760px;margin:0 auto;height:auto;display:block;direction:ltr}
+.fg-shape{fill:var(--card);stroke:var(--acc);stroke-width:2}
+.fg-shape.start{fill:color-mix(in srgb,var(--ok) 16%,var(--card));stroke:var(--ok)}
+.fg-shape.io{fill:color-mix(in srgb,var(--acc) 14%,var(--card));stroke:var(--acc)}
+.fg-shape.proc{fill:var(--card);stroke:var(--acc)}
+.fg-shape.dec{fill:color-mix(in srgb,var(--warn) 16%,var(--card));stroke:var(--warn)}
+.fg-shape.conn{fill:var(--card);stroke:var(--mut)}
+.fg-t{fill:var(--txt);font:600 14px "Segoe UI",system-ui,sans-serif}
+.fg-h{fill:var(--txt);font:700 17px "Segoe UI",system-ui,sans-serif}
+.fg-sub{fill:var(--mut);font:500 12.5px "Segoe UI",system-ui,sans-serif}
+.fg-lbl{fill:var(--mut);font:600 12px "Segoe UI",system-ui,sans-serif}
+.fg-a{stroke:var(--mut);stroke-width:2;fill:none;stroke-linejoin:round}
+.fg-arrowhead{fill:var(--mut)}
+.fg-div{stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 5}
+.fg-box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.fg-tri{fill:color-mix(in srgb,var(--acc) 12%,var(--card));stroke:var(--acc);stroke-width:2}
+.fg-dot{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 4}
+@media(max-width:700px){ .fg-svg{min-width:540px} .fig::after{content:"الشكل أوسع من الشاشة — اسحبه أفقيًا تشوفه كله";display:block;font-size:12px;color:var(--mut);margin-top:6px} }

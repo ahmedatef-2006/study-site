@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT Essentials ICT 112 — الشرح والأسئلة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23FFA93C'/><text x='50' y='70' font-size='48' text-anchor='middle' fill='white' font-family='monospace'>IT</text></svg>">
+<link rel="stylesheet" href="../assets/css/it.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">منصة الدفعة<small>AI &amp; Data · NCTU</small></a>
+  <span class="spacer"></span>
+  <a class="btn" href="../pages/it.html">ملفات المادة</a>
+  <button class="btn" id="themeBtn">وضع نهاري/ليلي</button>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="sub">ICT 112 · IT Essentials</div>
+    <h1>IT Essentials: شرح مبسّط وأسئلة لكل محاضرة</h1>
+    <p class="sub">كل محاضرة فيها: جدول تغطية لكل هدف في ملف الدكتور، شرح مفهوم مفهوم بالعامية مع مثال وجدول، ٣٠ سؤال اختيار من متعدد بتفسير ورقم صفحة، ٥ أسئلة كتابة بحل نموذجي، وحل توتوريالز الدكتور خطوة بخطوة.</p>
+    <div class="legend">
+      <span>المحاضرات المتاحة: ٨ (من ١ لـ ٧ + محاضرة الشبكات)</span>
+      <span>المصدر: ملفات د. أحمد عبد التواب في <code>files/it-essentials/</code></span>
+    </div>
+  </div>
+  <div class="hub" id="hub"></div>
+  <div class="card">
+    <h2>إزاي تستخدم الصفحة</h2>
+    <ul class="must">
+      <li>اقرا الشرح الأول، وبعدين اختبر نفسك بالأسئلة — كل سؤال بيقولك رقم الصفحة اللي جوابه فيها.</li>
+      <li>الأسئلة متقسمة تلات مستويات: فهم، تطبيق، صعب. لو غلطت في «صعب» ارجع للشرح مش للسؤال.</li>
+      <li>«خلاصة في دقيقة» آخر كل محاضرة مناسبة لمراجعة آخر ساعة قبل الامتحان.</li>
+      <li>بنك الأسئلة فيه ١٢٠ سؤال من ملف الدكتور (شابتر ١–٤) شغالين تفاعلي بإجابة وتفسير.</li>
+    </ul>
+  </div>
+</main>
+<footer class="site"><div class="wrap">الشرح والأسئلة من إعدادنا · ملفات الدكتور هي المرجع · أرقام الصفحات = صفحات ملف الـ PDF</div></footer>
+<script src="../assets/js/it/index.js"></script>
+<script>
+(function(){
+  var box = document.getElementById('hub');
+  var list = window.IT_INDEX || [];
+  box.innerHTML = list.map(function(x){
+    return '<a class="card" href="it-'+x.n+'.html">'+
+      '<div class="n">المحاضرة '+x.n+' · <span dir="ltr">'+x.pages+'</span> صفحة</div>'+
+      '<div class="t">'+x.title+'</div>'+
+      '<div class="m">'+x.mcq+' سؤال · '+x.written+' سؤال كتابة · '+x.drills+' حل</div>'+
+      '<div class="bar"><i style="width:'+Math.min(100, Math.round(x.mcq/30*100))+'%"></i></div>'+
+    '</a>';
+  }).join('');
+  var tb = document.getElementById('themeBtn');
+  tb.onclick = function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+  };
+})();
+</script>
+</body>
+</html>

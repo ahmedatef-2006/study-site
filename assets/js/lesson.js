@@ -152,7 +152,8 @@
       byK(c.a).classList.add('correct');
       if(k!==c.a) byK(k).classList.add('wrong');
       const ex=document.getElementById('cex'); ex.style.display='block';
-      ex.innerHTML=`<b>${k===c.a?'صح ✓':'الإجابة الصح: '+c.o[c.a]}</b><br>${c.w||''}`;
+      const R=window.richText||(x=>String(x==null?'':x));
+      ex.innerHTML=`<b>${k===c.a?'صح ✓':'الإجابة الصح: '+R(c.o[c.a])}</b><br>${R(c.w||'')}`;
       if(k===c.a){ if(window.HUB) HUB.study.markCheck(sid,lid); else {const p=store.get('check',{});p[key]=1;store.set('check',p);} }
       markRead();
     });

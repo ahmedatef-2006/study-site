@@ -12,6 +12,8 @@
   };
   function $(s, r) { return (r || document).querySelector(s); }
   function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  /* نصوص المحتوى بتعدّي من richText بتاع app.js لو موجود (بيسيب <code> و<sup> وبقية القائمة المسموحة) */
+  function rich(t) { return (window.richText || esc)(t); }
   function fmt(t) { t = Math.max(0, t); var m = Math.floor(t / 60), s = t % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var r = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[r]; a[r] = t; } return a; }
 
@@ -135,7 +137,7 @@
       '<div class="sim-grid" id="simGrid" hidden></div>' +
       '<div class="q-card sim-q" style="--accent:' + cfg.accent + '">' +
         '<div class="q-meta">سؤال ' + (i + 1) + ' من ' + n + ' · المحاضرة ' + q.lid + (lecTitle(q.lid) ? ' — ' + esc(lecTitle(q.lid)) : '') + '</div>' +
-        '<h2>' + esc(q.q) + '</h2>' +
+        '<h2>' + rich(q.q) + '</h2>' +
         '<div class="opts" id="simOpts">' + orderOf(q).map(function (oi, pos) {
           var sel = st.ans[i] === oi;
           return '<button class="opt' + (sel ? ' chosen' : '') + '" data-k="' + oi + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
@@ -267,15 +269,21 @@
     st.q.forEach(function (q, i) { if (st.ans[i] !== q.a) wrong.push(i); });
     var lecs = Object.keys(st.byLec).sort();
     var topics = Object.keys(st.byTopic).sort();
+    /* أضعف محاضرة → لينك «راجع الشرح» */
+    var worstLec = lecs.slice().sort(function (a, b) {
+      var da = st.byLec[a], db = st.byLec[b];
+      return (da.right / da.total) - (db.right / db.total);
+    })[0];
+    var reviewHref = 'lesson.html?s=' + cfg.sid + '&l=' + (worstLec || (st.q[0] && st.q[0].lid) || '');
     var hasTopics = topics.some(function (t) { return t !== 'عام'; });
     var rowsHTML = st.q.map(function (q, i) {
       var mine = st.ans[i], ok = mine === q.a;
       var state = mine == null ? '<span class="cstate cs-file">مش مجاب</span>' : ok ? '<span class="cstate cs-full">صح</span>' : '<span class="cstate cs-exp">غلط</span>';
       return '<div class="res-row' + (ok ? ' ok' : ' bad') + '">' +
         '<div class="res-head"><b>' + (i + 1) + '. ' + esc(q.q) + '</b>' + state + '</div>' +
-        '<div class="res-ans">إجابتك: <b>' + (mine == null ? '—' : esc(q.o[mine])) + '</b>' +
-          (ok ? '' : ' · الصح: <b>' + esc(q.o[q.a]) + '</b>') + '</div>' +
-        (q.w ? '<div class="res-exp">' + esc(q.w) + '</div>' : '') +
+        '<div class="res-ans">إجابتك: <b>' + (mine == null ? '—' : rich(q.o[mine])) + '</b>' +
+          (ok ? '' : ' · الصح: <b>' + rich(q.o[q.a]) + '</b>') + '</div>' +
+        (q.w ? '<div class="res-exp">' + rich(q.w) + '</div>' : '') +
         '<div class="res-links">' +
           '<a class="chip" href="lesson.html?s=' + q.sid + '&l=' + q.lid + '">راجع المحاضرة ' + q.lid + '</a>' +
           '<a class="chip" href="quiz.html?s=' + q.sid + '&l=' + q.lid + '">اختبر المحاضرة</a>' +
@@ -289,6 +297,7 @@
         '<p style="color:var(--muted);margin:0;font-size:13px"><span dir="ltr">' + pct + '%</span> · الوقت المستخدم <span dir="ltr">' + fmt(st.usedSec) + '</span> من <span dir="ltr">' + fmt(cfg.minutes * 60) + '</span></p>' +
         '<div class="hero-actions" style="justify-content:center;margin-top:16px">' +
           '<button class="btn btn-primary" id="simAgain">إعادة بمجموعة مختلفة</button>' +
+          '<a class="btn btn-ghost" href="' + reviewHref + '">راجع الشرح</a>' +
           '<a class="btn btn-ghost" href="review.html">راجع أخطائك</a>' +
           '<a class="btn btn-ghost" href="' + cfg.backHref + '">رجوع للمادة</a>' +
         '</div>' +

@@ -329,7 +329,7 @@
     var q = quizResult(sid, n), r = readAt(sid, n), rev = reviewCount(sid, n), chk = (checkMap()[sid + ':' + n]) || 0;
     if (rev) return { key: 'review', label: 'يحتاج مراجعة (' + rev + ')', cls: 'st-review', read: !!r, quiz: !!q, check: !!chk };
     if (q) return { key: 'quizzed', label: q.total ? 'حل الاختبار · ' + Math.round(q.score / q.total * 100) + '%' : 'حل الاختبار ✓', cls: 'st-quiz', read: !!r, quiz: true, check: !!chk };
-    if (r || chk) return { key: 'read', label: 'أنهى الشرح', cls: 'st-read', read: true, quiz: false, check: !!chk };
+    if (r || chk) return { key: 'read', label: 'فتحت الشرح', cls: 'st-read', read: true, quiz: false, check: !!chk };
     return { key: 'new', label: 'لم يبدأ', cls: 'st-new', read: false, quiz: false, check: false };
   }
   function subjectProgress(sid) {

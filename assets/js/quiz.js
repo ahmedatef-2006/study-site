@@ -1,5 +1,6 @@
 /* ===== محرّك الاختبارات ===== */
 (function(){
+  const R=window.richText||(x=>String(x==null?'':x));
   const p=new URLSearchParams(location.search);
   const sid=p.get('s'), lid=p.get('l');
   const s=SUBJECTS.find(x=>x.id===sid);
@@ -21,10 +22,10 @@
     shell.innerHTML=`<div class="q-progress"><i style="width:${(i/bank.length)*100}%"></i></div>
       <div class="q-card">
         <div class="q-meta">سؤال ${i+1} من ${bank.length}</div>
-        <h2>${q.q}</h2>
+        <h2>${R(q.q)}</h2>
         ${q.t==='short'?`<div class="field"><label>اكتب إجابتك</label><input id="shortIn" autocomplete="off" placeholder="إجابتك…"></div>
           <button class="btn btn-primary" id="shortGo">شوف إجابتك</button>`
-        :`<div class="opts">${order.map((oi,pos)=>`<button class="opt" data-k="${oi}"><span class="k">${'أبجد'[pos]}</span><span>${q.o[oi]}</span></button>`).join('')}</div>`}
+        :`<div class="opts">${order.map((oi,pos)=>`<button class="opt" data-k="${oi}"><span class="k">${'أبجد'[pos]}</span><span>${R(q.o[oi])}</span></button>`).join('')}</div>`}
         <div class="explain" id="ex"></div>
         <div class="q-foot"><span style="color:var(--muted);font-size:13px">النتيجة: ${score}</span>
           <button class="btn btn-primary hidden" id="next">${i===bank.length-1?'النتيجة':'التالي'}</button></div>
@@ -33,10 +34,10 @@
     const go=document.getElementById('shortGo');
     if(go) go.onclick=()=>{
       if(answered)return; answered=true;
-      const v=(document.getElementById('shortIn').value||'').trim().toLowerCase();
-      const ok=(q.answers||[]).some(a=>v.includes(a.toLowerCase()));
+      const v=document.getElementById('shortIn').value||'';
+      const ok=window.answerMatch?window.answerMatch(v,q.answers||[]):(q.answers||[]).some(a=>String(v).trim().toLowerCase()===String(a).trim().toLowerCase());
       const ex=document.getElementById('ex'); ex.style.display='block';
-      ex.innerHTML=`<b>${ok?'صح ✓':'مش صح'}</b><br>الإجابة الصح: ${(q.answers||[]).join(' / ')}<br>${q.w||''}`;
+      ex.innerHTML=`<b>${ok?'صح ✓':'مش صح'}</b><br>الإجابة الصح: ${R((q.answers||[]).join(' / '))}<br>${R(q.w||'')}`;
       if(ok) score++; else { const w=store.get('weak',[]); if(!w.some(x=>x.q===q.q&&x.s===sid&&x.l===lid)){w.push({s:sid,l:lid,q:q.q,correct:(q.answers||[])[0]});store.set('weak',w);}
         const rv=store.get('rev',{}); const rk=sid+'|'+lid+'|'+i; const cur=rv[rk]||{s:sid,l:lid,i:i,right:0}; cur.right=0; cur.t=Date.now(); rv[rk]=cur; store.set('rev',rv); }
       shell.querySelector('.q-foot span').textContent='النتيجة: '+score;
@@ -55,7 +56,7 @@
       const rv=store.get('rev',{}); const rk=sid+'|'+lid+'|'+i; const cur=rv[rk]||{s:sid,l:lid,i:i,right:0}; cur.right=0; cur.t=Date.now(); rv[rk]=cur; store.set('rev',rv);
     } else score++;
     const ex=document.getElementById('ex');
-    ex.style.display='block'; ex.innerHTML=`<b>${k===q.a?'صح ✓':'الإجابة الصح: '+q.o[q.a]}</b><br>${q.w||''}`;
+    ex.style.display='block'; ex.innerHTML=`<b>${k===q.a?'صح ✓':'الإجابة الصح: '+R(q.o[q.a])}</b><br>${R(q.w||'')}`;
     shell.querySelector('.q-foot span').textContent='النتيجة: '+score;
     document.getElementById('next').classList.remove('hidden');
   }
@@ -67,8 +68,9 @@
       <p style="color:var(--muted);margin:4px 0 20px">${score} صح من ${bank.length} — ${pct>=80?'جاهز للمحاضرة دي':pct>=50?'محتاج مراجعة سريعة':'راجع المحاضرة تاني'}</p>
       <div class="hero-actions" style="justify-content:center">
         <button class="btn btn-primary" onclick="location.reload()">أعد المحاولة</button>
+        <a class="btn btn-ghost" href="${lec.lesson?HUB.lessonHref(sid,lid):(HUB.fileUrl?HUB.fileUrl(sid,lec.file):sid+'.html')}">راجع الشرح</a>
+        <a class="btn btn-ghost" href="review.html">راجع أخطائك</a>
         <a class="btn btn-ghost" href="${sid}.html">رجوع للمادة</a>
-        <a class="btn btn-ghost" href="exams.html">المواعيد</a>
       </div></div>`;
   }
   draw();

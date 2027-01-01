@@ -8,6 +8,55 @@ const ICONS = {
   chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>'
 };
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ===== أمان النصوص: أي نص محتوى بيتحط في innerHTML لازم يعدّي من هنا =====
+   بنهرّب كل حاجة، وبعدها بنرجّع قائمة مسموحة صريحة من وسوم التنسيق بس (من غير أي attributes). */
+const RICH_ALLOWED=/&lt;(\/?)(br|code|b|i|sup|sub|em|strong)&gt;/gi;
+window.richText=function(v){
+  return String(v==null?'':v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+    .replace(RICH_ALLOWED,'<$1$2>');
+};
+/* ===== مطابقة الإجابات القصيرة: تطبيع + مقارنة كاملة (مش substring) ===== */
+/* تطبيع واحد للطرفين: NFKC · شيل التشكيل والتطويل · أرقام عربية→لاتينية · توحيد الحروف العربية */
+window.normAnswer=function(v){
+  var t=String(v==null?'':v);
+  if(t.normalize) t=t.normalize('NFKC');
+  return t
+    .replace(/[\u064B-\u0652\u0640]/g,'')
+    .replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660))
+    .replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-0x06F0))
+    .replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+    .replace(/[\u200E\u200F\u202A-\u202E]/g,'')
+    .replace(/\s+/g,' ').trim();
+};
+/* نوع الإجابة: رقم / كود / نص */
+window.answerKind=function(s){
+  const t=String(s||'');
+  if(/^[+-]?\d+(?:\.\d+)?$/.test(t)) return 'number';
+  if(/[(){}\[\]<>=+*\/%^_#:;.,"'!?|&~$-]/.test(t)) return 'code';
+  return 'text';
+};
+/* exact=true: مقارنة حرفية بعد التطبيع (من غير توحيد الحالة ولا تساوي رقمي) */
+window.answerMatch=function(input,accepted,exact){
+  const raw=window.normAnswer(input);
+  const list=(Array.isArray(accepted)?accepted:[accepted]).map(window.normAnswer).filter(Boolean);
+  if(!raw) return false;
+  const v=exact?raw:raw.toLowerCase();
+  return list.some(function(a){
+    const A=exact?a:a.toLowerCase();
+    if(v===A) return true;                       /* مطابقة كاملة (رقم/كود/نص) */
+    if(exact) return false;
+    const kind=window.answerKind(A);
+    if(kind==='code'){                            /* الكود: نشيل المسافات كلها ونقارن حرفيًا */
+      return v.replace(/\s+/g,'')===A.replace(/\s+/g,'');
+    }
+    if(kind==='number'){                          /* الرقم: تساوي رقمي (5 = 5.0 = 05) */
+      return Number(v)===Number(A);
+    }
+    return false;                                 /* النص: مطابقة كاملة بس — مفيش substring */
+  });
+};
 const store={
   get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -193,7 +242,8 @@ function lectureRow(s,item){
   const acts=[];
   if(item.guide) acts.push(`<a class="chip" href="${item.guide}">الشرح الكامل</a>`);
   if(item.lesson) acts.push(`<a class="chip" href="${HUB.lessonHref(s.id,item.n)}">${item.guide?'شرح مختصر':'الشرح'}</a>`);
-  acts.push(`<a class="chip" href="${HUB.fileUrl(s.id,item.file)}" target="_blank" rel="noopener">الملف</a>`);
+  const fname=String(item.file||'').split('/').pop();
+  acts.push(`<a class="chip file-chip" href="${HUB.fileUrl(s.id,item.file)}" target="_blank" rel="noopener" title="${fname}">${fname||'الملف'}</a>`);
   if(item.core){
     acts.push(item.quiz
       ? `<a class="chip quiz" href="${HUB.quizHref(s.id,item.n)}">اختبر نفسك</a>`
@@ -270,8 +320,19 @@ function renderSubject(){
         <span class="pill">${pr.quiz} من ${pr.total} اختبار محلول</span>
       </div>
       <div class="sh-actions">${quick}</div>
-      <div class="bar" style="margin-top:14px"><i style="width:${pr.pct}%"></i></div>
+      <div class="prog-line"><span>تقدمك: ${pr.quiz} من ${pr.total} اختبار محلول</span><b dir="ltr">${pr.pct}%</b></div>
+      <div class="bar" role="progressbar" aria-valuenow="${pr.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="تقدمك في المادة"><i style="width:${pr.pct}%"></i></div>
     </div>
+
+    <section>
+      <div class="tabs" role="tablist">
+        <button class="on" data-tab="lectures" role="tab">المحاضرات (${s.lectures.length})</button>
+        <button data-tab="files" role="tab">السكاشن والملفات (${s.files.length})</button>
+        <button data-tab="bank" role="tab">بنك الأسئلة (${s.totals.questions})</button>
+        <button data-tab="mock" role="tab">الامتحان التجريبي</button>
+      </div>
+      <div id="tabBody"></div>
+    </section>
 
     <section class="map-sec">
       <div class="sec-head"><div><h2>خريطة المنهج</h2>
@@ -283,16 +344,6 @@ function renderSubject(){
         <span class="cstate cs-exp">الشرح قيد التجهيز</span>
         <span class="cstate cs-quiz">الاختبار قيد التجهيز</span>
       </div>
-    </section>
-
-    <section>
-      <div class="tabs" role="tablist">
-        <button class="on" data-tab="lectures" role="tab">المحاضرات (${s.lectures.length})</button>
-        <button data-tab="files" role="tab">السكاشن والملفات (${s.files.length})</button>
-        <button data-tab="bank" role="tab">بنك الأسئلة (${s.totals.questions})</button>
-        <button data-tab="mock" role="tab">الامتحان التجريبي</button>
-      </div>
-      <div id="tabBody"></div>
     </section>`;
 
   const bodies={

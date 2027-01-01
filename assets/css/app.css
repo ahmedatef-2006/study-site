@@ -532,3 +532,35 @@ pre,code,.mono{max-width:100%;overflow-x:auto}
   .sim-analysis .an-row .an-bar{flex:1 1 auto;width:auto;min-width:60px}
   .sim-analysis .an-row .an-practice{flex:0 0 auto;margin-inline-start:auto;font-size:12px;padding:6px 10px}
 }
+
+/* ===== v3 مرحلة ١ (شكلي): تباين الوضع النهاري · focus · أهداف لمس · شريط التقدم ===== */
+[data-theme="light"]{
+  --brand:#2F4FD8; --brand-2:#6B3FD0;
+  --muted:#3F4C66; --muted-2:#556480;
+  --ok:#0F8A5B; --bad:#C42A3C; --warn:#8A5A00;
+}
+[data-theme="light"] .btn-primary{background:linear-gradient(135deg,#2F4FD8,#5B3FD1);color:#fff}
+[data-theme="light"] .chip{background:var(--card-2);border-color:var(--line-2);color:var(--text)}
+[data-theme="light"] .cstate.cs-full{background:rgba(15,138,91,.12);color:#0B6B47}
+[data-theme="light"] .cstate.cs-exp{background:rgba(196,42,60,.10);color:#9E2333}
+[data-theme="light"] .cstate.cs-quiz{background:rgba(47,79,216,.10);color:#2A44B8}
+
+/* focus موحّد لكل عنصر تفاعلي */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--brand);outline-offset:2px;border-radius:12px
+}
+[data-theme="light"] :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline-color:#2F4FD8}
+
+/* أهداف لمس 44px على الشاشات اللمسية */
+@media (pointer:coarse), (max-width:640px){
+  .btn,.chip,.head-nav a,.icon-btn,.sg-num{min-height:44px;display:inline-flex;align-items:center}
+  .opt{min-height:52px}
+  .head-nav a{padding-block:10px}
+}
+/* اسم ملف PDF في شريحة الملف */
+.file-chip{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+@media (max-width:520px){.file-chip{max-width:150px}}
+/* شريط التقدم في صفحة المادة */
+.prog-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-size:13px;color:var(--muted)}
+.prog-line b{font-variant-numeric:tabular-nums;color:var(--text);font-size:13.5px}
+.prog-line + .bar{margin-top:6px}

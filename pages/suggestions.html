@@ -38,10 +38,10 @@
   <section class="hero" style="padding-bottom:6px">
     <span class="eyebrow">● رأيك بيفرق</span>
     <h1>صندوق <span class="grad">الاقتراحات</span></h1>
-    <p class="lead">حاجة ناقصة؟ شرح مش واضح؟ سؤال غلط؟ اكتبها هنا وهتوصل للأدمن على طول. اكتب اسمك أو سيبها من غير اسم.</p>
+    <p class="lead">حاجة ناقصة؟ شرح مش واضح؟ سؤال غلط؟ اكتبها هنا وهتوصل للأدمن على طول. الكود الجامعي بيتبعت مع الاقتراح، فمش لازم تكتب اسمك.</p>
   </section>
 
-  <div id="gate" class="panel" style="display:none">
+  <div id="gate" class="panel">
     <h3>محتاج تدخل الأول</h3>
     <p class="hint">عشان نقدر نرد عليك ونعرف مين صاحب الاقتراح، ادخل بكودك.</p>
     <a class="btn btn-primary" href="login.html">صفحة الدخول</a>
@@ -79,7 +79,7 @@
 </main>
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>الاقتراحات بتوصل للأدمن بس.</span></div></footer>
 <script src="../assets/js/data.js?v=10"></script>
-<script src="../assets/js/app.js?v=9"></script>
+<script src="../assets/js/app.js?v=10"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -89,6 +89,7 @@
   var sel = document.getElementById('subj');
   try { (SUBJECTS||[]).forEach(function(s){ var o=document.createElement('option'); o.value=s.id; o.textContent=s.name; sel.appendChild(o); }); } catch(e){}
 
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function show(a){ document.getElementById('gate').style.display = a?'none':''; document.getElementById('app').style.display = a?'':'none'; }
 
   NTU.auth.onAuthStateChanged(function(u){
@@ -99,9 +100,9 @@
       rows.sort(function(a,b){ return (b.at&&b.at.seconds||0)-(a.at&&a.at.seconds||0); });
       document.getElementById('mine').innerHTML = rows.length ? rows.map(function(r){
         var d = r.at && r.at.toDate ? r.at.toDate().toLocaleDateString('ar-EG') : '';
-        return '<div class="mine"><b style="font-size:14px">' + (r.kind||'اقتراح') + '</b>' +
-          '<div style="margin-top:6px;font-size:13.5px;line-height:1.7">' + (r.text||'') + '</div>' +
-          '<div class="m" style="margin-top:8px">' + d + (r.subject? ' · '+r.subject : '') + '</div></div>';
+        return '<div class="mine"><b style="font-size:14px">' + esc(r.kind||'اقتراح') + '</b>' +
+          '<div style="margin-top:6px;font-size:13.5px;line-height:1.7">' + esc(r.text||'') + '</div>' +
+          '<div class="m" style="margin-top:8px">' + d + (r.subject? ' · '+esc(r.subject) : '') + '</div></div>';
       }).join('') : '<div class="note">لسه مبعتش أي اقتراح.</div>';
     }).catch(function(){ document.getElementById('mine').innerHTML='<div class="note">مش قادر أجيب اقتراحاتك دلوقتي.</div>'; });
   });

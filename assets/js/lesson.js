@@ -139,6 +139,7 @@
     bind();
   }
   function bind(){
+    delete root.dataset.answered;
     root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);render()});
     root.querySelectorAll('.spk').forEach(b=>b.onclick=()=>playAudio(b.dataset.slug,b.dataset.kind,b.dataset.w,+b.dataset.rate));
     const fb=document.getElementById('focusBtn');
@@ -159,6 +160,7 @@
   }
   function markRead(){
     const r=store.get('read',{});(r[sid]=r[sid]||{})[lid]=Date.now();store.set('read',r);
+    try{ if(typeof markDone==='function') markDone(sid,lid); }catch(e){}
   }
   render();
 })();

@@ -35,7 +35,7 @@
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>الأسئلة من بنك أسئلة المحاضرات.</span></div></footer>
 <script src="../assets/js/data.js?v=10"></script>
 <script src="../assets/js/quizzes.js?v=12"></script>
-<script src="../assets/js/app.js?v=9"></script>
+<script src="../assets/js/app.js?v=10"></script>
 <script>
 (function(){
   var p = new URLSearchParams(location.search);
@@ -45,6 +45,21 @@
   var subj = SUBJ_ARR.find(function(x){ return x.id === sid; }) || {name: sid, lectures: [], accent: '#8FB0FF'};
   var ALLQ = (typeof QUIZZES !== 'undefined') ? QUIZZES : {};
   var bank = ALLQ[sid] || {};
+  // يسجّل الغلطة في نفس مخزن «اللي غلطت فيه» اللي quiz.js بيستخدمه
+  function recordWrong(sid, lid, qText, correct){
+    try{
+      var bank=((window.QUIZZES||{})[sid]||{})[lid]||[];
+      var idx=-1;
+      for(var z=0;z<bank.length;z++){ if(bank[z] && bank[z].q===qText){ idx=z; break; } }
+      if(idx<0) return;
+      var rv=store.get('rev',{}); var k=sid+'|'+lid+'|'+idx;
+      var cur=rv[k]||{s:sid,l:lid,i:idx,right:0}; cur.right=0; cur.t=Date.now(); rv[k]=cur; store.set('rev',rv);
+      var w=store.get('weak',[]);
+      var has=false; for(var j=0;j<w.length;j++){ if(w[j].q===qText && w[j].s===sid && w[j].l===lid){ has=true; break; } }
+      if(!has){ w.push({s:sid,l:lid,q:qText,correct:correct}); if(w.length>80) w.shift(); store.set('weak',w); }
+    }catch(e){}
+  }
+
 
   var all = [];
   Object.keys(bank).forEach(function(l){
@@ -111,6 +126,7 @@
     else {
       byK(k).classList.add('wrong');
       wrongLectures[q.L] = (wrongLectures[q.L]||0) + 1;
+      recordWrong(sid, q.L, q.q, q.o[q.a]);
       ex.innerHTML = '<b>الإجابة الصح: ' + q.o[q.a] + '</b><br>' + (q.w||'') + '<div style="margin-top:8px">' + link + '</div>';
     }
     box.querySelector('.q-foot span').textContent = 'النتيجة: ' + score;

@@ -40,12 +40,27 @@
 <footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>الأسئلة من ملخص المادة ومراجعة MCQ.</span></div></footer>
 <script src="../assets/js/data.js?v=10"></script>
 <script src="../assets/js/quizzes.js?v=12"></script>
-<script src="../assets/js/app.js?v=9"></script>
+<script src="../assets/js/app.js?v=10"></script>
 <script>
 (function(){
   var all=(QUIZZES.english||{})["12"]||[];
   var parts={a:all.slice(0,20), b:all.slice(20,40), c:all.slice(40,60)};
   var part='a', i=0, score=0, answered=false, box=document.getElementById('quiz');
+  // يسجّل الغلطة في نفس مخزن «اللي غلطت فيه» اللي quiz.js بيستخدمه
+  function recordWrong(sid, lid, qText, correct){
+    try{
+      var bank=((window.QUIZZES||{})[sid]||{})[lid]||[];
+      var idx=-1;
+      for(var z=0;z<bank.length;z++){ if(bank[z] && bank[z].q===qText){ idx=z; break; } }
+      if(idx<0) return;
+      var rv=store.get('rev',{}); var k=sid+'|'+lid+'|'+idx;
+      var cur=rv[k]||{s:sid,l:lid,i:idx,right:0}; cur.right=0; cur.t=Date.now(); rv[k]=cur; store.set('rev',rv);
+      var w=store.get('weak',[]);
+      var has=false; for(var j=0;j<w.length;j++){ if(w[j].q===qText && w[j].s===sid && w[j].l===lid){ has=true; break; } }
+      if(!has){ w.push({s:sid,l:lid,q:qText,correct:correct}); if(w.length>80) w.shift(); store.set('weak',w); }
+    }catch(e){}
+  }
+
   document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
     part=b.dataset.part; i=0; score=0;
     document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
@@ -68,6 +83,7 @@
     var bank=parts[part], q=bank[i], opts=box.querySelectorAll('.opt');
     var byK=function(idx){return Array.prototype.find.call(opts,function(x){return +x.dataset.k===idx;})}; byK(q.a).classList.add('correct');
     if(k!==q.a) byK(k).classList.add('wrong');
+    if(k!==q.a) recordWrong('english', '12', q.q, q.o[q.a]);
     var ex=document.getElementById('ex'); ex.style.display='block';
     ex.innerHTML='<b>'+(k===q.a?'صح ✓':'الإجابة الصح: '+q.o[q.a])+'</b><br>'+(q.w||'');
     if(k===q.a) score++;

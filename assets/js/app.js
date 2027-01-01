@@ -21,7 +21,7 @@ function themeInit(){
   };
 }
 function progress(){return store.get('progress',{})}
-function markDone(sub,lec){const p=progress();(p[sub]=p[sub]||{})[lec]=1;store.set('progress',p)}
+function markDone(sub,lec){const p=progress();(p[sub]=p[sub]||{})[lec]=1;store.set('progress',p);try{const r=store.get('read',{});(r[sub]=r[sub]||{})[lec]=Date.now();store.set('read',r)}catch(e){}}
 function subjById(id){return SUBJECTS.find(s=>s.id===id)}
 function fmtDate(iso){const d=new Date(iso+'T00:00:00');return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}
 function daysTo(iso){const d=new Date(iso+'T00:00:00');const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}

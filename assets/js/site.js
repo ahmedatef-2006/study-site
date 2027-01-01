@@ -189,7 +189,7 @@
     var idx = contentIndex();
     var out = {
       subjects: [],
-      totals: { files: 0, lectures: 0, tutorials: 0, labs: 0, lessons: 0, quizzes: 0, questions: 0, mcq: 0, tf: 0, written: 0, minutes: 0, guideUnits: 0 }
+      totals: { files: 0, lectures: 0, tutorials: 0, labs: 0, lessons: 0, quizzes: 0, questions: 0, mcq: 0, tf: 0, written: 0, qa: 0, minutes: 0, guideUnits: 0 }
     };
     subjects().forEach(function (s) {
       var qz = quizzes()[s.id] || {};
@@ -248,7 +248,8 @@
         mcq: c ? c.uniqueMcq : (qcount - written),
         tf: c ? (c.uniqueTf || 0) : 0,
         written: c ? c.uniqueWritten : written,
-        questions: c ? (c.uniqueMcq + (c.uniqueTf || 0) + c.uniqueWritten) : qcount
+        qa: c ? (c.uniqueQa || 0) : 0,
+        questions: c ? (c.uniqueMcq + (c.uniqueTf || 0) + c.uniqueWritten + (c.uniqueQa || 0)) : qcount
       };
       var sub = {
         id: s.id, name: s.name, en: s.en, code: s.code, accent: s.accent, icon: s.icon,
@@ -270,7 +271,7 @@
         counts: counts,
         totals: {
           files: counts.files, lectures: counts.lectures, lessons: counts.explanations, lessonsCore: lesCore,
-          questions: counts.questions, mcq: counts.mcq, tf: counts.tf, written: counts.written,
+          questions: counts.questions, mcq: counts.mcq, tf: counts.tf, written: counts.written, qa: counts.qa || 0,
           quizMcq: counts.quizMcq, quizWritten: counts.quizWritten, guideMcq: counts.guideMcq, guideWritten: counts.guideWritten,
           quizzes: counts.quizBanks, minutes: mins
         }
@@ -279,7 +280,7 @@
       out.totals.files += counts.files; out.totals.lectures += counts.lectures;
       out.totals.tutorials += counts.tutorials; out.totals.labs += counts.labs;
       out.totals.lessons += counts.explanations; out.totals.questions += counts.questions;
-      out.totals.mcq += counts.mcq; out.totals.tf += counts.tf; out.totals.written += counts.written;
+      out.totals.mcq += counts.mcq; out.totals.tf += counts.tf; out.totals.written += counts.written; out.totals.qa += (counts.qa || 0);
       out.totals.guideUnits += counts.guideUnits; out.totals.minutes += mins;
       out.totals.quizzes += counts.quizBanks;
     });

@@ -221,6 +221,7 @@ function mapCells(s){
     ['أسئلة اختيار',s.totals.mcq||0,'في كل البنوك'],
     ['صح / خطأ',s.totals.tf||0,'أسئلة حكم'],
     ['أسئلة كتابة',s.totals.written||0,'بحلول نموذجية'],
+    ['سؤال/إجابة',s.totals.qa||0,'بنك سؤال بإجابته'],
     ['صفحات الشرح',c.guideUnits||0,'وحدات كاملة'],
     ['امتحان تجريبي',s.mock?'متاح':'—','إعدادات تدريبية'],
     ['ليلة الامتحان',s.night?'متاح':'قيد التجهيز',''],
@@ -265,7 +266,7 @@ function renderSubject(){
       <div class="sh-meta">
         <span class="pill">${ex?'📅 فاينل: '+exLine:'📅 مفيش امتحان مسجل'}</span>
         <span class="pill">${s.counts.files} ملف · ${s.counts.lectures} محاضرة${s.counts.tutorials?' · '+s.counts.tutorials+' توتوريال':''}${s.counts.labs?' · '+s.counts.labs+' لاب':''}</span>
-        <span class="pill">${s.totals.questions} سؤال (${s.totals.mcq} اختيار${s.totals.tf?' · '+s.totals.tf+' صح/خطأ':''}${s.totals.written?' · '+s.totals.written+' كتابة':''})</span>
+        <span class="pill">${s.totals.questions} سؤال (${s.totals.mcq} اختيار${s.totals.tf?' · '+s.totals.tf+' صح/خطأ':''}${s.totals.written?' · '+s.totals.written+' كتابة':''}${s.totals.qa?' · '+s.totals.qa+' سؤال/إجابة':''})</span>
         <span class="pill">${pr.quiz} من ${pr.total} اختبار محلول</span>
       </div>
       <div class="sh-actions">${quick}</div>
@@ -324,6 +325,7 @@ function renderSubject(){
       if(s.counts.englishBank) srcs.push(`${s.counts.englishBank} سؤال في بنك قسم الإنجليزي`);
       if(s.totals.tf) srcs.push(`${s.totals.tf} صح/خطأ`);
       if(s.totals.written) srcs.push(`${s.totals.written} سؤال كتابة بحلول نموذجية`);
+      if(s.totals.qa) srcs.push(`${s.totals.qa} سؤال/إجابة من بنك المادة`);
       return `<div class="panel"><h3>${s.totals.questions} سؤال مختلف في المادة</h3>
         <p class="hint">${srcs.join(' · ')}. الأسئلة المتكررة بين بنكين بتتحسب مرة واحدة.</p>
         <div class="bank-list">${rows}${none}</div></div>`;

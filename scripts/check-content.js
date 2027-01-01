@@ -30,12 +30,12 @@ const onDisk = fresh;
 
 /* 2) المجاميع */
 const t = onDisk.totals;
-let sumMcq = 0, sumTf = 0, sumWritten = 0, sumFiles = 0, sumLectures = 0, sumExpl = 0;
+let sumMcq = 0, sumTf = 0, sumWritten = 0, sumQa = 0, sumFiles = 0, sumLectures = 0, sumExpl = 0;
 for (const id of Object.keys(onDisk.subjects)) {
   const s = onDisk.subjects[id];
-  sumMcq += s.questions.mcq; sumTf += (s.questions.tf || 0); sumWritten += s.questions.written;
+  sumMcq += s.questions.mcq; sumTf += (s.questions.tf || 0); sumWritten += s.questions.written; sumQa += (s.questions.qa || 0);
   sumFiles += s.counts.files; sumLectures += s.counts.lectures; sumExpl += s.counts.explanations;
-  if (s.questions.total !== s.questions.mcq + (s.questions.tf || 0) + s.questions.written) errors.push(id + ': مجموع الأسئلة مش مطابق');
+  if (s.questions.total !== s.questions.mcq + (s.questions.tf || 0) + s.questions.written + (s.questions.qa || 0)) errors.push(id + ': مجموع الأسئلة مش مطابق');
   if (s.counts.uniqueMcq !== s.questions.mcq) errors.push(id + ': uniqueMcq مش مطابق');
   const unitNos = s.units.map((u) => u.unit).filter(Boolean);
   if (new Set(unitNos).size !== unitNos.length) errors.push(id + ': أرقام وحدات مكررة ' + JSON.stringify(unitNos));
@@ -43,10 +43,11 @@ for (const id of Object.keys(onDisk.subjects)) {
 if (sumMcq !== t.uniqueMcq) errors.push('مجموع اختيار المواد ' + sumMcq + ' ≠ ' + t.uniqueMcq);
 if (sumTf !== t.uniqueTf) errors.push('مجموع صح/خطأ ' + sumTf + ' ≠ ' + t.uniqueTf);
 if (sumWritten !== t.uniqueWritten) errors.push('مجموع كتابة المواد ' + sumWritten + ' ≠ ' + t.uniqueWritten);
+if (sumQa !== (t.uniqueQa || 0)) errors.push('مجموع بنوك سؤال/إجابة ' + sumQa + ' ≠ ' + (t.uniqueQa || 0));
 if (sumFiles !== t.files) errors.push('مجموع الملفات ' + sumFiles + ' ≠ ' + t.files);
 if (sumLectures !== t.lectures) errors.push('مجموع المحاضرات ' + sumLectures + ' ≠ ' + t.lectures);
 if (sumExpl !== t.explanations) errors.push('مجموع الشروحات ' + sumExpl + ' ≠ ' + t.explanations);
-if (!errors.length) ok.push('المجاميع مطابقة: ' + t.files + ' ملف · ' + t.lectures + ' محاضرة · ' + t.explanations + ' شرح · ' + t.questions + ' سؤال (' + t.uniqueMcq + ' اختيار + ' + t.uniqueTf + ' صح/خطأ + ' + t.uniqueWritten + ' كتابة)');
+if (!errors.length) ok.push('المجاميع مطابقة: ' + t.files + ' ملف · ' + t.lectures + ' محاضرة · ' + t.explanations + ' شرح · ' + t.questions + ' سؤال (' + t.uniqueMcq + ' اختيار + ' + t.uniqueTf + ' صح/خطأ + ' + t.uniqueWritten + ' كتابة + ' + (t.uniqueQa || 0) + ' بنك سؤال/إجابة)');
 
 /* 2ب) كل سؤال بنوع واحد بس + مجموع الأنواع = الإجمالي + مطابقة المصادر */
 {
@@ -62,11 +63,13 @@ if (!errors.length) ok.push('المجاميع مطابقة: ' + t.files + ' مل
   const srcMcq = Object.values(bySrc).reduce((a, m) => a + (m.mcq || 0), 0);
   const srcTf = Object.values(bySrc).reduce((a, m) => a + (m.tf || 0), 0);
   const srcWr = Object.values(bySrc).reduce((a, m) => a + (m.written || 0), 0);
+  const srcQa = Object.values(bySrc).reduce((a, m) => a + (m.qa || 0), 0);
+  if (srcQa !== (t.uniqueQa || 0)) errors.push('مجموع مصادر سؤال/إجابة ' + srcQa + ' ≠ ' + (t.uniqueQa || 0));
   if (srcMcq !== t.uniqueMcq) errors.push('مجموع مصادر الاختيار ' + srcMcq + ' ≠ ' + t.uniqueMcq);
   if (srcTf !== t.uniqueTf) errors.push('مجموع مصادر صح/خطأ ' + srcTf + ' ≠ ' + t.uniqueTf);
   if (srcWr !== t.uniqueWritten) errors.push('مجموع مصادر الكتابة ' + srcWr + ' ≠ ' + t.uniqueWritten);
-  if (!errors.length) ok.push('كل سؤال بنوع واحد: ' + t.uniqueMcq + ' اختيار + ' + t.uniqueTf + ' صح/خطأ + ' + t.uniqueWritten + ' كتابة (منها ' + (t.uniqueShort || 0) + ' إجابة قصيرة) = ' + t.questions);
-  if (!errors.length) ok.push('توزيع المصادر مطابق: ' + Object.entries(bySrc).map(([k, m]) => k + ' ' + ((m.mcq || 0) + (m.tf || 0) + (m.written || 0))).join(' · '));
+  if (!errors.length) ok.push('كل سؤال بنوع واحد: ' + t.uniqueMcq + ' اختيار + ' + t.uniqueTf + ' صح/خطأ + ' + t.uniqueWritten + ' كتابة (منها ' + (t.uniqueShort || 0) + ' إجابة قصيرة) + ' + (t.uniqueQa || 0) + ' سؤال/إجابة = ' + t.questions);
+  if (!errors.length) ok.push('توزيع المصادر مطابق: ' + Object.entries(bySrc).map(([k, m]) => k + ' ' + ((m.mcq || 0) + (m.tf || 0) + (m.written || 0) + (m.qa || 0))).join(' · '));
 }
 
 /* 3) اللينكات والملفات موجودة */

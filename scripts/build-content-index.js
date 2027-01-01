@@ -36,6 +36,38 @@ function loadSite() {
   return ctx.__SITE;
 }
 
+/* ---------- بنوك JSON مستقلة (بيانات + كود عرض في نفس الملف) ----------
+   بعض البنوك الجديدة (زي بنك الرياضة) بتعرّف window.X = { ... } وبعدها كود DOM.
+   بنقرا الجزء البياناتي بس بـJSON.parse عشان منشغّلش كود الصفحة في الـvm. */
+function loadJsonBank(file, globalName) {
+  const src = read(file);
+  const re = new RegExp('window\\.' + globalName + '\\s*=\\s*');
+  const m = re.exec(src);
+  if (!m) return null;
+  let i = m.index + m[0].length;
+  if (src[i] !== '{') return null;
+  let depth = 0, inStr = false, esc = false, end = -1;
+  for (let j = i; j < src.length; j++) {
+    const ch = src[j];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === '\\') esc = true;
+      else if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') { inStr = true; continue; }
+    if (ch === '{' || ch === '[') depth++;
+    else if (ch === '}' || ch === ']') { depth--; if (depth === 0) { end = j; break; } }
+  }
+  if (end < 0) return null;
+  try { return JSON.parse(src.slice(i, end + 1)); } catch (e) { return null; }
+}
+
+/* بنوك إضافية: ملف · المتغير · المادة · النوع · اسم المصدر */
+const JSON_BANKS = [
+  { file: 'assets/js/math/bank.js', global: 'MATH_BANK', subject: 'math', kind: 'qa', src: 'mathbank' }
+];
+
 /* ---------- توحيد نص السؤال للمقارنة ---------- */
 function norm(t) {
   return String(t == null ? '' : t)
@@ -95,7 +127,7 @@ function build() {
   const totals = {
     subjects: 0, files: 0, lectures: 0, tutorials: 0, labs: 0, sheets: 0, summaries: 0, other: 0,
     explanations: 0, guideUnits: 0, quizBanks: 0, quizMcq: 0, quizWritten: 0,
-    guideMcq: 0, guideWritten: 0, pdfBank: 0, englishBank: 0, uniqueMcq: 0, uniqueTf: 0, uniqueWritten: 0
+    guideMcq: 0, guideWritten: 0, pdfBank: 0, englishBank: 0, mathBank: 0, uniqueMcq: 0, uniqueTf: 0, uniqueWritten: 0, uniqueQa: 0
   };
 
   /* قاعدة التكرار المعتمدة:
@@ -130,12 +162,13 @@ function build() {
     }
     seenQ.set(k, { where, kind, sig });
     if (bucket) {
-      const t = kind === 'tf' ? 'tf' : (kind === 'written' || kind === 'short') ? 'written' : 'mcq';
+      const t = kind === 'tf' ? 'tf' : (kind === 'written' || kind === 'short') ? 'written' : kind === 'qa' ? 'qa' : 'mcq';
       if (t === 'tf') bucket.uniqueTf++;
       else if (t === 'written') bucket.uniqueWritten++;
+      else if (t === 'qa') bucket.uniqueQa++;
       else bucket.uniqueMcq++;
       if (kind === 'short') bucket.uniqueShort++;
-      const bySrc = bucket.sources[src || 'other'] = bucket.sources[src || 'other'] || { mcq: 0, tf: 0, written: 0 };
+      const bySrc = bucket.sources[src || 'other'] = bucket.sources[src || 'other'] || { mcq: 0, tf: 0, written: 0, qa: 0 };
       bySrc[t]++;
     }
     return true;
@@ -146,8 +179,8 @@ function build() {
     const c = {
       files: 0, lectures: 0, tutorials: 0, labs: 0, sheets: 0, summaries: 0, other: 0,
       explanations: 0, guideUnits: 0, quizBanks: 0, quizMcq: 0, quizWritten: 0,
-      guideMcq: 0, guideWritten: 0, pdfBank: 0, englishBank: 0,
-      uniqueMcq: 0, uniqueTf: 0, uniqueWritten: 0, uniqueShort: 0, sources: {}
+      guideMcq: 0, guideWritten: 0, pdfBank: 0, englishBank: 0, mathBank: 0,
+      uniqueMcq: 0, uniqueTf: 0, uniqueWritten: 0, uniqueShort: 0, uniqueQa: 0, sources: {}
     };
     const map = UNIT_MAP[s.id] || {};
     const prefix = GUIDE_PREFIX[s.id] || null;
@@ -219,6 +252,23 @@ function build() {
       });
     }
 
+    /* بنوك JSON إضافية (بنك الرياضة ١٥٧ سؤال سؤال/إجابة وأي بنك جديد بنفس الشكل) */
+    JSON_BANKS.filter((b) => b.subject === s.id).forEach((b) => {
+      const data = loadJsonBank(b.file, b.global);
+      if (!data || !Array.isArray(data.sections)) return;
+      let n = 0;
+      data.sections.forEach((sec) => {
+        (sec.items || []).forEach((it) => {
+          if (!it || !it.q) return;
+          n++;
+          const where = b.file.split('/').pop().replace('.js', '') + '/s' + (sec.n || '') + '#' + (it.n || n);
+          addQuestion(s.id, where, it.q, b.kind, c, b.src, null);
+        });
+      });
+      c.mathBank = n;
+      if (data.total && data.total !== n) out.warnings.push('بنك ' + b.file + ': total مكتوب ' + data.total + ' والمقروء ' + n);
+    });
+
     /* بنك قسم الإنجليزي (assets/js/en): امتحان + ١٥ سؤال + قطع قراءة + كويزات الدروس */
     if (s.id === 'english' && S.EN) {
       const E = S.EN;
@@ -238,27 +288,29 @@ function build() {
 
     sub.counts = c;
     sub.questions = {
-      total: c.uniqueMcq + c.uniqueTf + c.uniqueWritten,
+      total: c.uniqueMcq + c.uniqueTf + c.uniqueWritten + (c.uniqueQa || 0),
       mcq: c.uniqueMcq,
       tf: c.uniqueTf,
       written: c.uniqueWritten,
-      short: c.uniqueShort || 0
+      short: c.uniqueShort || 0,
+      qa: c.uniqueQa || 0
     };
     out.subjects[s.id] = sub;
     totals.subjects++;
     for (const k of Object.keys(c)) if (k in totals) totals[k] += c[k];
   }
 
-  totals.uniqueMcq = 0; totals.uniqueTf = 0; totals.uniqueWritten = 0; totals.uniqueShort = 0; totals.sources = {};
+  totals.uniqueMcq = 0; totals.uniqueTf = 0; totals.uniqueWritten = 0; totals.uniqueShort = 0; totals.uniqueQa = 0; totals.sources = {};
   Object.values(out.subjects).forEach((s) => {
     totals.uniqueMcq += s.questions.mcq; totals.uniqueTf += s.questions.tf; totals.uniqueWritten += s.questions.written;
     totals.uniqueShort += (s.questions.short || 0);
+    totals.uniqueQa += (s.questions.qa || 0);
     Object.entries(s.counts.sources || {}).forEach(([src, m]) => {
       const agg = totals.sources[src] = totals.sources[src] || { mcq: 0, tf: 0, written: 0 };
-      agg.mcq += m.mcq || 0; agg.tf += m.tf || 0; agg.written += m.written || 0;
+      agg.mcq += m.mcq || 0; agg.tf += m.tf || 0; agg.written += m.written || 0; agg.qa = (agg.qa || 0) + (m.qa || 0);
     });
   });
-  totals.questions = totals.uniqueMcq + totals.uniqueTf + totals.uniqueWritten;
+  totals.questions = totals.uniqueMcq + totals.uniqueTf + totals.uniqueWritten + totals.uniqueQa;
   totals.typeConflicts = (out.typeConflicts || []).length;
   totals.duplicates = (out.duplicates || []).length;
   totals.duplicatesExact = (out.duplicatesExact || []).length;
@@ -283,7 +335,7 @@ if (require.main === module) {
     console.log('wrote assets/js/content-index.js');
     console.log('subjects', t.subjects, '| files', t.files, '| lectures', t.lectures, '| tutorials', t.tutorials, '| labs', t.labs);
     console.log('explanations', t.explanations, '| guide units', t.guideUnits);
-    console.log('questions unique', t.questions, '(mcq', t.uniqueMcq, '+ tf', t.uniqueTf, '+ written', t.uniqueWritten, 'منها إجابة قصيرة', t.uniqueShort, ')');
+    console.log('questions unique', t.questions, '(mcq', t.uniqueMcq, '+ tf', t.uniqueTf, '+ written', t.uniqueWritten, 'منها إجابة قصيرة', t.uniqueShort, '+ qa', t.uniqueQa, ')');
   console.log('by source', JSON.stringify(t.sources));
   console.log('type conflicts', t.typeConflicts);
     console.log('duplicates found', index.duplicates.length);

@@ -120,20 +120,24 @@ window.CONTENT_INDEX = {
     "guideWritten": 40,
     "pdfBank": 0,
     "englishBank": 0,
+    "mathBank": 0,
     "uniqueMcq": 310,
     "uniqueTf": 1,
     "uniqueWritten": 41,
     "uniqueShort": 1,
+    "uniqueQa": 0,
     "sources": {
      "quizzes": {
       "mcq": 76,
       "tf": 1,
-      "written": 1
+      "written": 1,
+      "qa": 0
      },
      "guide": {
       "mcq": 234,
       "tf": 0,
-      "written": 40
+      "written": 40,
+      "qa": 0
      }
     }
    },
@@ -142,7 +146,8 @@ window.CONTENT_INDEX = {
     "mcq": 310,
     "tf": 1,
     "written": 41,
-    "short": 1
+    "short": 1,
+    "qa": 0
    }
   },
   "data": {
@@ -276,20 +281,24 @@ window.CONTENT_INDEX = {
     "guideWritten": 35,
     "pdfBank": 0,
     "englishBank": 0,
+    "mathBank": 0,
     "uniqueMcq": 281,
     "uniqueTf": 1,
     "uniqueWritten": 36,
     "uniqueShort": 1,
+    "uniqueQa": 0,
     "sources": {
      "quizzes": {
       "mcq": 72,
       "tf": 1,
-      "written": 1
+      "written": 1,
+      "qa": 0
      },
      "guide": {
       "mcq": 209,
       "tf": 0,
-      "written": 35
+      "written": 35,
+      "qa": 0
      }
     }
    },
@@ -298,7 +307,8 @@ window.CONTENT_INDEX = {
     "mcq": 281,
     "tf": 1,
     "written": 36,
-    "short": 1
+    "short": 1,
+    "qa": 0
    }
   },
   "it": {
@@ -427,25 +437,30 @@ window.CONTENT_INDEX = {
     "guideWritten": 40,
     "pdfBank": 120,
     "englishBank": 0,
+    "mathBank": 0,
     "uniqueMcq": 423,
     "uniqueTf": 1,
     "uniqueWritten": 40,
     "uniqueShort": 0,
+    "uniqueQa": 0,
     "sources": {
      "quizzes": {
       "mcq": 64,
       "tf": 1,
-      "written": 0
+      "written": 0,
+      "qa": 0
      },
      "guide": {
       "mcq": 239,
       "tf": 0,
-      "written": 40
+      "written": 40,
+      "qa": 0
      },
      "pdf": {
       "mcq": 120,
       "tf": 0,
-      "written": 0
+      "written": 0,
+      "qa": 0
      }
     }
    },
@@ -454,7 +469,8 @@ window.CONTENT_INDEX = {
     "mcq": 423,
     "tf": 1,
     "written": 40,
-    "short": 0
+    "short": 0,
+    "qa": 0
    }
   },
   "math": {
@@ -612,24 +628,34 @@ window.CONTENT_INDEX = {
     "guideWritten": 0,
     "pdfBank": 0,
     "englishBank": 0,
+    "mathBank": 157,
     "uniqueMcq": 99,
     "uniqueTf": 1,
     "uniqueWritten": 0,
     "uniqueShort": 0,
+    "uniqueQa": 157,
     "sources": {
      "quizzes": {
       "mcq": 99,
       "tf": 1,
-      "written": 0
+      "written": 0,
+      "qa": 0
+     },
+     "mathbank": {
+      "mcq": 0,
+      "tf": 0,
+      "written": 0,
+      "qa": 157
      }
     }
    },
    "questions": {
-    "total": 100,
+    "total": 257,
     "mcq": 99,
     "tf": 1,
     "written": 0,
-    "short": 0
+    "short": 0,
+    "qa": 157
    }
   },
   "english": {
@@ -835,20 +861,24 @@ window.CONTENT_INDEX = {
     "guideWritten": 0,
     "pdfBank": 0,
     "englishBank": 123,
+    "mathBank": 0,
     "uniqueMcq": 223,
     "uniqueTf": 25,
     "uniqueWritten": 1,
     "uniqueShort": 1,
+    "uniqueQa": 0,
     "sources": {
      "quizzes": {
       "mcq": 134,
       "tf": 0,
-      "written": 1
+      "written": 1,
+      "qa": 0
      },
      "english": {
       "mcq": 89,
       "tf": 25,
-      "written": 0
+      "written": 0,
+      "qa": 0
      }
     }
    },
@@ -857,7 +887,8 @@ window.CONTENT_INDEX = {
     "mcq": 223,
     "tf": 25,
     "written": 1,
-    "short": 1
+    "short": 1,
+    "qa": 0
    }
   },
   "ppcs": {
@@ -955,15 +986,18 @@ window.CONTENT_INDEX = {
     "guideWritten": 0,
     "pdfBank": 0,
     "englishBank": 0,
+    "mathBank": 0,
     "uniqueMcq": 46,
     "uniqueTf": 1,
     "uniqueWritten": 0,
     "uniqueShort": 0,
+    "uniqueQa": 0,
     "sources": {
      "quizzes": {
       "mcq": 46,
       "tf": 1,
-      "written": 0
+      "written": 0,
+      "qa": 0
      }
     }
    },
@@ -972,7 +1006,8 @@ window.CONTENT_INDEX = {
     "mcq": 46,
     "tf": 1,
     "written": 0,
-    "short": 0
+    "short": 0,
+    "qa": 0
    }
   }
  },
@@ -994,33 +1029,45 @@ window.CONTENT_INDEX = {
   "guideWritten": 115,
   "pdfBank": 120,
   "englishBank": 123,
+  "mathBank": 157,
   "uniqueMcq": 1382,
   "uniqueTf": 30,
   "uniqueWritten": 118,
+  "uniqueQa": 157,
   "uniqueShort": 3,
   "sources": {
    "quizzes": {
     "mcq": 491,
     "tf": 5,
-    "written": 3
+    "written": 3,
+    "qa": 0
    },
    "guide": {
     "mcq": 682,
     "tf": 0,
-    "written": 115
+    "written": 115,
+    "qa": 0
    },
    "pdf": {
     "mcq": 120,
     "tf": 0,
-    "written": 0
+    "written": 0,
+    "qa": 0
+   },
+   "mathbank": {
+    "mcq": 0,
+    "tf": 0,
+    "written": 0,
+    "qa": 157
    },
    "english": {
     "mcq": 89,
     "tf": 25,
-    "written": 0
+    "written": 0,
+    "qa": 0
    }
   },
-  "questions": 1530,
+  "questions": 1687,
   "typeConflicts": 0,
   "duplicates": 17,
   "duplicatesExact": 6

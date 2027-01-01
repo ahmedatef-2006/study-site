@@ -266,8 +266,8 @@ const QUIZZES = {
      "صح",
      "خطأ"
     ],
-    "a": 1,
-    "w": "نص + رقم = TypeError، لازم تحويل النوع الأول."
+    "a": 0,
+    "w": "الجملة صح: نص + رقم = TypeError، لازم تحويل النوع الأول (زي int(\"5\") + 3)."
    },
    {
     "t": "short",
@@ -3701,7 +3701,7 @@ const QUIZZES = {
     "w": "الصح: interested in."
    },
    {
-    "q": "The data ____ analysed before the model was trained.",
+    "q": "The dataset ____ analysed before the model was trained.",
     "o": [
      "is",
      "was",
@@ -3709,7 +3709,7 @@ const QUIZZES = {
      "be"
     ],
     "a": 1,
-    "w": "data هنا مفرد كمجموعة معالجة؛ والأشهر في السياق الأكاديمي: was analysed قبل تدريب الموديل."
+    "w": "The dataset مفرد → was. (data ممكن تيجي جمع في الكتابة الأكاديمية، فالسؤال بيستخدم dataset عشان تبقى فيه إجابة واحدة واضحة.)"
    },
    {
     "q": "She works ____ a network administrator.",
@@ -4689,15 +4689,15 @@ const QUIZZES = {
     "w": "الجمع المنتهي بـ s بياخد ' بس."
    },
    {
-    "q": "Her name is Sara — مش ____ name.",
+    "q": "____ name is Sara, and she is my sister.",
     "o": [
      "Hers",
      "Her's",
      "She's",
      "Her"
     ],
-    "a": 0,
-    "w": "صفة الملكية قبل الاسم: Her name."
+    "a": 3,
+    "w": "قبل الاسم بنستخدم صفة الملكية Her: Her name is Sara. (Hers بتيجي لوحدها في آخر الجملة، وShe\u2019s = she is)."
    },
    {
     "q": "This book is ____.",

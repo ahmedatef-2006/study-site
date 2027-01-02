@@ -487,7 +487,7 @@
         out.cta = 'ابدأ المراجعة';
       } else if (type === 'sim') {
         var info = simInfo(x.id);
-        out.title = 'محاكاة سريعة — ' + x.name;
+        out.title = 'محاكاة الفاينل — اختيارية — ' + x.name;
         out.sub = (info ? info.draw + ' سؤال من ' + info.pool + ' متاح' : 'محاكاة على بنك المادة') + ' · إعدادات تدريبية';
         out.href = simHref(x.id);
         out.cta = 'ابدأ المحاكاة';
@@ -514,8 +514,10 @@
     }
 
     if (u.hours <= 36) {
+      /* قبل الامتحان: المراجعة الأول، والمحاكاة اختيارية (زرار لوحده في الكارت) */
       var why1 = 'امتحانها قرّب';
       if (u.due) return step('mistakes', u, why1);
+      if (u.lastHour) return step('examNight', u, why1);
       if (!u.simDone && u.hours > 3) return step('sim', u, why1);
       return step('examNight', u, why1);
     }

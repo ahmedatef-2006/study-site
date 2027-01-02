@@ -1,0 +1,87 @@
+/* ===== هوية المنصة الموحّدة — بتتحمّل بعد CSS كل عائلة صفحات =====
+   بتوحّد الألوان والخطوط والحواف والظلال والحركة والوصول، من غير ما تغيّر تخطيط أي صفحة. */
+:root{
+  --bg:#070A10; --bg-soft:#0B1017; --card:#101725; --card-2:#0E1520;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --text:#EEF3FF; --muted:#98A5BE; --muted-2:#6C7893;
+  --brand:#6E8BFF; --brand-2:#9B7BFF;
+  --ok:#2FD08A; --bad:#FF6B7A; --warn:#FFC24B;
+  --r-xs:10px; --r-sm:12px; --r-md:18px; --r-lg:24px; --r-xl:30px;
+  --shadow-1:0 2px 10px -6px rgba(0,0,0,.5);
+  --shadow-2:0 18px 40px -28px rgba(0,0,0,.85);
+  --t-fast:.16s; --t-med:.28s; --ease:cubic-bezier(.22,.7,.24,1);
+  /* أسماء العائلات القديمة مربوطة بالهوية */
+  --txt:var(--text); --mut:var(--muted); --acc:var(--brand);
+  --card2:var(--card-2); --code-bg:#0B0F16;
+  --font:"Noto Kufi Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#F4F6FC; --bg-soft:#FFFFFF; --card:#FFFFFF; --card-2:#F7F9FF;
+  --line:rgba(14,22,40,.14); --line-2:rgba(14,22,40,.22);
+  --text:#0E1524; --muted:#3F4C66; --muted-2:#556480;
+  --brand:#2F4FD8; --brand-2:#6B3FD0;
+  --ok:#0F8A5B; --bad:#C42A3C; --warn:#8A5A00;
+  --shadow-1:0 2px 10px -6px rgba(16,24,40,.18);
+  --shadow-2:0 18px 40px -30px rgba(16,24,40,.28);
+  --txt:var(--text); --mut:var(--muted); --acc:var(--brand);
+  --card2:var(--card-2); --code-bg:#F2F5FA;
+}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.8}
+body{font-size:15.5px;-webkit-font-smoothing:antialiased;background-attachment:fixed}
+h1,h2,h3,h4{line-height:1.35;letter-spacing:-.3px;color:var(--text)}
+h1{font-size:clamp(24px,3.4vw,34px)}
+h2{font-size:clamp(19px,2.3vw,24px)}
+h3{font-size:clamp(16px,1.9vw,19px)}
+p,li{line-height:1.85}
+a{color:inherit}
+::selection{background:color-mix(in srgb,var(--brand) 35%,transparent);color:var(--text)}
+
+/* الوصول: تركيز موحّد لكل عنصر تفاعلي */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--brand);outline-offset:2px;border-radius:10px
+}
+
+/* مكوّنات مشتركة: نفس الحواف والظلال والحركة في كل العائلات */
+.card,.panel,.concept,.check,.src-card,.src,.box,.term-row,.opt,.btn,.chip,.tag,.seg,.tabs button{
+  transition:background var(--t-fast) var(--t-fast),border-color var(--t-fast),color var(--t-fast),transform var(--t-fast),box-shadow var(--t-fast)
+}
+.card,.panel,.concept,.check,.src-card{border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--shadow-1)}
+.concept,.src-card{border-radius:var(--r-md)}
+.btn,.chip,.tag{border-radius:var(--r-sm)}
+.btn{font-weight:700}
+.chip{font-weight:700;border:1px solid var(--line);background:var(--card)}
+.chip:hover{border-color:var(--line-2)}
+.opt{border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card-2)}
+.opt:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.opt.correct{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.wrong{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.example{border-inline-start:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:10px}
+.progress-line,.bar,.q-progress{border-radius:99px;overflow:hidden}
+.progress-line i,.bar i,.q-progress i{background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width var(--t-med) var(--ease)}
+.term-row{border-radius:10px;background:var(--bg-soft)}
+.seg{border-radius:12px;overflow:hidden}
+
+/* الحركة: خفيفة وبتحترم تقليل الحركة */
+@keyframes idRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes idPop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: no-preference){
+  body{transition:background-color var(--t-med) ease,color var(--t-med) ease}
+  .card,.panel,.concept,.check,.src-card{animation:idRise .4s var(--ease) both}
+  .score,.result,.exam-sum{animation:idPop .32s var(--ease) both}
+  .btn:hover,.chip:hover{transform:translateY(-1px)}
+  .opt.correct{animation:idPop .3s var(--ease)}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+/* موبايل: أهداف لمس مريحة */
+@media (pointer:coarse), (max-width:640px){
+  .btn,.chip,.seg button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .opt{min-height:52px}
+}
+
+/* ===== الأزرار الممتلئة: نص أبيض لازم يعدّي 4.5:1 في الوضع الليلي والنهاري ===== */
+:root{--btn-a:#4058D6;--btn-b:#6F49D8}
+html[data-theme="light"]{--btn-a:#2F4FD8;--btn-b:#5B3FD1}
+.btn.primary,.btn-primary{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));border-color:var(--btn-a);color:#fff}
+.btn.primary:hover,.btn-primary:hover{background:linear-gradient(135deg,var(--btn-b),var(--btn-a));border-color:var(--btn-b)}

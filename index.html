@@ -7,7 +7,8 @@
 <meta name="description" content="كل محاضرات وملفات الدفعة، اختبارات على كل جزء من المنهج، ومواعيد الامتحانات والتسليمات في مكان واحد.">
 <meta name="theme-color" content="#070A10">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="assets/css/app.css?v=16">
+<link rel="stylesheet" href="assets/css/app.css?v=31">
+<link rel="stylesheet" href="assets/css/identity.css?v=3">
 </head>
 <body>
 <header class="site-head"><div class="wrap" data-head></div></header>
@@ -17,26 +18,17 @@
     <span class="eyebrow">● دفعة 2026 / 2027 — جامعة القاهرة الجديدة التكنولوجية</span>
     <h1>كل المنهج <span class="grad">في مكان واحد.</span></h1>
     <p class="lead">محاضراتك وشرحها واختباراتها ومواعيد الفاينلز — وابدأ من اللي يهمك دلوقتي.</p>
-    <div class="hero-actions" style="margin-bottom:6px"><a class="btn btn-primary" href="pages/my-study.html">مذاكرتي</a><a class="btn btn-ghost" href="pages/plan.html">خطة المذاكرة</a></div>
+    <div id="resume"></div>
     <div class="stats-strip" id="stats"></div>
+    <div class="hero-subjects" id="heroSubjects"></div>
   </section>
-
-  <section class="sec-tight" id="resume-sec"><div id="resume"></div></section>
-
-  <section class="sec-tight">
-    <div class="sec-head"><div><h2>أقرب امتحان</h2><p>الموعد الجاي على الجدول</p></div>
-      <a class="chip" href="pages/exams.html">كل المواعيد ←</a></div>
-    <div id="next-exam"></div>
-  </section>
-
-  <section class="sec-tight"><div id="today"></div></section>
 
   <section id="subjects">
     <div class="sec-head">
       <div><h2>المواد الست</h2><p>كل مادة فيها محاضراتها وشرحها واختباراتها</p></div>
     </div>
     <div class="searchbar">
-      <span aria-hidden="true">🔎</span>
+      <span class="sb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg></span>
       <input id="searchInput" placeholder="دوّر على مادة أو محاضرة" aria-label="بحث">
     </div>
     <div class="lectures" id="searchResults"></div>
@@ -55,6 +47,6 @@
 <script src="assets/js/quizzes.js?v=15"></script>
 <script src="assets/js/lessons.js?v=11"></script>
 <script src="assets/js/content-index.js?v=5"></script>
-<script src="assets/js/site.js?v=11"></script>
-<script src="assets/js/app.js?v=23"></script>
+<script src="assets/js/site.js?v=12"></script>
+<script src="assets/js/app.js?v=28"></script>
 </body></html>

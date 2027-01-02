@@ -103,37 +103,98 @@ function homeStats(){
     [t.lessons,'شرح جاهز']
   ];
 }
+function renderHeroSubjects(){
+  const box=$('#heroSubjects'); if(!box) return;
+  box.innerHTML=HUB.build().subjects.map(s=>
+    `<a class="hs-chip" href="${HUB.subjectHref(s.id)}" style="--accent:${s.accent}">
+       <i aria-hidden="true"></i><span>${s.name}</span><b dir="ltr">${s.totals.questions}</b></a>`).join('');
+}
 function renderStats(){
   const st=$('#stats'); if(!st) return;
   st.innerHTML=homeStats().map(([v,l])=>`<span class="stat-item"><b>${v}</b>${l}</span>`).join('<i>·</i>');
 }
 function renderResume(){
   const box=$('#resume'); if(!box) return;
+  const now=Date.now();
+  /* امتحان شغّال دلوقتي: الكارت بيقوله بدل ما يقترح مراجعة مادة تانية */
+  const live=HUB.build().subjects.filter(s=>s.exam)
+    .find(s=>HUB.examStart(s.exam)<=now && now<HUB.examEnd(s.exam));
+  if(live){
+    const lhL=live.lastHour?`<a class="btn btn-ghost" href="${pageBase()}${live.lastHour.replace(/^pages\//,'')}">${live.lastHourIsNight?'مراجعة ليلة الامتحان':'ملخص آخر ساعة'}</a>`:'';
+    box.innerHTML=`<div class="resume-card" style="--accent:${live.accent}">
+      <div class="rc-head"><span class="rc-eyebrow">امتحان شغّال دلوقتي</span>
+        <span class="rc-when">لحد ${live.exam.end||live.exam.time||''}</span></div>
+      <span class="rc-sub" style="--accent:${live.accent}">${live.name}</span>
+      <h2>${live.name} — الامتحان بدأ ${live.exam.time}</h2>
+      <p>فاينل · ${live.exam.time}${live.exam.end?'–'+live.exam.end:''}${live.exam.room?' · قاعة '+live.exam.room:''}</p>
+      <div class="rc-actions">
+        <a class="btn btn-primary" href="${pageBase()}exams.html">كل المواعيد</a>
+        ${lhL}
+        <a class="btn btn-ghost" href="${pageBase()}my-study.html">مذاكرتي</a>
+      </div>
+    </div>`;
+    return;
+  }
   const step=HUB.study.nextStep();
+  const nx=HUB.nextExam();
+  const nxSub=nx?HUB.subjById(nx.subject):null;
+  /* سطر الامتحان: بيظهر مرة واحدة بس هنا — مفيش تكرار في الصفحة */
+  const examRow = nx ? `<div class="rc-exam" style="--accent:${(nxSub&&nxSub.accent)||'var(--brand)'}">
+      <span class="tag exam">فاينل</span>
+      <b>${nxSub?nxSub.name:nx.title}</b>
+      <span class="rc-exam-when" dir="auto">${fmtDate(nx.date)} · ${fmtTime(nx)}${nx.room?' · قاعة '+nx.room:''}</span>
+      <span class="rc-exam-left">${HUB.humanLeft(HUB.examStart(nx)-Date.now())}</span>
+      <a class="chip" href="${pageBase()}exams.html">كل المواعيد</a>
+    </div>` : '';
   if(!step){
     box.innerHTML=`<div class="resume-card new">
       <div class="rc-head"><span class="rc-eyebrow">اعمل إيه دلوقتي</span></div>
       <h2>لسه ما بدأتش</h2>
       <p>اختار مادة من الست تحت، وابدأ من أول محاضرة — كل محاضرة وراها اختبار قصير بيقولك إيه اللي محتاج تراجعه.</p>
-      <div class="rc-actions"><a class="btn btn-primary" href="#subjects">ابدأ المذاكرة</a>
-      <a class="btn btn-ghost" href="${pageBase()}exams.html">شوف جدول الامتحانات</a></div></div>`;
+      <div class="rc-actions"><a class="btn btn-primary" href="#subjects">ابدأ المذاكرة</a></div>
+      ${examRow}</div>`;
     return;
   }
-  const examSoon = step.examAt && step.hours > 0 && step.hours <= 36;
-  const nx = HUB.nextExam();
-  const s = nx ? HUB.subjById(nx.subject) : null;
+  const h=step.hours;
+  const soon = h!=null && h>0 && h<=36;
+  /* طريق واضح لملخص آخر ساعة من غير قسم «أذاكر إيه النهاردة» */
+  const nxSubB = nx ? HUB.build().subjects.find(s=>s.id===nx.subject) : null;
+  const lhNx = nxSubB && nxSubB.lastHour ? nxSubB.lastHour : null;
+  const lhNxLabel = nxSubB && nxSubB.lastHourIsNight ? 'مراجعة ليلة الامتحان' : 'ملخص آخر ساعة';
+  const simNx = nxSubB ? HUB.simHref(nxSubB.id) : null;
+  /* قبل الامتحان: الزرار الأساسي بيروح لمسار مراجعة واضح (الملخص)، والمحاكاة اختيارية */
+  const cta = soon ? (h<=6 ? 'مراجعة سريعة قبل الامتحان' : 'ابدأ مراجعة قبل الامتحان') : step.cta;
+  const primaryHref = (soon && lhNx) ? pageBase()+lhNx.replace(/^pages\//,'') : step.href;
+  const primaryIsLh = lhNx && String(primaryHref).replace(/^pages\//,'')===String(lhNx).replace(/^pages\//,'');
+  const spSid = step.sid||step.id||step.subject;
+  const sp = spSid ? HUB.study.subjectProgress(spSid) : null;
+  const spct = sp ? sp.pct : 0;
   box.innerHTML=`<div class="resume-card" style="--accent:${step.accent}">
     <div class="rc-head"><span class="rc-eyebrow">اعمل إيه دلوقتي</span>
       <span class="rc-when">${step.why}</span></div>
     <span class="rc-sub" style="--accent:${step.accent}">${step.name}</span>
     <h2>${step.title}</h2>
     <p>${step.sub}</p>
-    ${examSoon && nx ? `<p class="mini" style="margin-top:2px">فاينل ${s?s.name:nx.title} · ${fmtDate(nx.date)} ${fmtTime(nx)}${nx.room?' · قاعة '+nx.room:''} · ${HUB.humanLeft(HUB.examStart(nx)-Date.now())}</p>` : ''}
     <div class="rc-actions">
-      <a class="btn btn-primary" href="${step.href}">${step.cta}</a>
+      <a class="btn btn-primary" href="${primaryHref}">${cta}</a>
       <a class="btn btn-ghost" href="${pageBase()}my-study.html">مذاكرتي</a>
-    </div></div>`;
+      ${(lhNx && !primaryIsLh)?`<a class="btn btn-ghost" href="${pageBase()}${lhNx.replace(/^pages\//,'')}">${lhNxLabel}</a>`:''}
+      ${(soon && simNx)?`<a class="btn btn-ghost" href="${pageBase()}${simNx.replace(/^pages\//,'')}">محاكاة الفاينل — اختيارية</a>`:''}
+    </div>
+    <div class="rc-deco" aria-hidden="true">
+      <svg viewBox="0 0 160 160" role="presentation" focusable="false">
+        <circle cx="80" cy="80" r="56" fill="none" stroke="var(--line-2)" stroke-width="12"/>
+        <circle cx="80" cy="80" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"
+          stroke-dasharray="352" stroke-dashoffset="${Math.max(0,Math.round(352*(1-spct/100)))}" transform="rotate(-90 80 80)"/>
+        <text x="80" y="88" text-anchor="middle" font-size="26" font-weight="800" fill="var(--text)" font-family="sans-serif" dir="ltr">${spct>0?spct+'%':'—'}</text>
+      </svg>
+      <span class="rc-deco-cap">${spct>0?'تقدمك في المادة':'لسه ما بدأتش'}</span>
+      <span class="rc-deco-name">${step.name}</span>
+    </div>
+    ${examRow}
+  </div>`;
 }
+
 function timeAgo(ts){
   const m=Math.round((Date.now()-ts)/60000);
   if(m<2) return 'دلوقتي';
@@ -184,8 +245,9 @@ function subjectCard(s){
     ? `الشرح: ${s.totals.lessons} من ${s.totals.lectures} محاضرة`
     : `${s.totals.lessons} شرح جاهز`;
   return `<a class="subject-card" href="${HUB.subjectHref(s.id)}" style="--accent:${s.accent}">
-    <div class="top"><div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]||ICONS.code}</svg></div>
-    <span class="code">${s.code}</span></div>
+    <div class="top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.icon]||ICONS.code}</svg></div>
+    <span class="code">${s.code}</span>
+    <span class="sc-pct" title="تقدمك في المادة" dir="ltr">${pr.pct}%</span></div>
     <div><h3>${s.name}</h3><p>${s.blurb}</p></div>
     <div class="sc-line">${examLine?`<span class="sc-exam">${examLine}</span>`:''}
       <span class="sc-counts">${s.totals.lectures} محاضرة · ${s.totals.questions} سؤال</span></div>
@@ -193,9 +255,24 @@ function subjectCard(s){
     <div class="foot"><span>${stateLine}</span><span class="go">${pr.quiz?`✓ ${pr.quiz}/${pr.total}`:'افتح ←'}</span></div>
   </a>`;
 }
+/* ===== ظهور هادي للعناصر عند التمرير (بيتحترم prefers-reduced-motion) ===== */
+function revealInit(){
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets=$$('main > section');
+  if(reduce||!('IntersectionObserver' in window)){ targets.forEach(t=>t.classList.add('is-in')); return; }
+  targets.forEach((t,i)=>{ t.classList.add('reveal'); t.style.setProperty('--rd',(i*60)+'ms'); });
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  targets.forEach(t=>io.observe(t));
+  /* شبكة أمان: أي حاجة ما اتكشفتش خلال ١.٢ ثانية تظهر عادي */
+  setTimeout(()=>targets.forEach(t=>t.classList.add('is-in')),1200);
+}
+
 function renderHome(){
   const box=$('#subjectCards'); if(!box)return;
   box.innerHTML=HUB.build().subjects.map(subjectCard).join('');
+  revealInit();
 }
 function renderErrors(){
   const box=$('#my-errors'); if(!box) return;
@@ -508,6 +585,6 @@ function renderSearch(){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  themeInit();renderStats();renderResume();renderNextExamHome();renderTodayHome();
+  themeInit();renderStats();renderHeroSubjects();renderResume();
   renderHome();renderErrors();renderUpdates();renderSubject();renderExams();renderSearch();renderCountdown();
 });

@@ -202,9 +202,11 @@
 
   function nav2(){
     var prev = L.prev, next = L.next;
+    var quizBtn = '<a class="btn" style="border-color:var(--acc);font-weight:800" href="quiz.html?s=data&l='+encodeURIComponent(n)+'">اختبر نفسك في المحاضرة ←</a>';
     return '<div class="nav2 noprint">'+
       (prev?'<a class="btn" href="data-'+esc(prev)+'.html">→ المحاضرة '+esc(prev)+'</a>':'<span></span>')+
       (next?'<a class="btn" href="data-'+esc(next)+'.html">المحاضرة '+esc(next)+' ←</a>':'<span></span>')+
+      quizBtn+
     '</div>';
   }
 

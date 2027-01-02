@@ -89,6 +89,8 @@ function clockHTML(ms){const p=cdParts(ms);
   return [['يوم',p.d],['ساعة',p.h],['دقيقة',p.m],['ثانية',p.s]]
     .map(([l,v])=>`<span class="cd-unit"><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`).join('')}
 function pageBase(){return location.pathname.indexOf('/pages/')>-1?'':'pages/'}
+/* مسارات الفهرس بتبدأ بـ pages/ — ولو إحنا جوه pages/ لازم تتشال عشان مايبقاش pages/pages/ */
+function relHref(p){ if(!p) return p; return location.pathname.indexOf('/pages/')>-1 ? String(p).replace(/^pages\//,'') : String(p); }
 const H=()=>window.HUB;
 
 /* ===== الرئيسية ===== */
@@ -232,7 +234,7 @@ function stateChip(item){
 function lectureRow(s,item){
   const st=item.core?HUB.study.stateOf(s.id,item.n):null;
   const acts=[];
-  if(item.guide) acts.push(`<a class="chip" href="${item.guide}">الشرح الكامل</a>`);
+  if(item.guide) acts.push(`<a class="chip" href="${relHref(item.guide)}">الشرح الكامل</a>`);
   if(item.lesson) acts.push(`<a class="chip" href="${HUB.lessonHref(s.id,item.n)}">${item.guide?'شرح مختصر':'الشرح'}</a>`);
   const fname=String(item.file||'').split('/').pop();
   acts.push(`<a class="chip file-chip" href="${HUB.fileUrl(s.id,item.file)}" target="_blank" rel="noopener" title="${fname}">${fname||'الملف'}</a>`);
@@ -294,8 +296,8 @@ function renderSubject(){
     s.lastHour?`<a class="btn btn-ghost" href="${pageBase()}${s.lastHour.replace(/^pages\//,'')}">${s.lastHourIsNight?'مراجعة ليلة الامتحان':'ملخص آخر ساعة'}</a>`:'',
     s.extras.lastLecture?`<a class="btn btn-ghost" href="${pageBase()}last-lecture-en.html">مراجعة آخر محاضرة</a>`:'',
     s.night?`<a class="btn btn-ghost" href="${pageBase()}${s.night.replace(/^pages\//,'')}">ليلة الامتحان</a>`:'',
-    s.guideHub&&s.counts.guideUnits?`<a class="btn btn-ghost" href="${s.guideHub}">الشرح الكامل (${s.counts.guideUnits} وحدات)</a>`:'',
-    s.pdfBankHref&&s.counts.pdfBank?`<a class="btn btn-ghost" href="${s.pdfBankHref}">بنك ملف الدكتور (${s.counts.pdfBank} سؤال)</a>`:''
+    s.guideHub&&s.counts.guideUnits?`<a class="btn btn-ghost" href="${relHref(s.guideHub)}">الشرح الكامل (${s.counts.guideUnits} وحدات)</a>`:'',
+    s.pdfBankHref&&s.counts.pdfBank?`<a class="btn btn-ghost" href="${relHref(s.pdfBankHref)}">بنك ملف الدكتور (${s.counts.pdfBank} سؤال)</a>`:''
   ].filter(Boolean).join('');
   root.innerHTML=`
     <div class="subj-head" style="--accent:${s.accent}">
@@ -351,7 +353,7 @@ function renderSubject(){
         <div class="num">${String(g.unit).padStart(2,'0')}</div>
         <div class="lr-body"><b>${g.title}</b>
           <div class="lr-meta"><span class="k">وحدة شرح</span><span>${g.mcq} سؤال</span><span class="cstate cs-full">متاح بالكامل</span></div></div>
-        <div class="lr-acts"><a class="chip" href="${g.href}">الشرح الكامل</a></div></div>`).join('');
+        <div class="lr-acts"><a class="chip" href="${relHref(g.href)}">الشرح الكامل</a></div></div>`).join('');
       return `<div class="lectures">${s.files.map(l=>lectureRow(s,l)).join('')}${gOnly}${extra}</div>`;
     },
     bank:()=>{
@@ -490,7 +492,7 @@ function renderSearch(){
       const terms=L&&L.terms?L.terms.map(t=>Array.isArray(t)?t[0]+' '+(t[1]||''):((t.w||'')+' '+(t.ar||''))).join(' '):'';
       items.push({
         t:it.title, s:s.name+' · '+(HUB.KIND_LABEL[it.kind]||'ملف'), accent:s.accent,
-        href:it.guide||(it.core&&it.lesson?HUB.lessonHref(s.id,it.n):HUB.fileUrl(s.id,it.file)),
+        href:relHref(it.guide)||(it.core&&it.lesson?HUB.lessonHref(s.id,it.n):HUB.fileUrl(s.id,it.file)),
         hay:(it.title+' '+s.name+' '+s.en+' '+s.code+' '+(s.keywords||'')+' '+it.n+' '+terms).toLowerCase()
       });
     });

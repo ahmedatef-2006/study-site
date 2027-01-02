@@ -165,6 +165,9 @@
     if (item.quiz) base += Math.min(15, Math.round(item.quiz * 0.8));
     return Math.min(60, Math.max(5, Math.round(base / 5) * 5));
   }
+  /* مسارات الفهرس بتبدأ بـ pages/ — بتتشال لو إحنا جوه pages/ */
+  function relPath(p) { if (!p) return p; return IN_PAGES ? String(p).replace(/^pages\//, '') : String(p); }
+
   function fileUrl(sid, file) {
     if (/^https?:/i.test(file)) return file;
     return (IN_PAGES ? '../' : '') + file;
@@ -497,14 +500,14 @@
         var lec = lessonHrefFor(x);
         out.title = 'كمّل ' + x.name + ' — ' + (lec.title || ('محاضرة ' + lec.n));
         out.sub = 'كنت واقف هنا · ' + counter(x.quiz, x.total) + ' حليت اختبارها';
-        out.href = lec.guide || lessonHref(x.id, lec.n);
+        out.href = relPath(lec.guide) || lessonHref(x.id, lec.n);
         out.cta = 'استكمل';
       } else {
         var nx = nextLecture(x.id) || { n: '01' };
         var lec2 = x.subject.lectures.filter(function (l) { return String(l.n) === String(nx.n); })[0] || { n: nx.n, title: '' };
         out.title = 'ابدأ ' + x.name + ' — ' + (lec2.title || ('محاضرة ' + lec2.n));
         out.sub = 'لسه ما فتحتهاش · ' + lecturesCount(x.total) + ' في المادة';
-        out.href = lec2.guide || lessonHref(x.id, lec2.n);
+        out.href = relPath(lec2.guide) || lessonHref(x.id, lec2.n);
         out.cta = 'ابدأ';
       }
       return out;
@@ -605,7 +608,7 @@
             title: KIND_LABEL[l.kind] + ' ' + l.n + ': ' + l.title,
             sub: s.name + ' · فاضل ' + days + ' يوم على الامتحان · ≈' + l.minutes + ' دقيقة',
             minutes: l.minutes,
-            href: l.guide || (l.lesson ? lessonHref(s.id, l.n) : fileUrl(s.id, l.file)),
+            href: relPath(l.guide) || (l.lesson ? lessonHref(s.id, l.n) : fileUrl(s.id, l.file)),
             quizHref: l.quiz ? quizHref(s.id, l.n) : null,
             cta: l.lesson ? 'افتح الشرح' : 'افتح الملف'
           });

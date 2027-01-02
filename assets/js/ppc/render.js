@@ -289,5 +289,5 @@
     var saved = localStorage.getItem('ppcTheme');
     if(saved) document.documentElement.setAttribute('ppc-theme', saved);
   }catch(e){}
-  document.title = L.title + ' — PP&C · NCTU';
+  document.title = L.title + ' — PP&C · NCTU — ذاكرلي شكراً';
 })();

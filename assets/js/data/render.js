@@ -278,5 +278,5 @@
     var saved = localStorage.getItem('dataTheme');
     if(saved) document.documentElement.setAttribute('data-theme', saved);
   }catch(e){}
-  document.title = L.title + ' — Data Fundamentals AID 125';
+  document.title = L.title + ' — Data Fundamentals AID 125 — ذاكرلي شكراً';
 })();

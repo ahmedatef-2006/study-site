@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>امتحان تجريبي — منصة الدفعة</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=31">
+<title>امتحان تجريبي — ذاكرلي شكراً</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/icon-16.png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="stylesheet" href="../assets/css/app.css?v=37">
 <style>
 .exam-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0 16px}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px;
@@ -29,12 +31,12 @@
     <div id="quiz"><div class="note">بنحمّل المحاكاة…</div></div>
   </div>
 </main>
-<footer class="site-foot"><div class="wrap"><span>منصة الدفعة</span><span>الأسئلة من بنك أسئلة المحاضرات.</span></div></footer>
-<script src="../assets/js/data.js?v=12"></script>
+<footer class="site-foot"><div class="wrap"><span>ذاكرلي شكراً</span><span>الأسئلة من بنك أسئلة المحاضرات.</span></div></footer>
+<script src="../assets/js/data.js?v=13"></script>
 <script src="../assets/js/quizzes.js?v=15"></script>
 <script src="../assets/js/content-index.js?v=5"></script>
-<script src="../assets/js/site.js?v=12"></script>
-<script src="../assets/js/app.js?v=28"></script>
+<script src="../assets/js/site.js?v=15"></script>
+<script src="../assets/js/app.js?v=29"></script>
 <script src="../assets/js/sim.js?v=11"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -42,7 +44,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var sid=p.get('s')||'math';
   var want=parseInt(p.get('n')||'30',10);
   var s=(typeof SUBJECTS!=='undefined'?SUBJECTS:[]).find(function(x){return x.id===sid;})||{id:sid,name:sid,code:'',accent:'#8FB0FF'};
-  document.title='محاكاة الفاينل — '+s.name+' — منصة الدفعة';
+  document.title='محاكاة الفاينل — '+s.name+' — ذاكرلي شكراً';
   /* المواد اللي ليها محاكاة متخصصة: نوضّح الفرق ونوصّل للمحاكاة المقصودة */
   var SPECIAL={english:'exam-english.html',programming:'exam-programming.html'};
   var note=document.getElementById('simNote');

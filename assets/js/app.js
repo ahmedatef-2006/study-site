@@ -88,6 +88,9 @@ function cdParts(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000);return {d:Mat
 function clockHTML(ms){const p=cdParts(ms);
   return [['يوم',p.d],['ساعة',p.h],['دقيقة',p.m],['ثانية',p.s]]
     .map(([l,v])=>`<span class="cd-unit"><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`).join('')}
+/* جمع عربي صح: ساعة · ساعتين · ٣ ساعات · ١١ ساعة */
+function arN(n,one,two,few,many){n=Math.abs(+n||0);if(n===1)return one;if(n===2)return two;const m=n%100;return n+' '+(m>=3&&m<=10?few:many)}
+function arUnit(n,u){const S={d:['يوم','يومين','أيام','يوم'],h:['ساعة','ساعتين','ساعات','ساعة'],m:['دقيقة','دقيقتين','دقايق','دقيقة'],s:['ثانية','ثانيتين','ثواني','ثانية']}[u];return arN(n,S[0],S[1],S[2],S[3])}
 function pageBase(){return location.pathname.indexOf('/pages/')>-1?'':'pages/'}
 /* مسارات الفهرس بتبدأ بـ pages/ — ولو إحنا جوه pages/ لازم تتشال عشان مايبقاش pages/pages/ */
 function relHref(p){ if(!p) return p; return location.pathname.indexOf('/pages/')>-1 ? String(p).replace(/^pages\//,'') : String(p); }
@@ -198,9 +201,9 @@ function renderResume(){
 function timeAgo(ts){
   const m=Math.round((Date.now()-ts)/60000);
   if(m<2) return 'دلوقتي';
-  if(m<60) return 'قبل '+m+' دقيقة';
-  const h=Math.round(m/60); if(h<24) return 'قبل '+h+' ساعة';
-  const d=Math.round(h/24); return d===1?'امبارح':'قبل '+d+' يوم';
+  if(m<60) return 'قبل '+arUnit(m,'m');
+  const h=Math.round(m/60); if(h<24) return 'قبل '+arUnit(h,'h');
+  const d=Math.round(h/24); return d===1?'امبارح':'قبل '+arUnit(d,'d');
 }
 function renderNextExamHome(){
   const box=$('#next-exam'); if(!box) return;
@@ -537,7 +540,7 @@ function renderCountdown(){
     $$('.mini').forEach(m=>{const t=new Date(m.dataset.until)-Date.now();
       if(t<=0){m.textContent='جاي';return}
       const p=cdParts(t);
-      m.textContent=p.d>0?`بعد ${p.d} يوم و ${p.h} ساعة`:`بعد ${p.h} ساعة و ${p.m} دقيقة`});
+      m.textContent=p.d>0?`بعد ${arUnit(p.d,'d')} و ${arUnit(p.h,'h')}`:`بعد ${arUnit(p.h,'h')} و ${arUnit(p.m,'m')}`});
   };
   tick(); clearInterval(window.__cdTimer); window.__cdTimer=setInterval(tick,1000);
 }

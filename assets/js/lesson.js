@@ -8,7 +8,7 @@
   const root=document.getElementById('lesson');
   if(!s||!lec){root.innerHTML='<div class="tpl">الدرس مش موجود. <a href="../index.html">رجوع للمواد</a></div>';return}
   document.documentElement.style.setProperty('--accent',s.accent);
-  document.title=`${lec.title} — ${s.name}`;
+  document.title=`${lec.title} — ${s.name} — ذاكرلي شكراً`;
   const idx=s.lectures.findIndex(l=>l.n===lid);
   const prev=s.lectures[idx-1], next=s.lectures[idx+1];
   let lang=store.get('lang','ar'), focus=store.get('focus',false);

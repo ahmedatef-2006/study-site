@@ -277,5 +277,5 @@
     var saved = localStorage.getItem('itTheme');
     if(saved) document.documentElement.setAttribute('data-theme', saved);
   }catch(e){}
-  document.title = L.title + ' — IT Essentials ICT 112';
+  document.title = L.title + ' — IT Essentials ICT 112 — ذاكرلي شكراً';
 })();

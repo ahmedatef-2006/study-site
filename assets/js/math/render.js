@@ -288,5 +288,5 @@
     var saved = localStorage.getItem('mathTheme');
     if(saved) document.documentElement.setAttribute('math-theme', saved);
   }catch(e){}
-  document.title = L.title + ' — Mathematics · NCTU';
+  document.title = L.title + ' — Mathematics · NCTU — ذاكرلي شكراً';
 })();

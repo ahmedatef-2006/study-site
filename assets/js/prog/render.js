@@ -277,5 +277,5 @@
     var saved = localStorage.getItem('progTheme');
     if(saved) document.documentElement.setAttribute('data-theme', saved);
   }catch(e){}
-  document.title = L.title + ' — البرمجة FAC112';
+  document.title = L.title + ' — البرمجة FAC112 — ذاكرلي شكراً';
 })();

@@ -58,8 +58,8 @@
     var head = document.querySelector('[data-head]');
     if (!head) return;
     head.innerHTML =
-      '<a class="brand" href="' + hrefOf('index.html') + '"><span class="mark">د</span>' +
-      '<span>منصة الدفعة<small>AI &amp; Data · NCTU</small></span></a>' +
+      '<a class="brand" href="' + hrefOf('index.html') + '"><span class="mark"><img class="mark-img" src="' + (IN_PAGES ? '../' : '') + 'assets/img/zakarly-mark.svg?v=1' + '" alt="" width="38" height="38" decoding="async"></span>' +
+      '<span>ذاكرلي شكراً<small>AI &amp; Data · NCTU</small></span></a>' +
       '<nav class="head-nav" id="headNav" aria-label="التنقل الرئيسي">' + NAV.map(function (i) { return linkHTML(i); }).join('') + '</nav>' +
       '<div class="head-actions">' +
       '<a class="icon-btn" href="' + hrefOf('pages/login.html') + '" title="الدخول والإعدادات" aria-label="الدخول والإعدادات">' +
@@ -121,9 +121,12 @@
   function humanLeft(ms) {
     if (ms <= 0) return 'بدأ';
     var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-    if (d > 0) return 'بعد ' + d + ' يوم و ' + h + ' ساعة';
-    if (h > 0) return 'بعد ' + h + ' ساعة و ' + m + ' دقيقة';
-    return 'بعد ' + m + ' دقيقة';
+    var dayT = function (n) { return ar(n, 'يوم', 'يومين', 'أيام', 'يوم'); };
+    var hrT = function (n) { return ar(n, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'); };
+    var mnT = function (n) { return ar(n, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة'); };
+    if (d > 0) return 'بعد ' + dayT(d) + (h ? ' و ' + hrT(h) : '');
+    if (h > 0) return 'بعد ' + hrT(h) + (m ? ' و ' + mnT(m) : '');
+    return 'بعد ' + mnT(m);
   }
 
   /* ================= فهرس المحتوى الموحد ================= */

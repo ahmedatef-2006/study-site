@@ -186,8 +186,16 @@
   var LASTHOUR = {
     english: 'pages/en-last.html', programming: 'pages/prog-last.html',
     it: 'pages/it-last.html', ppcs: 'pages/ppc-last.html',
-    data: 'pages/data-exam.html', math: 'pages/math-exam.html'
+    data: 'pages/data-exam.html#clock', math: 'pages/math-exam.html#clock'
   };
+  /* محاضرات بدون بنك أسئلة مستقل: بنوصلها بأقرب تدريب فعلي من البنك المرتبط */
+  function practiceFallback(sid, n) {
+    if (sid === 'english' && /^0?9$|^1[0-5]$/.test(String(n))) return 'pages/en-lessons.html#enL' + String(n).padStart(2, '0');
+    if (sid === 'ppcs' && String(n) === '06') return 'pages/ppc-exam.html';
+    if (sid === 'data' && String(n) === '06b') return 'pages/quiz.html?s=data&l=06';
+    return null;
+  }
+
   function lastHourHref(sid) {
     var pg = LASTHOUR[sid];
     return pg ? (IN_PAGES ? '' : 'pages/') + pg.replace(/^pages\//, '') : null;
@@ -219,6 +227,7 @@
       if (ic) ic.units.forEach(function (u) { unitOf[u.n] = u.unit; guideOf[u.n] = u.guide; });
       var items = [], lec = 0, les = 0, lesCore = 0, qcount = 0, written = 0, mins = 0, files = 0;
       s.lectures.forEach(function (l) {
+        l.practiceHref = l.quiz ? null : practiceFallback(s.id, l.n);
         var L = lessonFor(s.id, l.n);
         var Q = quizFor(s.id, l.n);
         var item = {
@@ -228,7 +237,8 @@
           guide: l.guide || guideOf[l.n] || null,
           lesson: !!L, quiz: Q ? Q.length : 0,
           reviewed: (L && L.reviewed) || '',
-          summary: (L && L.summary_ar) || ''
+          summary: (L && L.summary_ar) || '',
+          practiceHref: l.practiceHref || null
         };
         item.core = !!CORE_KINDS[item.kind];
         item.state = (item.lesson || item.guide) && item.quiz ? 'full' : ((item.lesson || item.guide) || item.quiz ? 'partial' : 'file-only');
@@ -286,7 +296,7 @@
         mockPool: (simInfo(s.id) || {}).pool || null,
         night: NIGHT[s.id] || null,
         lastHour: LASTHOUR[s.id] || null,
-        lastHourIsNight: LASTHOUR[s.id] === NIGHT[s.id],
+        lastHourIsNight: String(LASTHOUR[s.id] || '').split('#')[0] === NIGHT[s.id],
         extras: {
           lastHour: !!LASTHOUR[s.id],
           lastLecture: s.id === 'english',
@@ -542,6 +552,10 @@
     var rev = reviewStats();
 
     /* يوم الامتحان: مراجعة قصيرة + أخطاء سابقة، والمحاكاة الطويلة اختيارية */
+    var todayExam = deadlines().filter(function (d) { return d.type === 'exam' && daysTo(d.date) === 0 && examEnd(d).getTime() > Date.now(); })[0] || null;
+    if (todayExam) {
+      next = todayExam;
+    }
     if (next && daysTo(next.date) === 0) {
       var sx = build().subjects.filter(function (x) { return x.id === next.subject; })[0];
       if (sx) {
@@ -563,7 +577,7 @@
           var drawn2 = sx.mockDraw || Math.min(30, sx.mock.questions);
           tasks.push({
             id: 'mock|' + sx.id, kind: 'mock', accent: sx.accent, optional: true,
-            title: 'محاكاة قصيرة (اختياري) — ' + sx.name,
+            title: 'محاكاة الفاينل — اختيارية — ' + sx.name,
             sub: drawn2 + ' سؤال من ' + (sx.mockPool || sx.mock.questions) + ' متاح · لو عندك وقت زيادة بس',
             minutes: 25, href: simHref(sx.id), cta: 'ابدأ المحاكاة'
           });

@@ -159,6 +159,26 @@
     return h;
   }
 
+  /* ---------- قائمة انتظار المصادر: إيه الناقص وإيه المتاح بدله دلوقتي ---------- */
+  function renderQueue(){
+    var rows = [
+      { t: 'نص حوار Supervisor / Trainee الأصلي', need: 'التسجيل أو نص الحوار من المحاضرة',
+        now: '١٠ جمل تدريبية على نفس نقاط الخطأ المؤكدة في الحصة، كل واحدة بسبب وقاعدة ومثال وسؤال' },
+      { t: 'توقيتات الفيديوهات (الدقيقة لكل نقطة)', need: 'تفريغ الفيديوهين أو توقيتات من أحمد',
+        now: 'الفيديوهان مرفوعان بأطوالهم: الجزء الأول ٣٧:٤٠ والجزء التاني ٤٢:٠٢، وجدول التوقيتات جاهز للتفريغ' },
+      { t: 'عدد أسئلة ومدة امتحان الإنجليزي الرسمي', need: 'ورقة الامتحان أو تأكيد رسمي',
+        now: 'محاكاة تدريبية ٦٠ سؤالًا / ٦٠ دقيقة — إعدادات تدريبية مش توزيع رسمي' }
+    ];
+    var h = '<div class="card" id="enQueue"><h2>قائمة انتظار المصادر</h2>';
+    h += '<p class="note">كل حاجة هنا ناقصة مصدرها الأصلي. مبنخترعش محتوى — بنسجّل المتاح دلوقتي، وأول ما المصدر يوصل بتتحول لـ '+badge('official')+'.</p>';
+    h += '<table><thead><tr><th>الحاجة</th><th>المصدر المطلوب</th><th>المتاح حاليًا</th><th>الحالة</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr><td><b>'+esc(r.t)+'</b></td><td>'+esc(r.need)+'</td><td>'+esc(r.now)+'</td><td>'+badge('need')+'</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    return h;
+  }
+
   function renderDict(){
     var h = '<div class="card" id="enDict"><h2>٦) قاموس الكلمات والنطق</h2>';
     h += '<p class="note">اضغط 🔊 لسماع الكلمة. النطق مكتوب بـ IPA، والجزء اللي عليه النبر بحروف كابيتال في عمود «النبر».</p>';
@@ -443,7 +463,7 @@
   function boot(){
     var root=document.getElementById('enx');
     if(!root || !window.EN) return;
-    root.innerHTML = renderMeta()+renderDialogue()+renderDict()+renderReading()+renderExam()+renderPath()+renderQ15();
+    root.innerHTML = renderMeta()+renderDialogue()+renderQueue()+renderDict()+renderReading()+renderExam()+renderPath()+renderQ15();
     mountReading(); mountPath(); mountQ15();
     document.querySelectorAll('.fix').forEach(function(fix){
       var id = fix.getAttribute('data-id');

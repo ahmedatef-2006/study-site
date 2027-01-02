@@ -201,5 +201,5 @@
       '<p><a class="btn" href="data-guide.html">كل المحاضرات</a></p></section>';
   }
 
-  home();
+  if (location.hash === '#clock') minuteView(); else home();
 })();

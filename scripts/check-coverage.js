@@ -27,7 +27,18 @@ for (const [sid, s] of Object.entries(CI.subjects)) {
   (s.guideOnly || []).forEach((g) => { if (!g.href) coverage.gaps.push(`${sid}: وحدة شرح ${g.unit} بدون صفحة`); });
   if (!row.night) coverage.gaps.push(`${sid}: مفيش صفحة ليلة امتحان`);
   if (!row.lastHour) coverage.gaps.push(`${sid}: مفيش صفحة آخر ساعة`);
-  row.missingQuiz.forEach((n) => coverage.gaps.push(`${sid}: محاضرة ${n} بدون بنك أسئلة`));
+  /* ملف زي data:06b هو تكملة للمحاضرة 06 اللي ليها بنك — مش محاضرة ناقصة تدريب */
+  row.coveredByBase = [];
+  row.realMissing = row.missingQuiz.filter((n) => {
+    if (/b$/.test(String(n)) && s.units.some((u) => String(u.n) === String(n).replace(/b$/, '') && u.quiz)) {
+      row.coveredByBase.push(n);
+      return false;
+    }
+    return true;
+  });
+  row.realMissing.forEach((n) => coverage.gaps.push(`${sid}: محاضرة ${n} بدون بنك أسئلة مستقل`));
+  coverage.filesWithoutBank = (coverage.filesWithoutBank || []).concat(row.realMissing.map((n) => sid + ':' + n));
+  coverage.coveredByBase = (coverage.coveredByBase || []).concat(row.coveredByBase.map((n) => sid + ':' + n));
   coverage.subjects.push(row);
 }
 
@@ -81,6 +92,11 @@ if (process.argv.includes('--json')) {
   });
   console.log('\n== فجوات ==');
   console.log(coverage.gaps.length ? coverage.gaps.join('\n') : 'مفيش فجوات');
+  const filesNoBank = coverage.filesWithoutBank || [];
+  console.log('\nمحاضرات بدون بنك مستقل: ' + filesNoBank.length + ' — ' + filesNoBank.join(' · '));
+  if ((coverage.coveredByBase || []).length) {
+    console.log('ملفات بتستخدم بنك المحاضرة الأساسية (مش ناقصة تدريب): ' + coverage.coveredByBase.join(' · '));
+  }
   console.log('\n== أسئلة مختلفة بنفس النص — بتتحسب منفصلة (' + kept.length + ') ==');
   kept.forEach((k, i) => console.log(`${i + 1}. [${k.subject}] ${k.text.slice(0, 60)} → ${k.reason}`));
   console.log('\n== أسئلة متشابهة — بتتحسب مرة واحدة (' + decisions.length + ') ==');

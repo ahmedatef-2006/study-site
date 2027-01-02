@@ -63,8 +63,8 @@
 <script src="../assets/js/quizzes.js?v=15"></script>
 <script src="../assets/js/lessons.js?v=11"></script>
 <script src="../assets/js/content-index.js?v=5"></script>
-<script src="../assets/js/site.js?v=9"></script>
-<script src="../assets/js/app.js?v=21"></script>
+<script src="../assets/js/site.js?v=10"></script>
+<script src="../assets/js/app.js?v=22"></script>
 <script>
 (function(){
   var AR_MONTH=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -133,7 +133,8 @@
         '<div class="ms-sub">حليت اختبار '+counter(p.quiz,p.total)+' · فتحت '+counter(p.opened,p.total)+'</div></div>'+
         '<div class="ms-acts"><a class="'+(started?'primary':'')+'" href="'+href+'">'+(started?'استكمل':'ابدأ')+'</a></div></div>';
     }).join('');
-    el('subjects').innerHTML=panel('تقدمك في كل مادة','اللي بدأته واللي لسه','<div>'+rows+'</div>');
+    el('subjects').innerHTML=panel('تقدمك في كل مادة','المحاضرة بتتحسب مكتملة لما تحل اختبارها — فتح الشرح لوحده بيسجّل «فتحت» بس','<div>'+rows+'</div>'+
+      '<div class="ms-line">«فتحت» = الشرح اتفتح · «حليت اختبار» = المحاضرة اتكملت. الاختبار اللي فيه غلط بيرجعلك في «مراجعة أخطائي».</div>');
   })();
 
   /* ---------- ٤) ملخص سطر واحد ---------- */

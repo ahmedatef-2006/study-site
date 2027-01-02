@@ -236,10 +236,12 @@ function lectureRow(s,item){
   if(item.lesson) acts.push(`<a class="chip" href="${HUB.lessonHref(s.id,item.n)}">${item.guide?'شرح مختصر':'الشرح'}</a>`);
   const fname=String(item.file||'').split('/').pop();
   acts.push(`<a class="chip file-chip" href="${HUB.fileUrl(s.id,item.file)}" target="_blank" rel="noopener" title="${fname}">${fname||'الملف'}</a>`);
-  if(item.core){
+  if(item.core || item.practiceHref){
     acts.push(item.quiz
       ? `<a class="chip quiz" href="${HUB.quizHref(s.id,item.n)}">اختبر نفسك</a>`
-      : '<span class="chip is-off" aria-disabled="true">الاختبار قريب</span>');
+      : (item.practiceHref
+          ? `<a class="chip quiz" href="${pageBase()}${item.practiceHref.replace(/^pages\//,'')}">تدريب من البنك</a>`
+          : '<span class="chip is-off" aria-disabled="true">مفيش تدريب مستقل</span>'));
   }
   const GLYPH={tutorial:'ت',lab:'ل',sheet:'و',drill:'ت',summary:'م',reference:'ر',book:'ك',quiz:'س',mock:'خ',assignment:'ت',dataset:'د'};
   const badge=item.unit?String(item.unit).padStart(2,'0'):(GLYPH[item.kind]||(item.n||'·'));
@@ -371,6 +373,7 @@ function renderSubject(){
       if(s.totals.qa) srcs.push(`${s.totals.qa} سؤال/إجابة من بنك المادة`);
       return `<div class="panel"><h3>${s.totals.questions} سؤال مختلف في المادة</h3>
         <p class="hint">${srcs.join(' · ')}. الأسئلة المتكررة بين بنكين بتتحسب مرة واحدة.</p>
+        <p class="hint" style="margin-top:-4px">«سؤال كتابة» = سؤال مقالي بحل نموذجي بيتصحح بالمعنى · «سؤال/إجابة» = بنك أسئلة بإجابتها النموذجية. النوعين منفصلين ومش بيتحسبوا مرتين.</p>
         <div class="bank-list">${rows}${none}</div></div>`;
     },
     mock:()=>`<div class="panel"><h3>امتحان تجريبي — ${s.name}</h3>

@@ -5,40 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مذاكرتي — منصة الدفعة</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236E8BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>د</text></svg>">
-<link rel="stylesheet" href="../assets/css/app.css?v=15">
+<link rel="stylesheet" href="../assets/css/app.css?v=16">
 <style>
+.ms-now{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;position:relative;overflow:hidden}
+.ms-now:before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--brand)}
+.ms-eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.3px}
+.ms-why{font-size:12.5px;color:var(--muted)}
+.ms-now h2{margin:6px 0 4px;font-size:clamp(19px,2.6vw,24px);line-height:1.35}
+.ms-now .ms-sub{margin:0 0 14px}
+.ms-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ms-acts a,.ms-acts button{font-size:13px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;
+ border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--text);background:transparent;font-family:inherit;cursor:pointer}
+.ms-acts a.primary{background:var(--brand);border-color:var(--brand);color:#08101F;font-weight:800}
 .ms-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .ms-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px}
 .ms-card h3{margin:0 0 6px;font-size:15px}
-.ms-big{font-size:26px;font-weight:800;line-height:1.1}
-.ms-sub{color:var(--muted);font-size:12.5px}
-.ms-bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.ms-big{font-size:24px;font-weight:800;line-height:1.15}
+.ms-sub{color:var(--muted);font-size:12.5px;line-height:1.6}
+.ms-bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 4px}
 .ms-bar i{display:block;height:100%;background:linear-gradient(90deg,#8FB0FF,#5FE3BC)}
-.ms-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);
- border-radius:12px;background:var(--card);margin-bottom:8px;font-size:13.5px}
-.ms-row .ms-acts{display:flex;gap:6px;flex-wrap:wrap}
-.ms-row .ms-acts a{font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--muted)}
+.ms-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);
+ border-radius:14px;background:var(--card);margin-bottom:8px;font-size:13.5px}
+.ms-row .ms-main{min-width:0;flex:1}
+.ms-row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-row .ms-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-row .ms-acts a{padding:9px 13px;font-size:12px}
 .ms-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .ms-tag.bad{color:#FF8A8A;border-color:#FF6B6B66}
 .ms-tag.good{color:#5FE3BC;border-color:#5FE3BC66}
-.ms-empty{color:var(--muted);font-size:13px;padding:10px 0}
+.ms-line{color:var(--muted);font-size:13px;padding:10px 0}
+@media (max-width:520px){
+  .ms-row{flex-direction:row;align-items:flex-start}
+  .ms-row .ms-acts a{padding:8px 11px}
+}
 </style>
 </head>
 <body>
 <header class="site-head"><div class="wrap" data-head></div></header>
 <main class="wrap">
   <section class="hero home-hero">
-    <span class="eyebrow">● كل حاجة عن مذاكرتك في مكان واحد</span>
-    <h1>مذاكرت<span class="grad">ي</span></h1>
-    <p class="lead" style="font-size:15px">تقدمك في كل مادة، آخر مكان وقفت عنده، نتائج المحاكاة، نقاط القوة والضعف، والأخطاء اللي محتاجة مراجعة — كله من نفس بياناتك المحفوظة على المتصفح ده.</p>
+    <span class="eyebrow">● الخطوة الجاية وتقدمك</span>
+    <h1>مذاكرتي</h1>
+    <p class="lead" style="font-size:15px">ابدأ من «دلوقتي» — سطر واحد يقولك تعمل إيه وليه. تحت منه أخطاءك المستحقة وتقدمك في كل مادة ونتايج محاكياتك.</p>
   </section>
 
-  <section class="sec-tight"><div id="summary"></div></section>
-  <section class="sec-tight"><div id="resume"></div></section>
+  <section class="sec-tight"><div id="now"></div></section>
+  <section class="sec-tight"><div id="due"></div></section>
   <section class="sec-tight"><div id="subjects"></div></section>
+  <section class="sec-tight"><div id="summary"></div></section>
   <section class="sec-tight"><div id="sims"></div></section>
   <section class="sec-tight"><div id="topics"></div></section>
-  <section class="sec-tight"><div id="errors"></div></section>
   <section class="sec-tight"><div id="tasks"></div></section>
   <section class="sec-tight"><div id="links"></div></section>
 </main>
@@ -46,197 +62,174 @@
 <script src="../assets/js/data.js?v=12"></script>
 <script src="../assets/js/quizzes.js?v=15"></script>
 <script src="../assets/js/lessons.js?v=11"></script>
-<script src="../assets/js/content-index.js?v=4"></script>
-<script src="../assets/js/site.js?v=8"></script>
-<script src="../assets/js/app.js?v=20"></script>
+<script src="../assets/js/content-index.js?v=5"></script>
+<script src="../assets/js/site.js?v=9"></script>
+<script src="../assets/js/app.js?v=21"></script>
 <script>
 (function(){
   var AR_MONTH=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  function fmtDate(ts){
-    if(!ts) return '—';
-    var d=new Date(ts);
-    return d.getDate()+' '+AR_MONTH[d.getMonth()];
-  }
+  var el=function(id){ return document.getElementById(id); };
+  function fmtDate(ts){ if(!ts) return '—'; var d=new Date(ts); return d.getDate()+' '+AR_MONTH[d.getMonth()]; }
   function pct(a,b){ return b ? Math.round(a/b*100) : 0; }
-  function el(id){ return document.getElementById(id); }
-  function panel(title, sub, body){
-    return '<div class="sec-head"><div><h2>'+title+'</h2><p>'+sub+'</p></div></div>'+body;
-  }
   function ls(k,d){ try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
+  function panel(title,sub,body){ return '<div class="sec-head"><div><h2>'+title+'</h2><p>'+sub+'</p></div></div>'+body; }
+  var ar=HUB.ar, lec=HUB.lecturesCount, counter=HUB.counter;
+  var subs=HUB.build().subjects;
 
-  var subs = HUB.build().subjects;
-
-  /* ---------- ١) ملخص سريع ---------- */
+  /* ---------- ١) دلوقتي ---------- */
   (function(){
-    var doneLec=0, totalLec=0, started=0, readLec=0;
-    subs.forEach(function(s){
-      var p=HUB.study.subjectProgress(s.id);
-      doneLec+=p.quiz; totalLec+=p.total; readLec+=p.read;
-      if(p.read||p.quiz) started++;
-    });
-    var rev=HUB.study.reviewStats();
-    var log=ls('simlog',[]);
-    var simsDone={};
-    log.forEach(function(x){ simsDone[x.sid]=1; });
-    subs.forEach(function(s){ var st=ls('sim:'+s.id,null); if(st&&st.submitted) simsDone[s.id]=1; });
-    var simCount=Object.keys(simsDone).length;
-
-    el('summary').innerHTML = panel('نظرة سريعة','من بياناتك المحفوظة على المتصفح ده',
-      '<div class="ms-grid">'+
-        '<div class="ms-card"><div class="ms-sub">مواد بدأتها</div><div class="ms-big">'+started+' / '+subs.length+'</div><div class="ms-sub">من أصل '+subs.length+' مواد</div></div>'+
-        '<div class="ms-card"><div class="ms-sub">محاضرات حليت اختبارها</div><div class="ms-big">'+doneLec+' / '+totalLec+'</div><div class="ms-bar"><i style="width:'+pct(doneLec,totalLec)+'%"></i></div><div class="ms-sub">'+pct(doneLec,totalLec)+'% من المنهج</div></div>'+
-        '<div class="ms-card"><div class="ms-sub">محاضرات فتحت شرحها</div><div class="ms-big">'+readLec+'</div><div class="ms-sub">من '+totalLec+' محاضرة</div></div>'+
-        '<div class="ms-card"><div class="ms-sub">أسئلة محتاجة مراجعة</div><div class="ms-big">'+rev.pending+'</div><div class="ms-sub"><a href="review.html" style="color:var(--brand)">افتح المراجعة ←</a></div></div>'+
-        '<div class="ms-card"><div class="ms-sub">مواد عملت فيها محاكاة</div><div class="ms-big">'+simCount+' / '+subs.length+'</div><div class="ms-sub">النتائج تحت</div></div>'+
-      '</div>');
-  })();
-
-  /* ---------- ٢) آخر مكان وقفت عنده ---------- */
-  (function(){
-    var la=HUB.study.lastActivity();
-    var box='';
-    if(!la){
-      box='<div class="ms-empty">لسه مفتحتش أي محاضرة. ابدأ من أي مادة تحت، والموقع هيفتكر مكانك.</div>';
-    } else {
-      var s=subs.filter(function(x){return x.id===la.sid;})[0]||{name:la.sid,accent:'#6E8BFF'};
-      var lec=(s.lectures||[]).filter(function(l){return String(l.n)===String(la.n);})[0]||{n:la.n,title:'محاضرة '+la.n};
-      var href=lec.guide||HUB.lessonHref(s.id,lec.n);
-      box='<div class="ms-row" style="border-color:'+s.accent+'66">'+
-        '<div><b>'+s.name+' — '+lec.title+'</b><div class="ms-sub">آخر نشاط: '+fmtDate(la.at)+(la.kind==='quiz'?' · حل اختبار'+(la.total?' · '+pct(la.score,la.total)+'%':''):' · فتح الشرح')+'</div></div>'+
-        '<div class="ms-acts"><a href="'+href+'">افتح الشرح</a>'+(lec.quiz?'<a href="'+HUB.quizHref(s.id,lec.n)+'">اختبر نفسك</a>':'')+'<a href="'+HUB.subjectHref(s.id)+'">المادة</a></div></div>';
+    var st=HUB.study.nextStep();
+    if(!st){ el('now').innerHTML='<div class="ms-now"><span class="ms-eyebrow">اعمل إيه دلوقتي</span><h2>لسه ما بدأتش</h2><p class="ms-sub">اختار مادة وابدأ من أول محاضرة.</p><div class="ms-acts"><a class="primary" href="'+HUB.subjectHref('english')+'">ابدأ بالإنجليزي</a></div></div>'; return; }
+    var nx=HUB.nextExam();
+    var soon=st.examAt && st.hours>0 && st.hours<=36 && nx;
+    var examLine='';
+    if(soon){
+      var sx=HUB.subjById(nx.subject)||{name:nx.title};
+      examLine='<p class="ms-sub" style="margin:0 0 12px">فاينل <b>'+(sx.name||nx.title)+'</b> · '+fmtDate(new Date(nx.date).getTime())+' '+nx.time+(nx.room?' · قاعة '+nx.room:'')+' · '+HUB.humanLeft(HUB.examStart(nx)-Date.now())+'</p>';
     }
-    el('resume').innerHTML=panel('أكمل من حيث وقفت','زر استكمال من آخر محاضرة فتحتها',box);
+    el('now').innerHTML='<div class="ms-now"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap">'+
+      '<span class="ms-eyebrow">اعمل إيه دلوقتي</span><span class="ms-why">'+st.why+'</span></div>'+
+      '<h2>'+st.title+'</h2><p class="ms-sub">'+st.sub+'</p>'+examLine+
+      '<div class="ms-acts"><a class="primary" href="'+st.href+'">'+st.cta+'</a><a href="plan.html">خطة النهاردة</a></div></div>';
   })();
 
-  /* ---------- ٣) تقدم كل مادة ---------- */
+  /* ---------- ٢) أخطاء مستحقة ---------- */
+  (function(){
+    var items=[];
+    var rev=ls('rev',{})||{};
+    Object.keys(rev).forEach(function(k){ var x=rev[k]; if(!x||(x.right||0)>=2) return;
+      items.push({sid:x.s||String(k).split('|')[0],label:'محاضرة '+(x.l||'')+' · سؤال '+((x.i||0)+1),t:x.t||0}); });
+    var en=ls('en.rev',{})||{};
+    Object.keys(en).forEach(function(k){ var x=en[k]; if(!x||(x.right||0)>=2) return;
+      items.push({sid:'english',label:(x.q||'').slice(0,60),t:x.t||0}); });
+    items.sort(function(a,b){ return a.t-b.t; });
+    if(!items.length){
+      el('due').innerHTML=panel('أخطاء مستحقة','مفيش أخطاء مفتوحة دلوقتي','<div class="ms-line">أي غلطة في الشرح أو الاختبار هتظهر هنا، والسؤال بيتشال بعد ما تجاوبه صح مرتين.</div>');
+      return;
+    }
+    var bySub={}; items.forEach(function(x){ bySub[x.sid]=(bySub[x.sid]||0)+1; });
+    var chips=Object.keys(bySub).map(function(sid){
+      var s=subs.filter(function(y){return y.id===sid;})[0]||{name:sid,accent:'#6E8BFF'};
+      return '<span class="ms-tag bad">'+s.name+' · '+ar(bySub[sid],'سؤال','سؤالين','أسئلة','سؤال')+'</span>';
+    }).join(' ');
+    el('due').innerHTML=panel('أخطاء مستحقة',
+      ar(items.length,'سؤال واحد مستني مراجعة','سؤالين مستنيين مراجعة','أسئلة مستنية مراجعة','سؤال مستني مراجعة')+' — من أسئلة الشرح والاختبارات',
+      '<div class="ms-row"><div class="ms-main"><b>'+ar(items.length,'سؤال واحد','سؤالين','أسئلة','سؤال')+' محتاج مراجعة</b>'+
+      '<div class="ms-sub">'+chips+'</div></div>'+
+      '<div class="ms-acts"><a class="primary" href="review.html">راجعهم في «مراجعة أخطائي»</a></div></div>'+
+      '<div class="ms-line">الحل نفسه في صفحة «مراجعة أخطائي» — كل سؤال لازم تجاوبه صح مرتين عشان يطلع من القائمة.</div>');
+  })();
+
+  /* ---------- ٣) تقدم المواد ---------- */
   (function(){
     var rows=subs.map(function(s){
-      var p=HUB.study.subjectProgress(s.id);
-      var open=Math.max(0,p.read-p.quiz), done=p.quiz;
-      return '<div class="ms-row"><div style="flex:1;min-width:0">'+
-        '<b>'+s.name+'</b>'+
-        '<div class="ms-bar" style="margin:8px 0 4px"><i style="width:'+p.pct+'%;background:'+s.accent+'"></i></div>'+
-        '<div class="ms-sub">'+done+' مكتملة · '+open+' مفتوحة · '+Math.max(0,p.total-done-open)+' لسه مفتوحتش · '+p.total+' محاضرة</div></div>'+
-        '<div class="ms-acts"><a href="'+HUB.subjectHref(s.id)+'">المادة</a><a href="'+HUB.lessonHref(s.id,(HUB.study.nextLecture(s.id)||{n:1}).n)+'">استكمل</a></div></div>';
+      var p=HUB.study.subjectTotals(s.id);
+      var started=p.opened>0||p.quiz>0;
+      var nx=HUB.study.nextLecture(s.id)||{n:'01'};
+      var href=started?HUB.lessonHref(s.id,nx.n):HUB.subjectHref(s.id);
+      var pp=p.total?Math.round(p.quiz/p.total*100):0;
+      return '<div class="ms-row"><div class="ms-main"><b>'+s.name+'</b>'+
+        '<div class="ms-bar"><i style="width:'+pp+'%;background:'+s.accent+'"></i></div>'+
+        '<div class="ms-sub">حليت اختبار '+counter(p.quiz,p.total)+' · فتحت '+counter(p.opened,p.total)+'</div></div>'+
+        '<div class="ms-acts"><a class="'+(started?'primary':'')+'" href="'+href+'">'+(started?'استكمل':'ابدأ')+'</a></div></div>';
     }).join('');
-    el('subjects').innerHTML=panel('تقدمك في كل مادة','المحاضرات المفتوحة والمكتملة',rows);
+    el('subjects').innerHTML=panel('تقدمك في كل مادة','اللي بدأته واللي لسه','<div>'+rows+'</div>');
   })();
 
-  /* ---------- ٤) نتائج المحاكاة ---------- */
+  /* ---------- ٤) ملخص سطر واحد ---------- */
   (function(){
-    var log=ls('simlog',[]);
-    var rows=subs.map(function(s){
+    var opened=0,total=0,quiz=0,due=0;
+    subs.forEach(function(s){ var p=HUB.study.subjectTotals(s.id); opened+=p.opened; quiz+=p.quiz; total+=p.total; });
+    var rev=ls('rev',{})||{}; Object.keys(rev).forEach(function(k){ var x=rev[k]; if(x&&(x.right||0)<2) due++; });
+    var en=ls('en.rev',{})||{}; Object.keys(en).forEach(function(k){ var x=en[k]; if(x&&(x.right||0)<2) due++; });
+    var txt = opened
+      ? 'فتحت '+counter(opened,total)+' · حللت اختبار '+counter(quiz,total)+' · عندك '+ar(due,'سؤال واحد','سؤالين','أسئلة','سؤال')+' للمراجعة'
+      : 'لسه في البداية — افتح أول محاضرة وابدأ.';
+    el('summary').innerHTML='<div class="ms-line" style="font-size:13.5px">'+txt+'</div>';
+  })();
+
+  /* ---------- ٥) نتائج المحاكاة الموجودة فعلًا ---------- */
+  (function(){
+    var log=ls('simlog',[])||[];
+    var rows=[];
+    subs.forEach(function(s){
       var st=ls('sim:'+s.id,null);
       var mine=log.filter(function(x){return x.sid===s.id;});
-      var last=(mine.length?mine[mine.length-1]:null) || (st&&st.submitted?{score:st.score,total:st.total,at:st.startedAt}:null);
-      var best=null;
-      mine.forEach(function(x){ if(!best || pct(x.score,x.total)>pct(best.score,best.total)) best=x; });
-      if(!last && !best){
-        return '<div class="ms-row"><div><b>'+s.name+'</b><div class="ms-sub">مفيش محاكاة لسه</div></div>'+
-          '<div class="ms-acts"><a href="'+HUB.simHref(s.id)+'">ابدأ محاكاة</a></div></div>';
-      }
-      var lp=last?pct(last.score,last.total):null, bp=best?pct(best.score,best.total):null;
-      return '<div class="ms-row"><div><b>'+s.name+'</b>'+
-        '<div class="ms-sub">آخر نتيجة: '+(last?last.score+' / '+last.total+' ('+lp+'%) · '+fmtDate(last.at):'—')+
-        (best?' · أفضل نتيجة: '+best.score+' / '+best.total+' ('+bp+'%)':'')+'</div></div>'+
-        '<div class="ms-acts"><a href="'+HUB.simHref(s.id)+'">محاكاة جديدة</a><a href="'+HUB.subjectHref(s.id)+'">المادة</a></div></div>';
-    }).join('');
-    el('sims').innerHTML=panel('نتائج المحاكاة','أفضل وآخر نتيجة لكل مادة',rows);
+      var last=(mine.length?mine[mine.length-1]:null)||(st&&st.submitted?{score:st.score,total:st.total,at:st.startedAt}:null);
+      if(!last) return;
+      var best=null; mine.forEach(function(x){ if(!best||pct(x.score,x.total)>pct(best.score,best.total)) best=x; });
+      rows.push('<div class="ms-row"><div class="ms-main"><b>'+s.name+'</b>'+
+        '<div class="ms-sub">آخر نتيجة: '+last.score+' من '+last.total+' ('+pct(last.score,last.total)+'%) · '+fmtDate(last.at)+
+        (best?' · أفضل: '+best.score+' من '+best.total:'')+'</div></div>'+
+        '<div class="ms-acts"><a href="'+HUB.simHref(s.id)+'">محاكاة جديدة</a></div></div>');
+    });
+    el('sims').innerHTML = rows.length
+      ? panel('نتائج المحاكاة','أفضل وآخر نتيجة لكل مادة عملت فيها محاكاة',rows.join(''))
+      : panel('نتائج المحاكاة','لسه ما عملتش محاكاة','<div class="ms-line">أول ما تخلّص محاكاة، نتيجتك وأفضل نتيجة هتظهر هنا.</div>');
   })();
 
-  /* ---------- ٥) نقاط القوة والضعف حسب الموضوع ---------- */
+  /* ---------- ٦) نقاط القوة والضعف ---------- */
   (function(){
     var byTopic={};
     subs.forEach(function(s){
       var st=ls('sim:'+s.id,null);
       if(!st||!st.submitted||!st.byTopic) return;
       Object.keys(st.byTopic).forEach(function(t){
-        var d=st.byTopic[t];
-        var k=s.id+'|'+t;
-        var rec=byTopic[k]||(byTopic[k]={sid:s.id,name:s.name,accent:s.accent,topic:t,right:0,total:0});
-        rec.right+=d.right||0; rec.total+=d.total||0;
+        var d=st.byTopic[t], k=s.id+'|'+t;
+        var r=byTopic[k]||(byTopic[k]={sid:s.id,name:s.name,topic:t,right:0,total:0});
+        r.right+=d.right||0; r.total+=d.total||0;
       });
     });
     var list=Object.keys(byTopic).map(function(k){return byTopic[k];}).filter(function(x){return x.total>0;});
     list.sort(function(a,b){return pct(a.right,a.total)-pct(b.right,b.total);});
     if(!list.length){
-      el('topics').innerHTML=panel('نقاط القوة والضعف حسب الموضوع','بيتحدد من تحليل المواضيع في المحاكاة','<div class="ms-empty">اعمل محاكاة واحدة على الأقل عشان يظهر تحليل المواضيع.</div>');
+      el('topics').innerHTML=panel('نقاط القوة والضعف','بيتحدد من تحليل المواضيع في المحاكاة','<div class="ms-line">اعمل محاكاة واحدة على الأقل عشان يظهر تحليل المواضيع.</div>');
       return;
     }
-    var weak=list.filter(function(x){return pct(x.right,x.total)<70;}).slice(0,8);
-    var strong=list.filter(function(x){return pct(x.right,x.total)>=70;}).slice(-6).reverse();
     function row(x){
       var p=pct(x.right,x.total);
-      return '<div class="ms-row"><div><b>'+x.topic+'</b><div class="ms-sub">'+x.name+' · '+x.right+' / '+x.total+'</div></div>'+
-        '<div style="display:flex;gap:8px;align-items:center"><span class="ms-tag '+(p>=70?'good':'bad')+'">'+p+'%</span>'+
-        '<div class="ms-acts"><a href="'+HUB.subjectHref(x.sid)+'">ذاكر</a><a href="'+HUB.quizHref(x.sid,'01')+'">تدريب</a></div></div></div>';
+      return '<div class="ms-row"><div class="ms-main"><b>'+x.topic+'</b><div class="ms-sub">'+x.name+' · '+x.right+' من '+x.total+'</div></div>'+
+        '<div class="ms-acts"><span class="ms-tag '+(p>=70?'good':'bad')+'">'+p+'%</span><a href="'+HUB.subjectHref(x.sid)+'">ذاكر</a></div></div>';
     }
-    el('topics').innerHTML=panel('نقاط القوة والضعف حسب الموضوع','من تحليل مواضيع المحاكاة — الأضعف الأول',
-      (weak.length?'<h3 style="font-size:14px;margin:6px 0">محتاج شغل عليها</h3>'+weak.map(row).join(''):'')+
-      (strong.length?'<h3 style="font-size:14px;margin:14px 0 6px">قوي فيها</h3>'+strong.map(row).join(''):''));
+    var weak=list.filter(function(x){return pct(x.right,x.total)<70;}).slice(0,6);
+    var strong=list.filter(function(x){return pct(x.right,x.total)>=70;}).slice(-4).reverse();
+    el('topics').innerHTML=panel('نقاط القوة والضعف','من تحليل مواضيع المحاكاة — الأضعف الأول',
+      (weak.length?'<div class="ms-line" style="padding-top:0"><b>محتاج شغل عليها</b></div>'+weak.map(row).join(''):'')+
+      (strong.length?'<div class="ms-line" style="padding-bottom:0"><b>قوي فيها</b></div>'+strong.map(row).join(''):''));
   })();
 
-  /* ---------- ٦) الأخطاء المحتاجة مراجعة ---------- */
-  (function(){
-    var items=[];
-    var rev=ls('rev',{})||{};
-    Object.keys(rev).forEach(function(k){
-      var x=rev[k]; if(!x||(x.right||0)>=2) return;
-      items.push({sid:x.s||String(k).split('|')[0], q:'محاضرة '+(x.l||'')+' · سؤال '+((x.i||0)+1), right:x.right||0, t:x.t||0, src:'lesson'});
-    });
-    var en=ls('en.rev',{})||{};
-    Object.keys(en).forEach(function(k){
-      var x=en[k]; if(!x||(x.right||0)>=2) return;
-      items.push({sid:'english', q:(x.q||'').slice(0,70), right:x.right||0, t:x.t||0, src:'english'});
-    });
-    if(!items.length){
-      el('errors').innerHTML=panel('الأخطاء المحتاجة مراجعة','كل سؤال بيتشال بعد ما تجاوبه صح مرتين','<div class="ms-empty">مفيش أخطاء مفتوحة دلوقتي. أي غلطة جديدة هتظهر هنا وفي صفحة «مراجعة أخطائي».</div>');
-      return;
-    }
-    items.sort(function(a,b){return a.t-b.t;});
-    var rows=items.slice(0,20).map(function(x){
-      var s=subs.filter(function(y){return y.id===x.sid;})[0]||{name:x.sid,accent:'#6E8BFF'};
-      var due=x.t+(1+x.right)*86400000;
-      return '<div class="ms-row"><div><b>'+x.q+'</b><div class="ms-sub">'+s.name+' · مرات صح متتالية: '+x.right+' · مراجعة مقترحة: '+fmtDate(due)+'</div></div>'+
-        '<div class="ms-acts"><a href="review.html">راجع</a></div></div>';
-    }).join('');
-    el('errors').innerHTML=panel('الأخطاء المحتاجة مراجعة','كل سؤال بيتشال بعد ما تجاوبه صح مرتين — '+(items.length>20?'أقرب ٢٠ من ':'' )+items.length+' سؤال',
-      rows+'<div class="ms-sub" style="margin-top:8px"><a href="review.html" style="color:var(--brand)">افتح صفحة المراجعة الكاملة ←</a></div>');
-  })();
-
-  /* ---------- ٧) المهام المتبقية والوقت المتاح ---------- */
+  /* ---------- ٧) المهام المتبقية ---------- */
   (function(){
     var tasks=HUB.study.todayTasks();
     var total=tasks.reduce(function(a,t){return a+(t.minutes||0);},0);
-    var nx=HUB.nextExam();
-    var leftTxt='';
+    var nx=HUB.nextExam(), leftTxt='';
     if(nx){
-      var s2=subs.filter(function(x){return x.id===nx.subject;})[0]||{name:nx.title};
+      var s2=HUB.subjById(nx.subject)||{name:nx.title};
       var d=HUB.daysTo(nx.date);
-      leftTxt=' · أقرب امتحان: '+s2.name+' '+(d===0?'النهاردة':'فاضل '+d+' يوم');
+      leftTxt=' · أقرب امتحان: '+s2.name+' '+(d===0?'النهاردة':'فاضل '+ar(d,'يوم واحد','يومين','أيام','يوم'));
     }
     var rows=tasks.map(function(t){
-      return '<div class="ms-row"><div><b>'+t.title+'</b><div class="ms-sub">'+(t.sub||'')+'</div></div>'+
-        '<div class="ms-acts"><a href="'+t.href+'">'+t.cta+'</a>'+(t.quizHref?'<a href="'+t.quizHref+'">اختبر</a>':'')+'</div></div>';
-    }).join('')||'<div class="ms-empty">مفيش مهام مقترحة دلوقتي.</div>';
-    el('tasks').innerHTML=panel('المهام المتبقية والوقت المتاح','حوالي '+Math.round(total/5)*5+' دقيقة'+(leftTxt?leftTxt:''),
-      rows+'<div class="ms-sub" style="margin-top:8px"><a href="plan.html" style="color:var(--brand)">افتح خطة المذاكرة (فيها فلتر ١٥/٣٠/٦٠/١٢٠ دقيقة) ←</a></div>');
+      return '<div class="ms-row"><div class="ms-main"><b>'+t.title+(t.optional?' <span class="ms-tag">اختياري</span>':'')+'</b>'+
+        '<div class="ms-sub">'+(t.sub||'')+'</div></div>'+
+        '<div class="ms-acts"><a href="'+t.href+'">'+t.cta+'</a></div></div>';
+    }).join('')||'<div class="ms-line">مفيش مهام مقترحة دلوقتي.</div>';
+    el('tasks').innerHTML=panel('المهام المتبقية','حوالي '+Math.round(total/5)*5+' دقيقة'+(leftTxt?leftTxt:''),
+      rows+'<div class="ms-line"><a href="plan.html" style="color:var(--brand)">افتح خطة المذاكرة (فلتر ١٥/٣٠/٦٠/١٢٠ دقيقة) ←</a></div>');
   })();
 
-  /* ---------- ٨) روابط مباشرة لكل مادة ---------- */
+  /* ---------- ٨) روابط مباشرة ---------- */
   (function(){
     var cards=subs.map(function(s){
       var links='<a href="'+HUB.subjectHref(s.id)+'">المادة</a>'+
-        '<a href="'+HUB.lessonHref(s.id,(HUB.study.nextLecture(s.id)||{n:1}).n)+'">شرح</a>'+
-        '<a href="'+HUB.quizHref(s.id,'01')+'">تدريب</a>'+
+        '<a href="'+HUB.lessonHref(s.id,(HUB.study.nextLecture(s.id)||{n:'01'}).n)+'">شرح</a>'+
         (s.night?'<a href="'+s.night.replace(/^pages\//,'')+'">ليلة الامتحان</a>':'')+
         (s.lastHour?'<a href="'+s.lastHour.replace(/^pages\//,'')+'">آخر ساعة</a>':'')+
         (s.mock?'<a href="'+HUB.simHref(s.id)+'">محاكاة</a>':'');
       return '<div class="ms-card" style="border-color:'+s.accent+'44"><h3>'+s.name+'</h3>'+
-        '<div class="ms-sub">'+s.totals.lectures+' محاضرة · '+s.totals.questions+' سؤال</div>'+
-        '<div class="ms-acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+links.replace(/<a /g,'<a style="font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--muted)" ')+'</div></div>';
+        '<div class="ms-sub">'+lec(s.totals.lectures)+' · '+s.totals.questions+' سؤال</div>'+
+        '<div class="ms-acts" style="margin-top:10px">'+links+'</div></div>';
     }).join('');
-    el('links').innerHTML=panel('روابط مباشرة','الشرح والتدريب وليلة الامتحان وآخر ساعة لكل مادة','<div class="ms-grid">'+cards+'</div>');
+    el('links').innerHTML=panel('روابط مباشرة','الشرح وليلة الامتحان وآخر ساعة لكل مادة','<div class="ms-grid">'+cards+'</div>');
   })();
 })();
 </script>

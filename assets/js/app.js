@@ -107,37 +107,29 @@ function renderStats(){
 }
 function renderResume(){
   const box=$('#resume'); if(!box) return;
-  const last=HUB.study.lastActivity();
-  const newStudent=!last;
-  if(newStudent){
+  const step=HUB.study.nextStep();
+  if(!step){
     box.innerHTML=`<div class="resume-card new">
-      <div class="rc-head"><span class="rc-eyebrow">كمّل مذاكرتك</span></div>
+      <div class="rc-head"><span class="rc-eyebrow">اعمل إيه دلوقتي</span></div>
       <h2>لسه ما بدأتش</h2>
       <p>اختار مادة من الست تحت، وابدأ من أول محاضرة — كل محاضرة وراها اختبار قصير بيقولك إيه اللي محتاج تراجعه.</p>
       <div class="rc-actions"><a class="btn btn-primary" href="#subjects">ابدأ المذاكرة</a>
       <a class="btn btn-ghost" href="${pageBase()}exams.html">شوف جدول الامتحانات</a></div></div>`;
     return;
   }
-  const s=HUB.build().subjects.find(x=>x.id===last.sid);
-  const lec=s&&s.lectures.find(l=>l.n===last.n);
-  if(!s||!lec){box.innerHTML='';return}
-  const st=HUB.study.stateOf(last.sid,last.n);
-  const when=timeAgo(last.at);
-  const href=lec.lesson?HUB.lessonHref(s.id,lec.n):HUB.fileUrl(s.id,lec.file);
-  const activity=last.kind==='quiz'
-    ? 'آخر نشاط: اختبار '+(lec.quiz?lec.title:'الدرس')+(last.total?` · ${Math.round(last.score/last.total*100)}%`:'')
-    : 'آخر نشاط: فتح الدرس';
-  box.innerHTML=`<div class="resume-card" style="--accent:${s.accent}">
-    <div class="rc-head"><span class="rc-eyebrow">كمّل مذاكرتك</span>
-      <span class="rc-when">${activity} · ${when}</span></div>
-    <span class="rc-sub" style="--accent:${s.accent}">${s.name}</span>
-    <h2>${HUB.KIND_LABEL[lec.kind]} ${lec.n}: ${lec.title}</h2>
-    <p><span class="stu ${st.cls}">${st.label}</span>
-      ${lec.quiz?`<span class="rc-dot">·</span> ${lec.quiz} سؤال في المحاضرة`:'<span class="rc-dot">·</span> الاختبار لسه مش جاهز'}</p>
+  const examSoon = step.examAt && step.hours > 0 && step.hours <= 36;
+  const nx = HUB.nextExam();
+  const s = nx ? HUB.subjById(nx.subject) : null;
+  box.innerHTML=`<div class="resume-card" style="--accent:${step.accent}">
+    <div class="rc-head"><span class="rc-eyebrow">اعمل إيه دلوقتي</span>
+      <span class="rc-when">${step.why}</span></div>
+    <span class="rc-sub" style="--accent:${step.accent}">${step.name}</span>
+    <h2>${step.title}</h2>
+    <p>${step.sub}</p>
+    ${examSoon && nx ? `<p class="mini" style="margin-top:2px">فاينل ${s?s.name:nx.title} · ${fmtDate(nx.date)} ${fmtTime(nx)}${nx.room?' · قاعة '+nx.room:''} · ${HUB.humanLeft(HUB.examStart(nx)-Date.now())}</p>` : ''}
     <div class="rc-actions">
-      <a class="btn btn-primary" href="${href}">استكمال المذاكرة</a>
-      ${lec.quiz?`<a class="btn btn-ghost" href="${HUB.quizHref(s.id,lec.n)}">اختبر نفسك</a>`:''}
-      <a class="btn btn-ghost" href="${HUB.subjectHref(s.id)}">كل محاضرات المادة</a>
+      <a class="btn btn-primary" href="${step.href}">${step.cta}</a>
+      <a class="btn btn-ghost" href="${pageBase()}my-study.html">مذاكرتي</a>
     </div></div>`;
 }
 function timeAgo(ts){

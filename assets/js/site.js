@@ -40,6 +40,7 @@
   }
   function currentId() {
     if (FILE === 'index.html' || FILE === '') return 'home';
+    if (FILE === 'my-study.html') return 'mystudy';
     if (FILE === 'plan.html') return 'plan';
     if (FILE === 'exams.html') return 'exams';
     if (FILE === 'review.html') return 'review';
@@ -363,6 +364,17 @@
     s.lectures.forEach(function (l) { var st = stateOf(sid, l.n); if (st.read) read++; if (st.quiz) quiz++; });
     return { read: read, quiz: quiz, total: s.lectures.length, pct: s.lectures.length ? Math.round(quiz / s.lectures.length * 100) : 0 };
   }
+  /* عدّادات المادة من المفاتيح الحقيقية (بتشمل ملفات مش محاضرات أساسية زي بنك السكشن) */
+  function subjectTotals(sid) {
+    var sub = build().subjects.filter(function (x) { return x.id === sid; })[0];
+    var read = Object.keys((readMap()[sid] || {})).length;
+    var prog = progressMap()[sid] || {};
+    var quiz = Object.keys(prog).filter(function (k) { return prog[k] && (typeof prog[k] !== 'object' || prog[k].score != null || prog[k] === true); }).length;
+    var total = (sub && (sub.counts.lectures || sub.lectures.length)) || Math.max(read, quiz, 1);
+    total = Math.max(total, read, quiz);
+    return { opened: read, quiz: quiz, total: total };
+  }
+
   function lastActivity() {
     var best = null;
     var prog = progressMap(), read = readMap();
@@ -386,6 +398,129 @@
     var pending = s.lectures.filter(function (l) { return !stateOf(sid, l.n).quiz; });
     return (pending[0] || s.lectures[0] || null);
   }
+  /* ---------- صيغ الأعداد العربية ---------- */
+  function ar(n, one, two, few, many) {
+    n = Math.abs(+n || 0);
+    if (n === 1) return one;
+    if (n === 2) return two;
+    var m = n % 100;
+    return n + ' ' + (m >= 3 && m <= 10 ? few : many);
+  }
+  function lecturesCount(n) { return ar(n, 'محاضرة واحدة', 'محاضرتين', 'محاضرات', 'محاضرة'); }
+  function counter(done, total) { return done + ' من ' + lecturesCount(total); }
+
+  /* ---------- الخطوة الجاية: قواعد صريحة بالترتيب (مش أوزان) ----------
+     ١) امتحان خلال ٣٦ ساعة → المادة دي بس: أخطاء ← محاكاة ← ليلة الامتحان
+     ٢) خلال أسبوع → أخطاؤها ← استكمال ← جديد
+     ٣) مفيش ضغط → أخطاء مستحقة ← استكمال ← مادة لسه */
+  function dueFor(sid) {
+    var rv = revMap(), n = 0;
+    Object.keys(rv).forEach(function (k) { var x = rv[k]; if (x && x.s === sid && (x.right || 0) < 2) n++; });
+    return n;
+  }
+  function dueForEnglish() {
+    try {
+      var rv = JSON.parse(localStorage.getItem('en.rev') || '{}') || {}, n = 0;
+      Object.keys(rv).forEach(function (k) { if (rv[k] && (rv[k].right || 0) < 2) n++; });
+      return n;
+    } catch (e) { return 0; }
+  }
+  function simDoneFor(sid) {
+    try {
+      var st = JSON.parse(localStorage.getItem('sim:' + sid) || 'null');
+      if (st && st.submitted) return true;
+      var log = JSON.parse(localStorage.getItem('simlog') || '[]') || [];
+      return log.some(function (x) { return x.sid === sid; });
+    } catch (e) { return false; }
+  }
+  function nextStep() {
+    var now = Date.now();
+    var subs = build().subjects;
+    var list = subs.map(function (s) {
+      var ex = s.exam ? examStart(s.exam) : null;
+      var pr = subjectProgress(s.id);
+      var opened = pr.read, quiz = pr.quiz, total = pr.total;
+      /* آخر محاضرة اشتغل عليها الطالب في المادة دي (مش آخر نشاط في الموقع كله) */
+      var resume = null, bestAt = 0;
+      s.lectures.forEach(function (l) {
+        var st = stateOf(s.id, l.n);
+        if (!st.read && !st.quiz) return;
+        var q = quizResult(s.id, l.n);
+        var at = Math.max(readAt(s.id, l.n) || 0, (q && q.at) || 0);
+        if (!resume || at > bestAt) { bestAt = at; resume = { n: l.n, title: l.title, guide: l.guide, quiz: l.quiz, kind: l.kind }; }
+      });
+      return {
+        id: s.id, name: s.name, accent: s.accent, subject: s,
+        examAt: ex, hours: ex ? (ex - now) / 36e5 : 1e9,
+        due: dueFor(s.id) + (s.id === 'english' ? dueForEnglish() : 0),
+        opened: opened, quiz: quiz, total: total,
+        resume: resume, unopened: Math.max(0, total - opened),
+        simDone: simDoneFor(s.id), night: s.night, lastHour: s.lastHour, mock: s.mock
+      };
+    });
+    var future = list.filter(function (x) { return x.hours > 0; }).sort(function (a, b) { return a.hours - b.hours; });
+    var u = future[0] || list[0];
+    if (!u) return null;
+    function lessonHrefFor(x) {
+      var lec = x.resume || { n: (nextLecture(x.id) || {}).n || '01' };
+      return x.subject.lectures.filter(function (l) { return String(l.n) === String(lec.n); })[0] || lec;
+    }
+    function step(type, x, why) {
+      var out = { type: type, sid: x.id, name: x.name, accent: x.accent, why: why, hours: x.hours, examAt: x.examAt };
+      if (type === 'mistakes') {
+        out.title = 'راجع أخطاءك في ' + x.name;
+        out.sub = ar(x.due, 'سؤال واحد مستني مراجعة', 'سؤالين مستنيين مراجعة', 'أسئلة مستنية مراجعة', 'سؤال مستني مراجعة');
+        out.href = (IN_PAGES ? '' : 'pages/') + 'review.html';
+        out.cta = 'ابدأ المراجعة';
+      } else if (type === 'sim') {
+        var info = simInfo(x.id);
+        out.title = 'محاكاة سريعة — ' + x.name;
+        out.sub = (info ? info.draw + ' سؤال من ' + info.pool + ' متاح' : 'محاكاة على بنك المادة') + ' · إعدادات تدريبية';
+        out.href = simHref(x.id);
+        out.cta = 'ابدأ المحاكاة';
+      } else if (type === 'examNight') {
+        out.title = (x.subject.lastHourIsNight ? 'مراجعة ليلة الامتحان — ' : 'ملخص آخر ساعة — ') + x.name;
+        out.sub = 'قراءة سريعة، مفيش محتوى جديد';
+        out.href = lastHourHref(x.id) || subjectHref(x.id);
+        out.cta = 'افتح الملخص';
+      } else if (type === 'resume') {
+        var lec = lessonHrefFor(x);
+        out.title = 'كمّل ' + x.name + ' — ' + (lec.title || ('محاضرة ' + lec.n));
+        out.sub = 'كنت واقف هنا · ' + counter(x.quiz, x.total) + ' حليت اختبارها';
+        out.href = lec.guide || lessonHref(x.id, lec.n);
+        out.cta = 'استكمل';
+      } else {
+        var nx = nextLecture(x.id) || { n: '01' };
+        var lec2 = x.subject.lectures.filter(function (l) { return String(l.n) === String(nx.n); })[0] || { n: nx.n, title: '' };
+        out.title = 'ابدأ ' + x.name + ' — ' + (lec2.title || ('محاضرة ' + lec2.n));
+        out.sub = 'لسه ما فتحتهاش · ' + lecturesCount(x.total) + ' في المادة';
+        out.href = lec2.guide || lessonHref(x.id, lec2.n);
+        out.cta = 'ابدأ';
+      }
+      return out;
+    }
+
+    if (u.hours <= 36) {
+      var why1 = 'امتحانها قرّب';
+      if (u.due) return step('mistakes', u, why1);
+      if (!u.simDone && u.hours > 3) return step('sim', u, why1);
+      return step('examNight', u, why1);
+    }
+    if (u.hours <= 168) {
+      var why2 = 'أقرب امتحان عندك';
+      if (u.due) return step('mistakes', u, why2);
+      if (u.resume) return step('resume', u, why2);
+      return step(u.unopened ? 'lesson' : 'sim', u, why2);
+    }
+    var d1 = list.filter(function (x) { return x.due; })[0];
+    if (d1) return step('mistakes', d1, 'ميعاد مراجعتها جه');
+    var r1 = list.filter(function (x) { return x.resume; })[0];
+    if (r1) return step('resume', r1, 'كنت واقف هنا');
+    var n1 = list.filter(function (x) { return x.unopened; })[0];
+    if (n1) return step('lesson', n1, 'لسه ما فتحتهاش');
+    return step('sim', u, 'ثبّت اللي ذاكرته');
+  }
+
   function reviewStats() {
     var rv = revMap(), pending = [], bySub = {};
     Object.keys(rv).forEach(function (k) {
@@ -540,6 +675,7 @@
     href: hrefOf, inPages: IN_PAGES,
     subjById: subjById, examFor: examFor, nextExam: nextExam, examStart: examStart, examEnd: examEnd,
     daysTo: daysTo, fmtDate: fmtDate, fmtTime: fmtTime, humanLeft: humanLeft,
+    ar: ar, lecturesCount: lecturesCount, counter: counter,
     build: build, updates: updates,
     subjectHref: subjectHref, lessonHref: lessonHref, quizHref: quizHref, examHref: examHref, simHref: simHref, fileUrl: fileUrl,
     lastHourHref: lastHourHref,
@@ -547,7 +683,8 @@
     study: {
       stateOf: stateOf, quizResult: quizResult, readAt: readAt, reviewCount: reviewCount,
       subjectProgress: subjectProgress, lastActivity: lastActivity, nextLecture: nextLecture,
-      reviewStats: reviewStats, todayTasks: todayTasks, markQuiz: markQuiz, markRead: markRead, markCheck: markCheck
+      reviewStats: reviewStats, todayTasks: todayTasks, markQuiz: markQuiz, markRead: markRead, markCheck: markCheck,
+      nextStep: nextStep, dueFor: dueFor, dueForEnglish: dueForEnglish, simDoneFor: simDoneFor, subjectTotals: subjectTotals
     }
   };
 
